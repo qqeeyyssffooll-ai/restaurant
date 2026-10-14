@@ -1,28 +1,39 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Restaurant</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Restaurant Menu</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
 </head>
 
 <body>
 
-    <h1>Our Menu</h1>
-    <a href="{{ url_for('cart') }}">
-        <button>🛒 Cart</button>
+<div class="top-bar">
+
+    <div></div>
+
+    <a href="{{ url_for('cart') }}" class="cart-button">
+        🛒 CART
     </a>
-    <div class="menu">
-        {% for food in foods %}
-            <div class="food-card">
-                <h2>{{ food[1] }}</h2>
-                <p class="price">{{ food[2] }} ₸</p>
-                <p>{{ food[3] }}</p>
-                <a href="{{ url_for('add_to_cart', food_id=food[0]) }}">
-                    <button>Add to cart</button>
-                </a>
-            </div>
-        {% endfor %}
-    </div>
+
+</div>
+
+
+<div class="main-menu">
+
+    <h1>MENU</h1>
+
+    <p>Welcome to our restaurant</p>
+
+    <a href="{{ url_for('menu_page', page=1) }}"
+       class="open-button">
+        OPEN
+    </a>
+
+</div>
 
 </body>
 </html>

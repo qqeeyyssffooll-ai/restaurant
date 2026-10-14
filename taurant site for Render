@@ -1,0 +1,1887 @@
+ .gitignore                                         |     5 [32m+[m
+ .gitignore/.env                                    |     5 [31m-[m
+ __pycache__/database.cpython-311.pyc               |   Bin [31m982[m -> [32m0[m bytes
+ venv/Lib/site-packages/_distutils_hack/__init__.py |   222 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m11141[m -> [32m0[m bytes
+ .../__pycache__/override.cpython-311.pyc           |   Bin [31m298[m -> [32m0[m bytes
+ venv/Lib/site-packages/_distutils_hack/override.py |     1 [31m-[m
+ .../blinker-1.9.0.dist-info/INSTALLER              |     1 [31m-[m
+ .../blinker-1.9.0.dist-info/LICENSE.txt            |    20 [31m-[m
+ .../site-packages/blinker-1.9.0.dist-info/METADATA |    60 [31m-[m
+ .../site-packages/blinker-1.9.0.dist-info/RECORD   |    12 [31m-[m
+ .../site-packages/blinker-1.9.0.dist-info/WHEEL    |     4 [31m-[m
+ venv/Lib/site-packages/blinker/__init__.py         |    17 [31m-[m
+ .../blinker/__pycache__/__init__.cpython-311.pyc   |   Bin [31m589[m -> [32m0[m bytes
+ .../blinker/__pycache__/_utilities.cpython-311.pyc |   Bin [31m3074[m -> [32m0[m bytes
+ .../blinker/__pycache__/base.cpython-311.pyc       |   Bin [31m23606[m -> [32m0[m bytes
+ venv/Lib/site-packages/blinker/_utilities.py       |    64 [31m-[m
+ venv/Lib/site-packages/blinker/base.py             |   512 [31m-[m
+ venv/Lib/site-packages/blinker/py.typed            |     0
+ .../site-packages/click-8.5.0.dist-info/INSTALLER  |     1 [31m-[m
+ .../site-packages/click-8.5.0.dist-info/METADATA   |    83 [31m-[m
+ .../Lib/site-packages/click-8.5.0.dist-info/RECORD |    40 [31m-[m
+ venv/Lib/site-packages/click-8.5.0.dist-info/WHEEL |     4 [31m-[m
+ .../click-8.5.0.dist-info/licenses/LICENSE.txt     |    28 [31m-[m
+ venv/Lib/site-packages/click/__init__.py           |   144 [31m-[m
+ .../click/__pycache__/__init__.cpython-311.pyc     |   Bin [31m5871[m -> [32m0[m bytes
+ .../click/__pycache__/_compat.cpython-311.pyc      |   Bin [31m24554[m -> [32m0[m bytes
+ .../click/__pycache__/_termui_impl.cpython-311.pyc |   Bin [31m39505[m -> [32m0[m bytes
+ .../click/__pycache__/_textwrap.cpython-311.pyc    |   Bin [31m8060[m -> [32m0[m bytes
+ .../click/__pycache__/_utils.cpython-311.pyc       |   Bin [31m1457[m -> [32m0[m bytes
+ .../click/__pycache__/_winconsole.cpython-311.pyc  |   Bin [31m13865[m -> [32m0[m bytes
+ .../click/__pycache__/core.cpython-311.pyc         |   Bin [31m159792[m -> [32m0[m bytes
+ .../click/__pycache__/decorators.cpython-311.pyc   |   Bin [31m27203[m -> [32m0[m bytes
+ .../click/__pycache__/exceptions.cpython-311.pyc   |   Bin [31m19469[m -> [32m0[m bytes
+ .../click/__pycache__/formatting.cpython-311.pyc   |   Bin [31m15964[m -> [32m0[m bytes
+ .../click/__pycache__/globals.cpython-311.pyc      |   Bin [31m3247[m -> [32m0[m bytes
+ .../click/__pycache__/parser.cpython-311.pyc       |   Bin [31m22593[m -> [32m0[m bytes
+ .../__pycache__/shell_completion.cpython-311.pyc   |   Bin [31m30666[m -> [32m0[m bytes
+ .../click/__pycache__/termui.cpython-311.pyc       |   Bin [31m41169[m -> [32m0[m bytes
+ .../click/__pycache__/testing.cpython-311.pyc      |   Bin [31m39173[m -> [32m0[m bytes
+ .../click/__pycache__/types.cpython-311.pyc        |   Bin [31m65330[m -> [32m0[m bytes
+ .../click/__pycache__/utils.cpython-311.pyc        |   Bin [31m28774[m -> [32m0[m bytes
+ venv/Lib/site-packages/click/_compat.py            |   590 [31m-[m
+ venv/Lib/site-packages/click/_termui_impl.py       |   972 [31m--[m
+ venv/Lib/site-packages/click/_textwrap.py          |   188 [31m-[m
+ venv/Lib/site-packages/click/_utils.py             |    36 [31m-[m
+ venv/Lib/site-packages/click/_winconsole.py        |   297 [31m-[m
+ venv/Lib/site-packages/click/core.py               |  3799 [31m-----[m
+ venv/Lib/site-packages/click/decorators.py         |   627 [31m-[m
+ venv/Lib/site-packages/click/exceptions.py         |   378 [31m-[m
+ venv/Lib/site-packages/click/formatting.py         |   320 [31m-[m
+ venv/Lib/site-packages/click/globals.py            |    67 [31m-[m
+ venv/Lib/site-packages/click/parser.py             |   533 [31m-[m
+ venv/Lib/site-packages/click/py.typed              |     0
+ venv/Lib/site-packages/click/shell_completion.py   |   801 [31m-[m
+ venv/Lib/site-packages/click/termui.py             |  1014 [31m--[m
+ venv/Lib/site-packages/click/testing.py            |   798 [31m-[m
+ venv/Lib/site-packages/click/types.py              |  1422 [31m--[m
+ venv/Lib/site-packages/click/utils.py              |   688 [31m-[m
+ venv/Lib/site-packages/distutils-precedence.pth    |     1 [31m-[m
+ venv/Lib/site-packages/dotenv/__init__.py          |    51 [31m-[m
+ venv/Lib/site-packages/dotenv/__main__.py          |     6 [31m-[m
+ .../dotenv/__pycache__/__init__.cpython-311.pyc    |   Bin [31m1978[m -> [32m0[m bytes
+ .../dotenv/__pycache__/__main__.cpython-311.pyc    |   Bin [31m374[m -> [32m0[m bytes
+ .../dotenv/__pycache__/cli.cpython-311.pyc         |   Bin [31m12296[m -> [32m0[m bytes
+ .../dotenv/__pycache__/ipython.cpython-311.pyc     |   Bin [31m2294[m -> [32m0[m bytes
+ .../dotenv/__pycache__/main.cpython-311.pyc        |   Bin [31m21848[m -> [32m0[m bytes
+ .../dotenv/__pycache__/parser.cpython-311.pyc      |   Bin [31m11449[m -> [32m0[m bytes
+ .../dotenv/__pycache__/variables.cpython-311.pyc   |   Bin [31m5508[m -> [32m0[m bytes
+ .../dotenv/__pycache__/version.cpython-311.pyc     |   Bin [31m186[m -> [32m0[m bytes
+ venv/Lib/site-packages/dotenv/cli.py               |   247 [31m-[m
+ venv/Lib/site-packages/dotenv/ipython.py           |    50 [31m-[m
+ venv/Lib/site-packages/dotenv/main.py              |   487 [31m-[m
+ venv/Lib/site-packages/dotenv/parser.py            |   184 [31m-[m
+ venv/Lib/site-packages/dotenv/py.typed             |     1 [31m-[m
+ venv/Lib/site-packages/dotenv/variables.py         |    86 [31m-[m
+ venv/Lib/site-packages/dotenv/version.py           |     1 [31m-[m
+ .../site-packages/flask-3.1.3.dist-info/INSTALLER  |     1 [31m-[m
+ .../site-packages/flask-3.1.3.dist-info/METADATA   |    91 [31m-[m
+ .../Lib/site-packages/flask-3.1.3.dist-info/RECORD |    58 [31m-[m
+ .../site-packages/flask-3.1.3.dist-info/REQUESTED  |     0
+ venv/Lib/site-packages/flask-3.1.3.dist-info/WHEEL |     4 [31m-[m
+ .../flask-3.1.3.dist-info/entry_points.txt         |     3 [31m-[m
+ .../flask-3.1.3.dist-info/licenses/LICENSE.txt     |    28 [31m-[m
+ venv/Lib/site-packages/flask/__init__.py           |    61 [31m-[m
+ venv/Lib/site-packages/flask/__main__.py           |     3 [31m-[m
+ .../flask/__pycache__/__init__.cpython-311.pyc     |   Bin [31m3205[m -> [32m0[m bytes
+ .../flask/__pycache__/__main__.cpython-311.pyc     |   Bin [31m241[m -> [32m0[m bytes
+ .../flask/__pycache__/app.cpython-311.pyc          |   Bin [31m65060[m -> [32m0[m bytes
+ .../flask/__pycache__/blueprints.cpython-311.pyc   |   Bin [31m5338[m -> [32m0[m bytes
+ .../flask/__pycache__/cli.cpython-311.pyc          |   Bin [31m48057[m -> [32m0[m bytes
+ .../flask/__pycache__/config.cpython-311.pyc       |   Bin [31m17199[m -> [32m0[m bytes
+ .../flask/__pycache__/ctx.cpython-311.pyc          |   Bin [31m21474[m -> [32m0[m bytes
+ .../flask/__pycache__/debughelpers.cpython-311.pyc |   Bin [31m10193[m -> [32m0[m bytes
+ .../flask/__pycache__/globals.cpython-311.pyc      |   Bin [31m2204[m -> [32m0[m bytes
+ .../flask/__pycache__/helpers.cpython-311.pyc      |   Bin [31m26737[m -> [32m0[m bytes
+ .../flask/__pycache__/logging.cpython-311.pyc      |   Bin [31m3434[m -> [32m0[m bytes
+ .../flask/__pycache__/sessions.cpython-311.pyc     |   Bin [31m17636[m -> [32m0[m bytes
+ .../flask/__pycache__/signals.cpython-311.pyc      |   Bin [31m1345[m -> [32m0[m bytes
+ .../flask/__pycache__/templating.cpython-311.pyc   |   Bin [31m10640[m -> [32m0[m bytes
+ .../flask/__pycache__/testing.cpython-311.pyc      |   Bin [31m14619[m -> [32m0[m bytes
+ .../flask/__pycache__/typing.cpython-311.pyc       |   Bin [31m3806[m -> [32m0[m bytes
+ .../flask/__pycache__/views.cpython-311.pyc        |   Bin [31m7441[m -> [32m0[m bytes
+ .../flask/__pycache__/wrappers.cpython-311.pyc     |   Bin [31m10832[m -> [32m0[m bytes
+ venv/Lib/site-packages/flask/app.py                |  1536 [31m--[m
+ venv/Lib/site-packages/flask/blueprints.py         |   128 [31m-[m
+ venv/Lib/site-packages/flask/cli.py                |  1135 [31m--[m
+ venv/Lib/site-packages/flask/config.py             |   367 [31m-[m
+ venv/Lib/site-packages/flask/ctx.py                |   459 [31m-[m
+ venv/Lib/site-packages/flask/debughelpers.py       |   178 [31m-[m
+ venv/Lib/site-packages/flask/globals.py            |    51 [31m-[m
+ venv/Lib/site-packages/flask/helpers.py            |   641 [31m-[m
+ venv/Lib/site-packages/flask/json/__init__.py      |   170 [31m-[m
+ .../json/__pycache__/__init__.cpython-311.pyc      |   Bin [31m6856[m -> [32m0[m bytes
+ .../json/__pycache__/provider.cpython-311.pyc      |   Bin [31m9971[m -> [32m0[m bytes
+ .../flask/json/__pycache__/tag.cpython-311.pyc     |   Bin [31m16564[m -> [32m0[m bytes
+ venv/Lib/site-packages/flask/json/provider.py      |   215 [31m-[m
+ venv/Lib/site-packages/flask/json/tag.py           |   327 [31m-[m
+ venv/Lib/site-packages/flask/logging.py            |    79 [31m-[m
+ venv/Lib/site-packages/flask/py.typed              |     0
+ venv/Lib/site-packages/flask/sansio/README.md      |     6 [31m-[m
+ .../flask/sansio/__pycache__/app.cpython-311.pyc   |   Bin [31m35422[m -> [32m0[m bytes
+ .../sansio/__pycache__/blueprints.cpython-311.pyc  |   Bin [31m32532[m -> [32m0[m bytes
+ .../sansio/__pycache__/scaffold.cpython-311.pyc    |   Bin [31m31411[m -> [32m0[m bytes
+ venv/Lib/site-packages/flask/sansio/app.py         |   964 [31m--[m
+ venv/Lib/site-packages/flask/sansio/blueprints.py  |   632 [31m-[m
+ venv/Lib/site-packages/flask/sansio/scaffold.py    |   792 [31m-[m
+ venv/Lib/site-packages/flask/sessions.py           |   385 [31m-[m
+ venv/Lib/site-packages/flask/signals.py            |    17 [31m-[m
+ venv/Lib/site-packages/flask/templating.py         |   220 [31m-[m
+ venv/Lib/site-packages/flask/testing.py            |   298 [31m-[m
+ venv/Lib/site-packages/flask/typing.py             |    93 [31m-[m
+ venv/Lib/site-packages/flask/views.py              |   191 [31m-[m
+ venv/Lib/site-packages/flask/wrappers.py           |   257 [31m-[m
+ .../gunicorn-26.2.0.dist-info/INSTALLER            |     1 [31m-[m
+ .../gunicorn-26.2.0.dist-info/METADATA             |   131 [31m-[m
+ .../site-packages/gunicorn-26.2.0.dist-info/RECORD |   146 [31m-[m
+ .../gunicorn-26.2.0.dist-info/REQUESTED            |     0
+ .../site-packages/gunicorn-26.2.0.dist-info/WHEEL  |     5 [31m-[m
+ .../gunicorn-26.2.0.dist-info/entry_points.txt     |     6 [31m-[m
+ .../gunicorn-26.2.0.dist-info/licenses/LICENSE     |    23 [31m-[m
+ .../gunicorn-26.2.0.dist-info/top_level.txt        |     1 [31m-[m
+ venv/Lib/site-packages/gunicorn/__init__.py        |     8 [31m-[m
+ venv/Lib/site-packages/gunicorn/__main__.py        |    10 [31m-[m
+ .../gunicorn/__pycache__/__init__.cpython-311.pyc  |   Bin [31m559[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/__main__.cpython-311.pyc  |   Bin [31m351[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/arbiter.cpython-311.pyc   |   Bin [31m50419[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/config.cpython-311.pyc    |   Bin [31m131410[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/debug.cpython-311.pyc     |   Bin [31m3430[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/errors.cpython-311.pyc    |   Bin [31m1385[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/glogging.cpython-311.pyc  |   Bin [31m24676[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/pidfile.cpython-311.pyc   |   Bin [31m4884[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/reloader.cpython-311.pyc  |   Bin [31m8190[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/sock.cpython-311.pyc      |   Bin [31m15967[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/systemd.cpython-311.pyc   |   Bin [31m3774[m -> [32m0[m bytes
+ .../gunicorn/__pycache__/util.cpython-311.pyc      |   Bin [31m29198[m -> [32m0[m bytes
+ venv/Lib/site-packages/gunicorn/app/__init__.py    |     3 [31m-[m
+ .../app/__pycache__/__init__.cpython-311.pyc       |   Bin [31m173[m -> [32m0[m bytes
+ .../gunicorn/app/__pycache__/base.cpython-311.pyc  |   Bin [31m12573[m -> [32m0[m bytes
+ .../app/__pycache__/pasterapp.cpython-311.pyc      |   Bin [31m3535[m -> [32m0[m bytes
+ .../app/__pycache__/wsgiapp.cpython-311.pyc        |   Bin [31m3691[m -> [32m0[m bytes
+ venv/Lib/site-packages/gunicorn/app/base.py        |   235 [31m-[m
+ venv/Lib/site-packages/gunicorn/app/pasterapp.py   |    74 [31m-[m
+ venv/Lib/site-packages/gunicorn/app/wsgiapp.py     |    70 [31m-[m
+ venv/Lib/site-packages/gunicorn/arbiter.py         |  1037 [31m--[m
+ venv/Lib/site-packages/gunicorn/asgi/__init__.py   |    24 [31m-[m
+ .../asgi/__pycache__/__init__.cpython-311.pyc      |   Bin [31m828[m -> [32m0[m bytes
+ .../asgi/__pycache__/lifespan.cpython-311.pyc      |   Bin [31m9136[m -> [32m0[m bytes
+ .../asgi/__pycache__/parser.cpython-311.pyc        |   Bin [31m38315[m -> [32m0[m bytes
+ .../asgi/__pycache__/protocol.cpython-311.pyc      |   Bin [31m85243[m -> [32m0[m bytes
+ .../asgi/__pycache__/unreader.cpython-311.pyc      |   Bin [31m5974[m -> [32m0[m bytes
+ .../asgi/__pycache__/uwsgi.cpython-311.pyc         |   Bin [31m7271[m -> [32m0[m bytes
+ .../asgi/__pycache__/websocket.cpython-311.pyc     |   Bin [31m19795[m -> [32m0[m bytes
+ venv/Lib/site-packages/gunicorn/asgi/lifespan.py   |   178 [31m-[m
+ venv/Lib/site-packages/gunicorn/asgi/parser.py     |   991 [31m--[m
+ venv/Lib/site-packages/gunicorn/asgi/protocol.py   |  2007 [31m---[m
+ venv/Lib/site-packages/gunicorn/asgi/unreader.py   |   135 [31m-[m
+ venv/Lib/site-packages/gunicorn/asgi/uwsgi.py      |   172 [31m-[m
+ venv/Lib/site-packages/gunicorn/asgi/websocket.py  |   437 [31m-[m
+ venv/Lib/site-packages/gunicorn/config.py          |  3303 [31m----[m
+ venv/Lib/site-packages/gunicorn/ctl/__init__.py    |    16 [31m-[m
+ .../ctl/__pycache__/__init__.cpython-311.pyc       |   Bin [31m633[m -> [32m0[m bytes
+ .../gunicorn/ctl/__pycache__/cli.cpython-311.pyc   |   Bin [31m22688[m -> [32m0[m bytes
+ .../ctl/__pycache__/client.cpython-311.pyc         |   Bin [31m5773[m -> [32m0[m bytes
+ .../ctl/__pycache__/handlers.cpython-311.pyc       |   Bin [31m21478[m -> [32m0[m bytes
+ .../ctl/__pycache__/protocol.cpython-311.pyc       |   Bin [31m8577[m -> [32m0[m bytes
+ .../ctl/__pycache__/server.cpython-311.pyc         |   Bin [31m19596[m -> [32m0[m bytes
+ venv/Lib/site-packages/gunicorn/ctl/cli.py         |   450 [31m-[m
+ venv/Lib/site-packages/gunicorn/ctl/client.py      |   139 [31m-[m
+ venv/Lib/site-packages/gunicorn/ctl/handlers.py    |   585 [31m-[m
+ venv/Lib/site-packages/gunicorn/ctl/protocol.py    |   224 [31m-[m
+ venv/Lib/site-packages/gunicorn/ctl/server.py      |   419 [31m-[m
+ venv/Lib/site-packages/gunicorn/debug.py           |    68 [31m-[m
+ venv/Lib/site-packages/gunicorn/dirty/__init__.py  |    81 [31m-[m
+ .../dirty/__pycache__/__init__.cpython-311.pyc     |   Bin [31m1900[m -> [32m0[m bytes
+ .../gunicorn/dirty/__pycache__/app.cpython-311.pyc |   Bin [31m11510[m -> [32m0[m bytes
+ .../dirty/__pycache__/arbiter.cpython-311.pyc      |   Bin [31m53484[m -> [32m0[m bytes
+ .../dirty/__pycache__/client.cpython-311.pyc       |   Bin [31m28043[m -> [32m0[m bytes
+ .../dirty/__pycache__/errors.cpython-311.pyc       |   Bin [31m9700[m -> [32m0[m bytes
+ .../dirty/__pycache__/protocol.cpython-311.pyc     |   Bin [31m27459[m -> [32m0[m bytes
+ .../dirty/__pycache__/stash.cpython-311.pyc        |   Bin [31m21844[m -> [32m0[m bytes
+ .../gunicorn/dirty/__pycache__/tlv.cpython-311.pyc |   Bin [31m12740[m -> [32m0[m bytes
+ .../dirty/__pycache__/worker.cpython-311.pyc       |   Bin [31m25230[m -> [32m0[m bytes
+ venv/Lib/site-packages/gunicorn/dirty/app.py       |   350 [31m-[m
+ venv/Lib/site-packages/gunicorn/dirty/arbiter.py   |  1156 [31m--[m
+ venv/Lib/site-packages/gunicorn/dirty/client.py    |   754 [31m-[m
+ venv/Lib/site-packages/gunicorn/dirty/errors.py    |   180 [31m-[m
+ venv/Lib/site-packages/gunicorn/dirty/protocol.py  |   810 [31m-[m
+ venv/Lib/site-packages/gunicorn/dirty/stash.py     |   503 [31m-[m
+ venv/Lib/site-packages/gunicorn/dirty/tlv.py       |   303 [31m-[m
+ venv/Lib/site-packages/gunicorn/dirty/worker.py    |   530 [31m-[m
+ venv/Lib/site-packages/gunicorn/errors.py          |    28 [31m-[m
+ venv/Lib/site-packages/gunicorn/glogging.py        |   493 [31m-[m
+ venv/Lib/site-packages/gunicorn/http/__init__.py   |    36 [31m-[m
+ .../http/__pycache__/__init__.cpython-311.pyc      |   Bin [31m1369[m -> [32m0[m bytes
+ .../gunicorn/http/__pycache__/body.cpython-311.pyc |   Bin [31m14501[m -> [32m0[m bytes
+ .../http/__pycache__/errors.cpython-311.pyc        |   Bin [31m11734[m -> [32m0[m bytes
+ .../http/__pycache__/message.cpython-311.pyc       |   Bin [31m37635[m -> [32m0[m bytes
+ .../http/__pycache__/parser.cpython-311.pyc        |   Bin [31m5809[m -> [32m0[m bytes
+ .../http/__pycache__/unreader.cpython-311.pyc      |   Bin [31m5161[m -> [32m0[m bytes
+ .../gunicorn/http/__pycache__/wsgi.cpython-311.pyc |   Bin [31m23165[m -> [32m0[m bytes
+ venv/Lib/site-packages/gunicorn/http/body.py       |   274 [31m-[m
+ venv/Lib/site-packages/gunicorn/http/errors.py     |   182 [31m-[m
+ venv/Lib/site-packages/gunicorn/http/message.py    |   939 [31m--[m
+ venv/Lib/site-packages/gunicorn/http/parser.py     |   121 [31m-[m
+ venv/Lib/site-packages/gunicorn/http/unreader.py   |    92 [31m-[m
+ venv/Lib/site-packages/gunicorn/http/wsgi.py       |   551 [31m-[m
+ venv/Lib/site-packages/gunicorn/http2/__init__.py  |    86 [31m-[m
+ .../http2/__pycache__/__init__.cpython-311.pyc     |   Bin [31m2857[m -> [32m0[m bytes
+ .../__pycache__/async_connection.cpython-311.pyc   |   Bin [31m29224[m -> [32m0[m bytes
+ .../http2/__pycache__/connection.cpython-311.pyc   |   Bin [31m31267[m -> [32m0[m bytes
+ .../http2/__pycache__/errors.cpython-311.pyc       |   Bin [31m7134[m -> [32m0[m bytes
+ .../http2/__pycache__/negotiation.cpython-311.pyc  |   Bin [31m7465[m -> [32m0[m bytes
+ .../http2/__pycache__/request.cpython-311.pyc      |   Bin [31m9822[m -> [32m0[m bytes
+ .../http2/__pycache__/response.cpython-311.pyc     |   Bin [31m2953[m -> [32m0[m bytes
+ .../http2/__pycache__/stream.cpython-311.pyc       |   Bin [31m14005[m -> [32m0[m bytes
+ .../gunicorn/http2/async_connection.py             |   656 [31m-[m
+ .../Lib/site-packages/gunicorn/http2/connection.py |   765 [31m-[m
+ venv/Lib/site-packages/gunicorn/http2/errors.py    |   169 [31m-[m
+ .../site-packages/gunicorn/http2/negotiation.py    |   170 [31m-[m
+ venv/Lib/site-packages/gunicorn/http2/request.py   |   267 [31m-[m
+ venv/Lib/site-packages/gunicorn/http2/response.py  |    59 [31m-[m
+ venv/Lib/site-packages/gunicorn/http2/stream.py    |   364 [31m-[m
+ .../site-packages/gunicorn/instrument/__init__.py  |     3 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m180[m -> [32m0[m bytes
+ .../instrument/__pycache__/statsd.cpython-311.pyc  |   Bin [31m8408[m -> [32m0[m bytes
+ .../site-packages/gunicorn/instrument/statsd.py    |   140 [31m-[m
+ venv/Lib/site-packages/gunicorn/pidfile.py         |    87 [31m-[m
+ venv/Lib/site-packages/gunicorn/reloader.py        |   142 [31m-[m
+ venv/Lib/site-packages/gunicorn/sock.py            |   315 [31m-[m
+ venv/Lib/site-packages/gunicorn/systemd.py         |    77 [31m-[m
+ venv/Lib/site-packages/gunicorn/util.py            |   703 [31m-[m
+ venv/Lib/site-packages/gunicorn/uwsgi/__init__.py  |    21 [31m-[m
+ .../uwsgi/__pycache__/__init__.cpython-311.pyc     |   Bin [31m601[m -> [32m0[m bytes
+ .../uwsgi/__pycache__/errors.cpython-311.pyc       |   Bin [31m2514[m -> [32m0[m bytes
+ .../uwsgi/__pycache__/message.cpython-311.pyc      |   Bin [31m10153[m -> [32m0[m bytes
+ .../uwsgi/__pycache__/parser.cpython-311.pyc       |   Bin [31m628[m -> [32m0[m bytes
+ venv/Lib/site-packages/gunicorn/uwsgi/errors.py    |    46 [31m-[m
+ venv/Lib/site-packages/gunicorn/uwsgi/message.py   |   240 [31m-[m
+ venv/Lib/site-packages/gunicorn/uwsgi/parser.py    |    12 [31m-[m
+ .../Lib/site-packages/gunicorn/workers/__init__.py |    14 [31m-[m
+ .../workers/__pycache__/__init__.cpython-311.pyc   |   Bin [31m546[m -> [32m0[m bytes
+ .../workers/__pycache__/base.cpython-311.pyc       |   Bin [31m15645[m -> [32m0[m bytes
+ .../workers/__pycache__/base_async.cpython-311.pyc |   Bin [31m18841[m -> [32m0[m bytes
+ .../workers/__pycache__/gasgi.cpython-311.pyc      |   Bin [31m16389[m -> [32m0[m bytes
+ .../workers/__pycache__/ggevent.cpython-311.pyc    |   Bin [31m10210[m -> [32m0[m bytes
+ .../workers/__pycache__/gthread.cpython-311.pyc    |   Bin [31m38341[m -> [32m0[m bytes
+ .../workers/__pycache__/gtornado.cpython-311.pyc   |   Bin [31m7018[m -> [32m0[m bytes
+ .../workers/__pycache__/sync.cpython-311.pyc       |   Bin [31m11613[m -> [32m0[m bytes
+ .../workers/__pycache__/workertmp.cpython-311.pyc  |   Bin [31m3059[m -> [32m0[m bytes
+ venv/Lib/site-packages/gunicorn/workers/base.py    |   290 [31m-[m
+ .../site-packages/gunicorn/workers/base_async.py   |   326 [31m-[m
+ venv/Lib/site-packages/gunicorn/workers/gasgi.py   |   303 [31m-[m
+ venv/Lib/site-packages/gunicorn/workers/ggevent.py |   190 [31m-[m
+ venv/Lib/site-packages/gunicorn/workers/gthread.py |   747 [31m-[m
+ .../Lib/site-packages/gunicorn/workers/gtornado.py |   124 [31m-[m
+ venv/Lib/site-packages/gunicorn/workers/sync.py    |   212 [31m-[m
+ .../site-packages/gunicorn/workers/workertmp.py    |    53 [31m-[m
+ .../itsdangerous-2.2.0.dist-info/INSTALLER         |     1 [31m-[m
+ .../itsdangerous-2.2.0.dist-info/LICENSE.txt       |    28 [31m-[m
+ .../itsdangerous-2.2.0.dist-info/METADATA          |    60 [31m-[m
+ .../itsdangerous-2.2.0.dist-info/RECORD            |    22 [31m-[m
+ .../itsdangerous-2.2.0.dist-info/WHEEL             |     4 [31m-[m
+ venv/Lib/site-packages/itsdangerous/__init__.py    |    38 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m1974[m -> [32m0[m bytes
+ .../itsdangerous/__pycache__/_json.cpython-311.pyc |   Bin [31m1351[m -> [32m0[m bytes
+ .../__pycache__/encoding.cpython-311.pyc           |   Bin [31m2930[m -> [32m0[m bytes
+ .../itsdangerous/__pycache__/exc.cpython-311.pyc   |   Bin [31m4801[m -> [32m0[m bytes
+ .../__pycache__/serializer.cpython-311.pyc         |   Bin [31m15707[m -> [32m0[m bytes
+ .../__pycache__/signer.cpython-311.pyc             |   Bin [31m12460[m -> [32m0[m bytes
+ .../itsdangerous/__pycache__/timed.cpython-311.pyc |   Bin [31m9727[m -> [32m0[m bytes
+ .../__pycache__/url_safe.cpython-311.pyc           |   Bin [31m4112[m -> [32m0[m bytes
+ venv/Lib/site-packages/itsdangerous/_json.py       |    18 [31m-[m
+ venv/Lib/site-packages/itsdangerous/encoding.py    |    54 [31m-[m
+ venv/Lib/site-packages/itsdangerous/exc.py         |   106 [31m-[m
+ venv/Lib/site-packages/itsdangerous/py.typed       |     0
+ venv/Lib/site-packages/itsdangerous/serializer.py  |   406 [31m-[m
+ venv/Lib/site-packages/itsdangerous/signer.py      |   266 [31m-[m
+ venv/Lib/site-packages/itsdangerous/timed.py       |   228 [31m-[m
+ venv/Lib/site-packages/itsdangerous/url_safe.py    |    83 [31m-[m
+ .../site-packages/jinja2-3.1.6.dist-info/INSTALLER |     1 [31m-[m
+ .../site-packages/jinja2-3.1.6.dist-info/METADATA  |    84 [31m-[m
+ .../site-packages/jinja2-3.1.6.dist-info/RECORD    |    57 [31m-[m
+ .../Lib/site-packages/jinja2-3.1.6.dist-info/WHEEL |     4 [31m-[m
+ .../jinja2-3.1.6.dist-info/entry_points.txt        |     3 [31m-[m
+ .../jinja2-3.1.6.dist-info/licenses/LICENSE.txt    |    28 [31m-[m
+ venv/Lib/site-packages/jinja2/__init__.py          |    38 [31m-[m
+ .../jinja2/__pycache__/__init__.cpython-311.pyc    |   Bin [31m2100[m -> [32m0[m bytes
+ .../jinja2/__pycache__/_identifier.cpython-311.pyc |   Bin [31m2116[m -> [32m0[m bytes
+ .../jinja2/__pycache__/async_utils.cpython-311.pyc |   Bin [31m5576[m -> [32m0[m bytes
+ .../jinja2/__pycache__/bccache.cpython-311.pyc     |   Bin [31m20898[m -> [32m0[m bytes
+ .../jinja2/__pycache__/compiler.cpython-311.pyc    |   Bin [31m112420[m -> [32m0[m bytes
+ .../jinja2/__pycache__/constants.cpython-311.pyc   |   Bin [31m1535[m -> [32m0[m bytes
+ .../jinja2/__pycache__/debug.cpython-311.pyc       |   Bin [31m6695[m -> [32m0[m bytes
+ .../jinja2/__pycache__/defaults.cpython-311.pyc    |   Bin [31m1701[m -> [32m0[m bytes
+ .../jinja2/__pycache__/environment.cpython-311.pyc |   Bin [31m80558[m -> [32m0[m bytes
+ .../jinja2/__pycache__/exceptions.cpython-311.pyc  |   Bin [31m8586[m -> [32m0[m bytes
+ .../jinja2/__pycache__/ext.cpython-311.pyc         |   Bin [31m43362[m -> [32m0[m bytes
+ .../jinja2/__pycache__/filters.cpython-311.pyc     |   Bin [31m77620[m -> [32m0[m bytes
+ .../jinja2/__pycache__/idtracking.cpython-311.pyc  |   Bin [31m19490[m -> [32m0[m bytes
+ .../jinja2/__pycache__/lexer.cpython-311.pyc       |   Bin [31m35643[m -> [32m0[m bytes
+ .../jinja2/__pycache__/loaders.cpython-311.pyc     |   Bin [31m34376[m -> [32m0[m bytes
+ .../jinja2/__pycache__/meta.cpython-311.pyc        |   Bin [31m5680[m -> [32m0[m bytes
+ .../jinja2/__pycache__/nativetypes.cpython-311.pyc |   Bin [31m7942[m -> [32m0[m bytes
+ .../jinja2/__pycache__/nodes.cpython-311.pyc       |   Bin [31m64461[m -> [32m0[m bytes
+ .../jinja2/__pycache__/optimizer.cpython-311.pyc   |   Bin [31m2831[m -> [32m0[m bytes
+ .../jinja2/__pycache__/parser.cpython-311.pyc      |   Bin [31m60007[m -> [32m0[m bytes
+ .../jinja2/__pycache__/runtime.cpython-311.pyc     |   Bin [31m51094[m -> [32m0[m bytes
+ .../jinja2/__pycache__/sandbox.cpython-311.pyc     |   Bin [31m19202[m -> [32m0[m bytes
+ .../jinja2/__pycache__/tests.cpython-311.pyc       |   Bin [31m9251[m -> [32m0[m bytes
+ .../jinja2/__pycache__/utils.cpython-311.pyc       |   Bin [31m37538[m -> [32m0[m bytes
+ .../jinja2/__pycache__/visitor.cpython-311.pyc     |   Bin [31m5679[m -> [32m0[m bytes
+ venv/Lib/site-packages/jinja2/_identifier.py       |     6 [31m-[m
+ venv/Lib/site-packages/jinja2/async_utils.py       |    99 [31m-[m
+ venv/Lib/site-packages/jinja2/bccache.py           |   408 [31m-[m
+ venv/Lib/site-packages/jinja2/compiler.py          |  1998 [31m---[m
+ venv/Lib/site-packages/jinja2/constants.py         |    20 [31m-[m
+ venv/Lib/site-packages/jinja2/debug.py             |   191 [31m-[m
+ venv/Lib/site-packages/jinja2/defaults.py          |    48 [31m-[m
+ venv/Lib/site-packages/jinja2/environment.py       |  1672 [31m--[m
+ venv/Lib/site-packages/jinja2/exceptions.py        |   166 [31m-[m
+ venv/Lib/site-packages/jinja2/ext.py               |   870 [31m-[m
+ venv/Lib/site-packages/jinja2/filters.py           |  1873 [31m--[m
+ venv/Lib/site-packages/jinja2/idtracking.py        |   318 [31m-[m
+ venv/Lib/site-packages/jinja2/lexer.py             |   868 [31m-[m
+ venv/Lib/site-packages/jinja2/loaders.py           |   693 [31m-[m
+ venv/Lib/site-packages/jinja2/meta.py              |   112 [31m-[m
+ venv/Lib/site-packages/jinja2/nativetypes.py       |   130 [31m-[m
+ venv/Lib/site-packages/jinja2/nodes.py             |  1206 [31m--[m
+ venv/Lib/site-packages/jinja2/optimizer.py         |    48 [31m-[m
+ venv/Lib/site-packages/jinja2/parser.py            |  1049 [31m--[m
+ venv/Lib/site-packages/jinja2/py.typed             |     0
+ venv/Lib/site-packages/jinja2/runtime.py           |  1062 [31m--[m
+ venv/Lib/site-packages/jinja2/sandbox.py           |   436 [31m-[m
+ venv/Lib/site-packages/jinja2/tests.py             |   256 [31m-[m
+ venv/Lib/site-packages/jinja2/utils.py             |   766 [31m-[m
+ venv/Lib/site-packages/jinja2/visitor.py           |    92 [31m-[m
+ .../markupsafe-3.0.3.dist-info/INSTALLER           |     1 [31m-[m
+ .../markupsafe-3.0.3.dist-info/METADATA            |    74 [31m-[m
+ .../markupsafe-3.0.3.dist-info/RECORD              |    14 [31m-[m
+ .../site-packages/markupsafe-3.0.3.dist-info/WHEEL |     5 [31m-[m
+ .../licenses/LICENSE.txt                           |    28 [31m-[m
+ .../markupsafe-3.0.3.dist-info/top_level.txt       |     1 [31m-[m
+ venv/Lib/site-packages/markupsafe/__init__.py      |   396 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m25754[m -> [32m0[m bytes
+ .../markupsafe/__pycache__/_native.cpython-311.pyc |   Bin [31m668[m -> [32m0[m bytes
+ venv/Lib/site-packages/markupsafe/_native.py       |     8 [31m-[m
+ venv/Lib/site-packages/markupsafe/_speedups.c      |   200 [31m-[m
+ .../markupsafe/_speedups.cp311-win_amd64.pyd       |   Bin [31m13312[m -> [32m0[m bytes
+ venv/Lib/site-packages/markupsafe/_speedups.pyi    |     1 [31m-[m
+ venv/Lib/site-packages/markupsafe/py.typed         |     0
+ .../site-packages/pip-26.2.1.dist-info/INSTALLER   |     1 [31m-[m
+ .../site-packages/pip-26.2.1.dist-info/METADATA    |   110 [31m-[m
+ venv/Lib/site-packages/pip-26.2.1.dist-info/RECORD |   885 [31m-[m
+ .../site-packages/pip-26.2.1.dist-info/REQUESTED   |     0
+ venv/Lib/site-packages/pip-26.2.1.dist-info/WHEEL  |     4 [31m-[m
+ .../pip-26.2.1.dist-info/entry_points.txt          |     4 [31m-[m
+ .../pip-26.2.1.dist-info/licenses/AUTHORS.txt      |   888 [31m-[m
+ .../pip-26.2.1.dist-info/licenses/LICENSE.txt      |    20 [31m-[m
+ .../src/pip/_vendor/cachecontrol/LICENSE.txt       |    13 [31m-[m
+ .../licenses/src/pip/_vendor/certifi/LICENSE       |    20 [31m-[m
+ .../licenses/src/pip/_vendor/distlib/LICENSE.txt   |   284 [31m-[m
+ .../licenses/src/pip/_vendor/distro/LICENSE        |   202 [31m-[m
+ .../licenses/src/pip/_vendor/idna/LICENSE.md       |    31 [31m-[m
+ .../licenses/src/pip/_vendor/msgpack/COPYING       |    14 [31m-[m
+ .../licenses/src/pip/_vendor/packaging/LICENSE     |     3 [31m-[m
+ .../src/pip/_vendor/packaging/LICENSE.APACHE       |   177 [31m-[m
+ .../licenses/src/pip/_vendor/packaging/LICENSE.BSD |    23 [31m-[m
+ .../licenses/src/pip/_vendor/pkg_resources/LICENSE |    17 [31m-[m
+ .../licenses/src/pip/_vendor/platformdirs/LICENSE  |    21 [31m-[m
+ .../licenses/src/pip/_vendor/pygments/LICENSE      |    25 [31m-[m
+ .../src/pip/_vendor/pyproject_hooks/LICENSE        |    21 [31m-[m
+ .../licenses/src/pip/_vendor/requests/LICENSE      |   175 [31m-[m
+ .../licenses/src/pip/_vendor/resolvelib/LICENSE    |    13 [31m-[m
+ .../licenses/src/pip/_vendor/rich/LICENSE          |    19 [31m-[m
+ .../licenses/src/pip/_vendor/tomli/LICENSE         |    21 [31m-[m
+ .../licenses/src/pip/_vendor/tomli_w/LICENSE       |    21 [31m-[m
+ .../licenses/src/pip/_vendor/truststore/LICENSE    |    21 [31m-[m
+ .../licenses/src/pip/_vendor/urllib3/LICENSE.txt   |    21 [31m-[m
+ venv/Lib/site-packages/pip/__init__.py             |    13 [31m-[m
+ venv/Lib/site-packages/pip/__main__.py             |    24 [31m-[m
+ venv/Lib/site-packages/pip/__pip-runner__.py       |    50 [31m-[m
+ .../pip/__pycache__/__init__.cpython-311.pyc       |   Bin [31m719[m -> [32m0[m bytes
+ .../pip/__pycache__/__main__.cpython-311.pyc       |   Bin [31m898[m -> [32m0[m bytes
+ .../pip/__pycache__/__pip-runner__.cpython-311.pyc |   Bin [31m2489[m -> [32m0[m bytes
+ venv/Lib/site-packages/pip/_internal/__init__.py   |    18 [31m-[m
+ .../_internal/__pycache__/__init__.cpython-311.pyc |   Bin [31m833[m -> [32m0[m bytes
+ .../_internal/__pycache__/cache.cpython-311.pyc    |   Bin [31m14123[m -> [32m0[m bytes
+ .../__pycache__/configuration.cpython-311.pyc      |   Bin [31m20383[m -> [32m0[m bytes
+ .../__pycache__/exceptions.cpython-311.pyc         |   Bin [31m58801[m -> [32m0[m bytes
+ .../pip/_internal/__pycache__/main.cpython-311.pyc |   Bin [31m702[m -> [32m0[m bytes
+ .../__pycache__/pyproject.cpython-311.pyc          |   Bin [31m4631[m -> [32m0[m bytes
+ .../self_outdated_check.cpython-311.pyc            |   Bin [31m10987[m -> [32m0[m bytes
+ .../__pycache__/wheel_builder.cpython-311.pyc      |   Bin [31m11943[m -> [32m0[m bytes
+ .../pip/_internal/build_env/__init__.py            |    25 [31m-[m
+ .../build_env/__pycache__/__init__.cpython-311.pyc |   Bin [31m975[m -> [32m0[m bytes
+ .../build_env/__pycache__/base.cpython-311.pyc     |   Bin [31m5442[m -> [32m0[m bytes
+ .../__pycache__/installer.cpython-311.pyc          |   Bin [31m15473[m -> [32m0[m bytes
+ .../build_env/__pycache__/noop.cpython-311.pyc     |   Bin [31m2248[m -> [32m0[m bytes
+ .../build_env/__pycache__/venv.cpython-311.pyc     |   Bin [31m7208[m -> [32m0[m bytes
+ .../build_env/__pycache__/virtual.cpython-311.pyc  |   Bin [31m8247[m -> [32m0[m bytes
+ .../site-packages/pip/_internal/build_env/base.py  |   103 [31m-[m
+ .../pip/_internal/build_env/installer.py           |   333 [31m-[m
+ .../site-packages/pip/_internal/build_env/noop.py  |    42 [31m-[m
+ .../site-packages/pip/_internal/build_env/venv.py  |   145 [31m-[m
+ .../pip/_internal/build_env/virtual.py             |   139 [31m-[m
+ venv/Lib/site-packages/pip/_internal/cache.py      |   294 [31m-[m
+ .../site-packages/pip/_internal/cli/__init__.py    |     3 [31m-[m
+ .../cli/__pycache__/__init__.cpython-311.pyc       |   Bin [31m262[m -> [32m0[m bytes
+ .../cli/__pycache__/autocompletion.cpython-311.pyc |   Bin [31m10990[m -> [32m0[m bytes
+ .../cli/__pycache__/base_command.cpython-311.pyc   |   Bin [31m13026[m -> [32m0[m bytes
+ .../cli/__pycache__/cmdoptions.cpython-311.pyc     |   Bin [31m44284[m -> [32m0[m bytes
+ .../__pycache__/command_context.cpython-311.pyc    |   Bin [31m2141[m -> [32m0[m bytes
+ .../cli/__pycache__/index_command.cpython-311.pyc  |   Bin [31m9946[m -> [32m0[m bytes
+ .../_internal/cli/__pycache__/main.cpython-311.pyc |   Bin [31m2513[m -> [32m0[m bytes
+ .../cli/__pycache__/main_parser.cpython-311.pyc    |   Bin [31m5531[m -> [32m0[m bytes
+ .../cli/__pycache__/parser.cpython-311.pyc         |   Bin [31m21679[m -> [32m0[m bytes
+ .../cli/__pycache__/progress_bars.cpython-311.pyc  |   Bin [31m7034[m -> [32m0[m bytes
+ .../cli/__pycache__/req_command.cpython-311.pyc    |   Bin [31m19098[m -> [32m0[m bytes
+ .../cli/__pycache__/spinners.cpython-311.pyc       |   Bin [31m12838[m -> [32m0[m bytes
+ .../cli/__pycache__/status_codes.cpython-311.pyc   |   Bin [31m386[m -> [32m0[m bytes
+ .../pip/_internal/cli/autocompletion.py            |   187 [31m-[m
+ .../pip/_internal/cli/base_command.py              |   261 [31m-[m
+ .../site-packages/pip/_internal/cli/cmdoptions.py  |  1409 [31m--[m
+ .../pip/_internal/cli/command_context.py           |    28 [31m-[m
+ .../pip/_internal/cli/index_command.py             |   217 [31m-[m
+ venv/Lib/site-packages/pip/_internal/cli/main.py   |    86 [31m-[m
+ .../site-packages/pip/_internal/cli/main_parser.py |   135 [31m-[m
+ venv/Lib/site-packages/pip/_internal/cli/parser.py |   366 [31m-[m
+ .../pip/_internal/cli/progress_bars.py             |   153 [31m-[m
+ .../site-packages/pip/_internal/cli/req_command.py |   504 [31m-[m
+ .../site-packages/pip/_internal/cli/spinners.py    |   235 [31m-[m
+ .../pip/_internal/cli/status_codes.py              |     7 [31m-[m
+ .../pip/_internal/commands/__init__.py             |   139 [31m-[m
+ .../commands/__pycache__/__init__.cpython-311.pyc  |   Bin [31m4605[m -> [32m0[m bytes
+ .../commands/__pycache__/cache.cpython-311.pyc     |   Bin [31m12824[m -> [32m0[m bytes
+ .../commands/__pycache__/check.cpython-311.pyc     |   Bin [31m2942[m -> [32m0[m bytes
+ .../__pycache__/completion.cpython-311.pyc         |   Bin [31m5861[m -> [32m0[m bytes
+ .../__pycache__/configuration.cpython-311.pyc      |   Bin [31m15213[m -> [32m0[m bytes
+ .../commands/__pycache__/debug.cpython-311.pyc     |   Bin [31m11895[m -> [32m0[m bytes
+ .../commands/__pycache__/download.cpython-311.pyc  |   Bin [31m7887[m -> [32m0[m bytes
+ .../commands/__pycache__/freeze.cpython-311.pyc    |   Bin [31m4558[m -> [32m0[m bytes
+ .../commands/__pycache__/hash.cpython-311.pyc      |   Bin [31m3291[m -> [32m0[m bytes
+ .../commands/__pycache__/help.cpython-311.pyc      |   Bin [31m1903[m -> [32m0[m bytes
+ .../commands/__pycache__/index.cpython-311.pyc     |   Bin [31m8608[m -> [32m0[m bytes
+ .../commands/__pycache__/inspect.cpython-311.pyc   |   Bin [31m4398[m -> [32m0[m bytes
+ .../commands/__pycache__/install.cpython-311.pyc   |   Bin [31m36743[m -> [32m0[m bytes
+ .../commands/__pycache__/list.cpython-311.pyc      |   Bin [31m19931[m -> [32m0[m bytes
+ .../commands/__pycache__/lock.cpython-311.pyc      |   Bin [31m8760[m -> [32m0[m bytes
+ .../commands/__pycache__/search.cpython-311.pyc    |   Bin [31m8954[m -> [32m0[m bytes
+ .../commands/__pycache__/show.cpython-311.pyc      |   Bin [31m13104[m -> [32m0[m bytes
+ .../commands/__pycache__/uninstall.cpython-311.pyc |   Bin [31m5085[m -> [32m0[m bytes
+ .../commands/__pycache__/wheel.cpython-311.pyc     |   Bin [31m9030[m -> [32m0[m bytes
+ .../site-packages/pip/_internal/commands/cache.py  |   256 [31m-[m
+ .../site-packages/pip/_internal/commands/check.py  |    66 [31m-[m
+ .../pip/_internal/commands/completion.py           |   136 [31m-[m
+ .../pip/_internal/commands/configuration.py        |   289 [31m-[m
+ .../site-packages/pip/_internal/commands/debug.py  |   195 [31m-[m
+ .../pip/_internal/commands/download.py             |   150 [31m-[m
+ .../site-packages/pip/_internal/commands/freeze.py |   107 [31m-[m
+ .../site-packages/pip/_internal/commands/hash.py   |    58 [31m-[m
+ .../site-packages/pip/_internal/commands/help.py   |    40 [31m-[m
+ .../site-packages/pip/_internal/commands/index.py  |   173 [31m-[m
+ .../pip/_internal/commands/inspect.py              |    92 [31m-[m
+ .../pip/_internal/commands/install.py              |   904 [31m-[m
+ .../site-packages/pip/_internal/commands/list.py   |   408 [31m-[m
+ .../site-packages/pip/_internal/commands/lock.py   |   173 [31m-[m
+ .../site-packages/pip/_internal/commands/search.py |   178 [31m-[m
+ .../site-packages/pip/_internal/commands/show.py   |   237 [31m-[m
+ .../pip/_internal/commands/uninstall.py            |   113 [31m-[m
+ .../site-packages/pip/_internal/commands/wheel.py  |   177 [31m-[m
+ .../site-packages/pip/_internal/configuration.py   |   395 [31m-[m
+ .../pip/_internal/distributions/__init__.py        |    21 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m1021[m -> [32m0[m bytes
+ .../distributions/__pycache__/base.cpython-311.pyc |   Bin [31m3277[m -> [32m0[m bytes
+ .../__pycache__/installed.cpython-311.pyc          |   Bin [31m1978[m -> [32m0[m bytes
+ .../__pycache__/sdist.cpython-311.pyc              |   Bin [31m10734[m -> [32m0[m bytes
+ .../__pycache__/wheel.cpython-311.pyc              |   Bin [31m2570[m -> [32m0[m bytes
+ .../pip/_internal/distributions/base.py            |    57 [31m-[m
+ .../pip/_internal/distributions/installed.py       |    34 [31m-[m
+ .../pip/_internal/distributions/sdist.py           |   193 [31m-[m
+ .../pip/_internal/distributions/wheel.py           |    45 [31m-[m
+ venv/Lib/site-packages/pip/_internal/exceptions.py |  1145 [31m--[m
+ .../site-packages/pip/_internal/index/__init__.py  |     1 [31m-[m
+ .../index/__pycache__/__init__.cpython-311.pyc     |   Bin [31m216[m -> [32m0[m bytes
+ .../index/__pycache__/collector.cpython-311.pyc    |   Bin [31m24616[m -> [32m0[m bytes
+ .../__pycache__/package_finder.cpython-311.pyc     |   Bin [31m47813[m -> [32m0[m bytes
+ .../index/__pycache__/sources.cpython-311.pyc      |   Bin [31m13573[m -> [32m0[m bytes
+ .../site-packages/pip/_internal/index/collector.py |   510 [31m-[m
+ .../pip/_internal/index/package_finder.py          |  1152 [31m--[m
+ .../site-packages/pip/_internal/index/sources.py   |   286 [31m-[m
+ .../pip/_internal/locations/__init__.py            |   438 [31m-[m
+ .../locations/__pycache__/__init__.cpython-311.pyc |   Bin [31m16289[m -> [32m0[m bytes
+ .../__pycache__/_distutils.cpython-311.pyc         |   Bin [31m7238[m -> [32m0[m bytes
+ .../__pycache__/_sysconfig.cpython-311.pyc         |   Bin [31m8915[m -> [32m0[m bytes
+ .../locations/__pycache__/base.cpython-311.pyc     |   Bin [31m3940[m -> [32m0[m bytes
+ .../pip/_internal/locations/_distutils.py          |   173 [31m-[m
+ .../pip/_internal/locations/_sysconfig.py          |   218 [31m-[m
+ .../site-packages/pip/_internal/locations/base.py  |    82 [31m-[m
+ venv/Lib/site-packages/pip/_internal/main.py       |    12 [31m-[m
+ .../pip/_internal/metadata/__init__.py             |   169 [31m-[m
+ .../metadata/__pycache__/__init__.cpython-311.pyc  |   Bin [31m7426[m -> [32m0[m bytes
+ .../metadata/__pycache__/_json.cpython-311.pyc     |   Bin [31m3602[m -> [32m0[m bytes
+ .../metadata/__pycache__/base.cpython-311.pyc      |   Bin [31m37377[m -> [32m0[m bytes
+ .../__pycache__/pkg_resources.cpython-311.pyc      |   Bin [31m18038[m -> [32m0[m bytes
+ .../site-packages/pip/_internal/metadata/_json.py  |    87 [31m-[m
+ .../site-packages/pip/_internal/metadata/base.py   |   690 [31m-[m
+ .../pip/_internal/metadata/importlib/__init__.py   |     6 [31m-[m
+ .../importlib/__pycache__/__init__.cpython-311.pyc |   Bin [31m376[m -> [32m0[m bytes
+ .../importlib/__pycache__/_compat.cpython-311.pyc  |   Bin [31m4718[m -> [32m0[m bytes
+ .../importlib/__pycache__/_dists.cpython-311.pyc   |   Bin [31m14519[m -> [32m0[m bytes
+ .../importlib/__pycache__/_envs.cpython-311.pyc    |   Bin [31m9263[m -> [32m0[m bytes
+ .../pip/_internal/metadata/importlib/_compat.py    |    87 [31m-[m
+ .../pip/_internal/metadata/importlib/_dists.py     |   235 [31m-[m
+ .../pip/_internal/metadata/importlib/_envs.py      |   148 [31m-[m
+ .../pip/_internal/metadata/pkg_resources.py        |   298 [31m-[m
+ .../site-packages/pip/_internal/models/__init__.py |     1 [31m-[m
+ .../models/__pycache__/__init__.cpython-311.pyc    |   Bin [31m250[m -> [32m0[m bytes
+ .../models/__pycache__/candidate.cpython-311.pyc   |   Bin [31m1967[m -> [32m0[m bytes
+ .../models/__pycache__/direct_url.cpython-311.pyc  |   Bin [31m2292[m -> [32m0[m bytes
+ .../__pycache__/format_control.cpython-311.pyc     |   Bin [31m4485[m -> [32m0[m bytes
+ .../models/__pycache__/index.cpython-311.pyc       |   Bin [31m1884[m -> [32m0[m bytes
+ .../installation_report.cpython-311.pyc            |   Bin [31m2620[m -> [32m0[m bytes
+ .../models/__pycache__/link.cpython-311.pyc        |   Bin [31m31058[m -> [32m0[m bytes
+ .../__pycache__/release_control.cpython-311.pyc    |   Bin [31m4623[m -> [32m0[m bytes
+ .../models/__pycache__/scheme.cpython-311.pyc      |   Bin [31m1118[m -> [32m0[m bytes
+ .../__pycache__/search_scope.cpython-311.pyc       |   Bin [31m5675[m -> [32m0[m bytes
+ .../__pycache__/selection_prefs.cpython-311.pyc    |   Bin [31m1945[m -> [32m0[m bytes
+ .../__pycache__/target_python.cpython-311.pyc      |   Bin [31m5106[m -> [32m0[m bytes
+ .../models/__pycache__/wheel.cpython-311.pyc       |   Bin [31m5105[m -> [32m0[m bytes
+ .../pip/_internal/models/candidate.py              |    27 [31m-[m
+ .../pip/_internal/models/direct_url.py             |    42 [31m-[m
+ .../pip/_internal/models/format_control.py         |    78 [31m-[m
+ .../site-packages/pip/_internal/models/index.py    |    28 [31m-[m
+ .../pip/_internal/models/installation_report.py    |    57 [31m-[m
+ .../Lib/site-packages/pip/_internal/models/link.py |   657 [31m-[m
+ .../pip/_internal/models/release_control.py        |    91 [31m-[m
+ .../site-packages/pip/_internal/models/scheme.py   |    23 [31m-[m
+ .../pip/_internal/models/search_scope.py           |   124 [31m-[m
+ .../pip/_internal/models/selection_prefs.py        |    36 [31m-[m
+ .../pip/_internal/models/target_python.py          |   122 [31m-[m
+ .../site-packages/pip/_internal/models/wheel.py    |    80 [31m-[m
+ .../pip/_internal/network/__init__.py              |     1 [31m-[m
+ .../network/__pycache__/__init__.cpython-311.pyc   |   Bin [31m238[m -> [32m0[m bytes
+ .../network/__pycache__/auth.cpython-311.pyc       |   Bin [31m24030[m -> [32m0[m bytes
+ .../network/__pycache__/cache.cpython-311.pyc      |   Bin [31m9655[m -> [32m0[m bytes
+ .../network/__pycache__/download.cpython-311.pyc   |   Bin [31m18639[m -> [32m0[m bytes
+ .../network/__pycache__/lazy_wheel.cpython-311.pyc |   Bin [31m12861[m -> [32m0[m bytes
+ .../network/__pycache__/session.cpython-311.pyc    |   Bin [31m22496[m -> [32m0[m bytes
+ .../network/__pycache__/utils.cpython-311.pyc      |   Bin [31m7088[m -> [32m0[m bytes
+ .../network/__pycache__/xmlrpc.cpython-311.pyc     |   Bin [31m3206[m -> [32m0[m bytes
+ .../site-packages/pip/_internal/network/auth.py    |   587 [31m-[m
+ .../site-packages/pip/_internal/network/cache.py   |   128 [31m-[m
+ .../pip/_internal/network/download.py              |   387 [31m-[m
+ .../pip/_internal/network/lazy_wheel.py            |   215 [31m-[m
+ .../site-packages/pip/_internal/network/session.py |   532 [31m-[m
+ .../site-packages/pip/_internal/network/utils.py   |   206 [31m-[m
+ .../site-packages/pip/_internal/network/xmlrpc.py  |    61 [31m-[m
+ .../pip/_internal/operations/__init__.py           |     0
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m185[m -> [32m0[m bytes
+ .../operations/__pycache__/check.cpython-311.pyc   |   Bin [31m8064[m -> [32m0[m bytes
+ .../operations/__pycache__/freeze.cpython-311.pyc  |   Bin [31m11671[m -> [32m0[m bytes
+ .../operations/__pycache__/prepare.cpython-311.pyc |   Bin [31m34219[m -> [32m0[m bytes
+ .../pip/_internal/operations/build/__init__.py     |     0
+ .../build/__pycache__/__init__.cpython-311.pyc     |   Bin [31m191[m -> [32m0[m bytes
+ .../__pycache__/build_tracker.cpython-311.pyc      |   Bin [31m8687[m -> [32m0[m bytes
+ .../build/__pycache__/metadata.cpython-311.pyc     |   Bin [31m2255[m -> [32m0[m bytes
+ .../__pycache__/metadata_editable.cpython-311.pyc  |   Bin [31m2311[m -> [32m0[m bytes
+ .../build/__pycache__/wheel.cpython-311.pyc        |   Bin [31m1937[m -> [32m0[m bytes
+ .../__pycache__/wheel_editable.cpython-311.pyc     |   Bin [31m2381[m -> [32m0[m bytes
+ .../_internal/operations/build/build_tracker.py    |   140 [31m-[m
+ .../pip/_internal/operations/build/metadata.py     |    38 [31m-[m
+ .../operations/build/metadata_editable.py          |    41 [31m-[m
+ .../pip/_internal/operations/build/wheel.py        |    38 [31m-[m
+ .../_internal/operations/build/wheel_editable.py   |    47 [31m-[m
+ .../pip/_internal/operations/check.py              |   174 [31m-[m
+ .../pip/_internal/operations/freeze.py             |   259 [31m-[m
+ .../pip/_internal/operations/install/__init__.py   |     1 [31m-[m
+ .../install/__pycache__/__init__.cpython-311.pyc   |   Bin [31m250[m -> [32m0[m bytes
+ .../install/__pycache__/wheel.cpython-311.pyc      |   Bin [31m40517[m -> [32m0[m bytes
+ .../pip/_internal/operations/install/wheel.py      |   764 [31m-[m
+ .../pip/_internal/operations/prepare.py            |   896 [31m-[m
+ venv/Lib/site-packages/pip/_internal/pyproject.py  |   123 [31m-[m
+ .../site-packages/pip/_internal/req/__init__.py    |   105 [31m-[m
+ .../req/__pycache__/__init__.cpython-311.pyc       |   Bin [31m4657[m -> [32m0[m bytes
+ .../req/__pycache__/constructors.cpython-311.pyc   |   Bin [31m26710[m -> [32m0[m bytes
+ .../req/__pycache__/pep723.cpython-311.pyc         |   Bin [31m3171[m -> [32m0[m bytes
+ .../req_dependency_group.cpython-311.pyc           |   Bin [31m5495[m -> [32m0[m bytes
+ .../req/__pycache__/req_file.cpython-311.pyc       |   Bin [31m26005[m -> [32m0[m bytes
+ .../req/__pycache__/req_install.cpython-311.pyc    |   Bin [31m36644[m -> [32m0[m bytes
+ .../req/__pycache__/req_set.cpython-311.pyc        |   Bin [31m5915[m -> [32m0[m bytes
+ .../req/__pycache__/req_uninstall.cpython-311.pyc  |   Bin [31m36123[m -> [32m0[m bytes
+ .../pip/_internal/req/constructors.py              |   662 [31m-[m
+ venv/Lib/site-packages/pip/_internal/req/pep723.py |    41 [31m-[m
+ .../pip/_internal/req/req_dependency_group.py      |    86 [31m-[m
+ .../site-packages/pip/_internal/req/req_file.py    |   622 [31m-[m
+ .../site-packages/pip/_internal/req/req_install.py |   842 [31m-[m
+ .../Lib/site-packages/pip/_internal/req/req_set.py |    81 [31m-[m
+ .../pip/_internal/req/req_uninstall.py             |   644 [31m-[m
+ .../pip/_internal/resolution/__init__.py           |     0
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m185[m -> [32m0[m bytes
+ .../resolution/__pycache__/base.cpython-311.pyc    |   Bin [31m1314[m -> [32m0[m bytes
+ .../site-packages/pip/_internal/resolution/base.py |    20 [31m-[m
+ .../pip/_internal/resolution/legacy/__init__.py    |     0
+ .../legacy/__pycache__/__init__.cpython-311.pyc    |   Bin [31m192[m -> [32m0[m bytes
+ .../legacy/__pycache__/resolver.cpython-311.pyc    |   Bin [31m23503[m -> [32m0[m bytes
+ .../pip/_internal/resolution/legacy/resolver.py    |   598 [31m-[m
+ .../_internal/resolution/resolvelib/__init__.py    |     0
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m196[m -> [32m0[m bytes
+ .../resolvelib/__pycache__/base.cpython-311.pyc    |   Bin [31m11555[m -> [32m0[m bytes
+ .../__pycache__/candidates.cpython-311.pyc         |   Bin [31m30404[m -> [32m0[m bytes
+ .../resolvelib/__pycache__/factory.cpython-311.pyc |   Bin [31m39765[m -> [32m0[m bytes
+ .../__pycache__/found_candidates.cpython-311.pyc   |   Bin [31m7136[m -> [32m0[m bytes
+ .../__pycache__/provider.cpython-311.pyc           |   Bin [31m13597[m -> [32m0[m bytes
+ .../__pycache__/reporter.cpython-311.pyc           |   Bin [31m6420[m -> [32m0[m bytes
+ .../__pycache__/requirements.cpython-311.pyc       |   Bin [31m15849[m -> [32m0[m bytes
+ .../__pycache__/resolver.cpython-311.pyc           |   Bin [31m13888[m -> [32m0[m bytes
+ .../pip/_internal/resolution/resolvelib/base.py    |   164 [31m-[m
+ .../_internal/resolution/resolvelib/candidates.py  |   598 [31m-[m
+ .../pip/_internal/resolution/resolvelib/factory.py |   901 [31m-[m
+ .../resolution/resolvelib/found_candidates.py      |   166 [31m-[m
+ .../_internal/resolution/resolvelib/provider.py    |   309 [31m-[m
+ .../_internal/resolution/resolvelib/reporter.py    |    98 [31m-[m
+ .../resolution/resolvelib/requirements.py          |   251 [31m-[m
+ .../_internal/resolution/resolvelib/resolver.py    |   341 [31m-[m
+ .../pip/_internal/self_outdated_check.py           |   246 [31m-[m
+ .../site-packages/pip/_internal/utils/__init__.py  |     0
+ .../utils/__pycache__/__init__.cpython-311.pyc     |   Bin [31m180[m -> [32m0[m bytes
+ .../utils/__pycache__/_jaraco_text.cpython-311.pyc |   Bin [31m4743[m -> [32m0[m bytes
+ .../utils/__pycache__/_log.cpython-311.pyc         |   Bin [31m2001[m -> [32m0[m bytes
+ .../utils/__pycache__/appdirs.cpython-311.pyc      |   Bin [31m2570[m -> [32m0[m bytes
+ .../utils/__pycache__/compat.cpython-311.pyc       |   Bin [31m3628[m -> [32m0[m bytes
+ .../__pycache__/compatibility_tags.cpython-311.pyc |   Bin [31m8044[m -> [32m0[m bytes
+ .../utils/__pycache__/datetime.cpython-311.pyc     |   Bin [31m1584[m -> [32m0[m bytes
+ .../utils/__pycache__/deprecation.cpython-311.pyc  |   Bin [31m5469[m -> [32m0[m bytes
+ .../__pycache__/direct_url_helpers.cpython-311.pyc |   Bin [31m3816[m -> [32m0[m bytes
+ .../utils/__pycache__/egg_link.cpython-311.pyc     |   Bin [31m3474[m -> [32m0[m bytes
+ .../utils/__pycache__/entrypoints.cpython-311.pyc  |   Bin [31m4291[m -> [32m0[m bytes
+ .../utils/__pycache__/filesystem.cpython-311.pyc   |   Bin [31m11132[m -> [32m0[m bytes
+ .../utils/__pycache__/filetypes.cpython-311.pyc    |   Bin [31m1242[m -> [32m0[m bytes
+ .../utils/__pycache__/glibc.cpython-311.pyc        |   Bin [31m2606[m -> [32m0[m bytes
+ .../utils/__pycache__/hashes.cpython-311.pyc       |   Bin [31m8926[m -> [32m0[m bytes
+ .../utils/__pycache__/logging.cpython-311.pyc      |   Bin [31m17462[m -> [32m0[m bytes
+ .../utils/__pycache__/misc.cpython-311.pyc         |   Bin [31m37701[m -> [32m0[m bytes
+ .../utils/__pycache__/packaging.cpython-311.pyc    |   Bin [31m2014[m -> [32m0[m bytes
+ .../utils/__pycache__/pylock.cpython-311.pyc       |   Bin [31m12057[m -> [32m0[m bytes
+ .../utils/__pycache__/retry.cpython-311.pyc        |   Bin [31m2289[m -> [32m0[m bytes
+ .../utils/__pycache__/subprocess.cpython-311.pyc   |   Bin [31m9444[m -> [32m0[m bytes
+ .../utils/__pycache__/temp_dir.cpython-311.pyc     |   Bin [31m13266[m -> [32m0[m bytes
+ .../utils/__pycache__/unpacking.cpython-311.pyc    |   Bin [31m18302[m -> [32m0[m bytes
+ .../utils/__pycache__/urls.cpython-311.pyc         |   Bin [31m2271[m -> [32m0[m bytes
+ .../utils/__pycache__/virtualenv.cpython-311.pyc   |   Bin [31m3277[m -> [32m0[m bytes
+ .../utils/__pycache__/wheel.cpython-311.pyc        |   Bin [31m6917[m -> [32m0[m bytes
+ .../pip/_internal/utils/_jaraco_text.py            |   109 [31m-[m
+ venv/Lib/site-packages/pip/_internal/utils/_log.py |    38 [31m-[m
+ .../site-packages/pip/_internal/utils/appdirs.py   |    52 [31m-[m
+ .../site-packages/pip/_internal/utils/compat.py    |    91 [31m-[m
+ .../pip/_internal/utils/compatibility_tags.py      |   201 [31m-[m
+ .../site-packages/pip/_internal/utils/datetime.py  |    28 [31m-[m
+ .../pip/_internal/utils/deprecation.py             |   144 [31m-[m
+ .../pip/_internal/utils/direct_url_helpers.py      |    92 [31m-[m
+ .../site-packages/pip/_internal/utils/egg_link.py  |    81 [31m-[m
+ .../pip/_internal/utils/entrypoints.py             |    88 [31m-[m
+ .../pip/_internal/utils/filesystem.py              |   201 [31m-[m
+ .../site-packages/pip/_internal/utils/filetypes.py |    24 [31m-[m
+ .../Lib/site-packages/pip/_internal/utils/glibc.py |   102 [31m-[m
+ .../site-packages/pip/_internal/utils/hashes.py    |   150 [31m-[m
+ .../site-packages/pip/_internal/utils/logging.py   |   404 [31m-[m
+ venv/Lib/site-packages/pip/_internal/utils/misc.py |   815 [31m-[m
+ .../site-packages/pip/_internal/utils/packaging.py |    44 [31m-[m
+ .../site-packages/pip/_internal/utils/pylock.py    |   299 [31m-[m
+ .../Lib/site-packages/pip/_internal/utils/retry.py |    46 [31m-[m
+ .../pip/_internal/utils/subprocess.py              |   249 [31m-[m
+ .../site-packages/pip/_internal/utils/temp_dir.py  |   293 [31m-[m
+ .../site-packages/pip/_internal/utils/unpacking.py |   407 [31m-[m
+ venv/Lib/site-packages/pip/_internal/utils/urls.py |    58 [31m-[m
+ .../pip/_internal/utils/virtualenv.py              |    71 [31m-[m
+ .../Lib/site-packages/pip/_internal/utils/wheel.py |   132 [31m-[m
+ .../site-packages/pip/_internal/vcs/__init__.py    |    15 [31m-[m
+ .../vcs/__pycache__/__init__.cpython-311.pyc       |   Bin [31m615[m -> [32m0[m bytes
+ .../vcs/__pycache__/bazaar.cpython-311.pyc         |   Bin [31m5858[m -> [32m0[m bytes
+ .../_internal/vcs/__pycache__/git.cpython-311.pyc  |   Bin [31m22532[m -> [32m0[m bytes
+ .../vcs/__pycache__/mercurial.cpython-311.pyc      |   Bin [31m8761[m -> [32m0[m bytes
+ .../vcs/__pycache__/subversion.cpython-311.pyc     |   Bin [31m14238[m -> [32m0[m bytes
+ .../vcs/__pycache__/versioncontrol.cpython-311.pyc |   Bin [31m31255[m -> [32m0[m bytes
+ venv/Lib/site-packages/pip/_internal/vcs/bazaar.py |   130 [31m-[m
+ venv/Lib/site-packages/pip/_internal/vcs/git.py    |   574 [31m-[m
+ .../site-packages/pip/_internal/vcs/mercurial.py   |   186 [31m-[m
+ .../site-packages/pip/_internal/vcs/subversion.py  |   335 [31m-[m
+ .../pip/_internal/vcs/versioncontrol.py            |   694 [31m-[m
+ .../site-packages/pip/_internal/wheel_builder.py   |   265 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/README.rst      |   178 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/__init__.py     |   117 [31m-[m
+ .../_vendor/__pycache__/__init__.cpython-311.pyc   |   Bin [31m5465[m -> [32m0[m bytes
+ venv/Lib/site-packages/pip/_vendor/bom.cdx.json    |   231 [31m-[m
+ .../pip/_vendor/cachecontrol/LICENSE.txt           |    13 [31m-[m
+ .../pip/_vendor/cachecontrol/__init__.py           |    32 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m988[m -> [32m0[m bytes
+ .../cachecontrol/__pycache__/_cmd.cpython-311.pyc  |   Bin [31m3010[m -> [32m0[m bytes
+ .../__pycache__/adapter.cpython-311.pyc            |   Bin [31m7090[m -> [32m0[m bytes
+ .../cachecontrol/__pycache__/cache.cpython-311.pyc |   Bin [31m4483[m -> [32m0[m bytes
+ .../__pycache__/controller.cpython-311.pyc         |   Bin [31m18561[m -> [32m0[m bytes
+ .../__pycache__/filewrapper.cpython-311.pyc        |   Bin [31m4802[m -> [32m0[m bytes
+ .../__pycache__/heuristics.cpython-311.pyc         |   Bin [31m7550[m -> [32m0[m bytes
+ .../__pycache__/serialize.cpython-311.pyc          |   Bin [31m5920[m -> [32m0[m bytes
+ .../__pycache__/wrapper.cpython-311.pyc            |   Bin [31m1851[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/cachecontrol/_cmd.py |    70 [31m-[m
+ .../pip/_vendor/cachecontrol/adapter.py            |   167 [31m-[m
+ .../pip/_vendor/cachecontrol/cache.py              |    75 [31m-[m
+ .../pip/_vendor/cachecontrol/caches/__init__.py    |     8 [31m-[m
+ .../caches/__pycache__/__init__.cpython-311.pyc    |   Bin [31m460[m -> [32m0[m bytes
+ .../caches/__pycache__/file_cache.cpython-311.pyc  |   Bin [31m8185[m -> [32m0[m bytes
+ .../caches/__pycache__/redis_cache.cpython-311.pyc |   Bin [31m3067[m -> [32m0[m bytes
+ .../pip/_vendor/cachecontrol/caches/file_cache.py  |   145 [31m-[m
+ .../pip/_vendor/cachecontrol/caches/redis_cache.py |    48 [31m-[m
+ .../pip/_vendor/cachecontrol/controller.py         |   511 [31m-[m
+ .../pip/_vendor/cachecontrol/filewrapper.py        |   121 [31m-[m
+ .../pip/_vendor/cachecontrol/heuristics.py         |   157 [31m-[m
+ .../pip/_vendor/cachecontrol/py.typed              |     0
+ .../pip/_vendor/cachecontrol/serialize.py          |   146 [31m-[m
+ .../pip/_vendor/cachecontrol/wrapper.py            |    43 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/certifi/LICENSE |    20 [31m-[m
+ .../site-packages/pip/_vendor/certifi/__init__.py  |     4 [31m-[m
+ .../site-packages/pip/_vendor/certifi/__main__.py  |    12 [31m-[m
+ .../certifi/__pycache__/__init__.cpython-311.pyc   |   Bin [31m322[m -> [32m0[m bytes
+ .../certifi/__pycache__/__main__.cpython-311.pyc   |   Bin [31m723[m -> [32m0[m bytes
+ .../certifi/__pycache__/core.cpython-311.pyc       |   Bin [31m2398[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/certifi/cacert.pem   |  3863 [31m-----[m
+ venv/Lib/site-packages/pip/_vendor/certifi/core.py |    83 [31m-[m
+ .../Lib/site-packages/pip/_vendor/certifi/py.typed |     0
+ .../site-packages/pip/_vendor/distlib/LICENSE.txt  |   284 [31m-[m
+ .../site-packages/pip/_vendor/distlib/__init__.py  |    33 [31m-[m
+ .../distlib/__pycache__/__init__.cpython-311.pyc   |   Bin [31m1449[m -> [32m0[m bytes
+ .../distlib/__pycache__/compat.cpython-311.pyc     |   Bin [31m52121[m -> [32m0[m bytes
+ .../distlib/__pycache__/resources.cpython-311.pyc  |   Bin [31m19618[m -> [32m0[m bytes
+ .../distlib/__pycache__/scripts.cpython-311.pyc    |   Bin [31m21849[m -> [32m0[m bytes
+ .../distlib/__pycache__/util.cpython-311.pyc       |   Bin [31m99670[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/distlib/compat.py    |  1107 [31m--[m
+ .../site-packages/pip/_vendor/distlib/resources.py |   372 [31m-[m
+ .../site-packages/pip/_vendor/distlib/scripts.py   |   451 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/distlib/t32.exe |   Bin [31m97792[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/distlib/t64-arm.exe  |   Bin [31m182784[m -> [32m0[m bytes
+ venv/Lib/site-packages/pip/_vendor/distlib/t64.exe |   Bin [31m108032[m -> [32m0[m bytes
+ venv/Lib/site-packages/pip/_vendor/distlib/util.py |  2021 [31m---[m
+ venv/Lib/site-packages/pip/_vendor/distlib/w32.exe |   Bin [31m91648[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/distlib/w64-arm.exe  |   Bin [31m168448[m -> [32m0[m bytes
+ venv/Lib/site-packages/pip/_vendor/distlib/w64.exe |   Bin [31m101888[m -> [32m0[m bytes
+ venv/Lib/site-packages/pip/_vendor/distro/LICENSE  |   202 [31m-[m
+ .../site-packages/pip/_vendor/distro/__init__.py   |    54 [31m-[m
+ .../site-packages/pip/_vendor/distro/__main__.py   |     4 [31m-[m
+ .../distro/__pycache__/__init__.cpython-311.pyc    |   Bin [31m1178[m -> [32m0[m bytes
+ .../distro/__pycache__/__main__.cpython-311.pyc    |   Bin [31m312[m -> [32m0[m bytes
+ .../distro/__pycache__/distro.cpython-311.pyc      |   Bin [31m57802[m -> [32m0[m bytes
+ .../Lib/site-packages/pip/_vendor/distro/distro.py |  1403 [31m--[m
+ venv/Lib/site-packages/pip/_vendor/distro/py.typed |     0
+ venv/Lib/site-packages/pip/_vendor/idna/LICENSE.md |    31 [31m-[m
+ .../Lib/site-packages/pip/_vendor/idna/__init__.py |    45 [31m-[m
+ .../Lib/site-packages/pip/_vendor/idna/__main__.py |     6 [31m-[m
+ .../idna/__pycache__/__init__.cpython-311.pyc      |   Bin [31m1084[m -> [32m0[m bytes
+ .../idna/__pycache__/__main__.cpython-311.pyc      |   Bin [31m383[m -> [32m0[m bytes
+ .../_vendor/idna/__pycache__/cli.cpython-311.pyc   |   Bin [31m6606[m -> [32m0[m bytes
+ .../_vendor/idna/__pycache__/codec.cpython-311.pyc |   Bin [31m7067[m -> [32m0[m bytes
+ .../idna/__pycache__/compat.cpython-311.pyc        |   Bin [31m2024[m -> [32m0[m bytes
+ .../_vendor/idna/__pycache__/core.cpython-311.pyc  |   Bin [31m31532[m -> [32m0[m bytes
+ .../idna/__pycache__/idnadata.cpython-311.pyc      |   Bin [31m22036[m -> [32m0[m bytes
+ .../idna/__pycache__/intranges.cpython-311.pyc     |   Bin [31m2901[m -> [32m0[m bytes
+ .../idna/__pycache__/package_data.cpython-311.pyc  |   Bin [31m200[m -> [32m0[m bytes
+ .../idna/__pycache__/uts46data.cpython-311.pyc     |   Bin [31m96332[m -> [32m0[m bytes
+ venv/Lib/site-packages/pip/_vendor/idna/cli.py     |   128 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/idna/codec.py   |   159 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/idna/compat.py  |    41 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/idna/core.py    |   648 [31m-[m
+ .../Lib/site-packages/pip/_vendor/idna/idnadata.py |  1897 [31m---[m
+ .../site-packages/pip/_vendor/idna/intranges.py    |    55 [31m-[m
+ .../site-packages/pip/_vendor/idna/package_data.py |     1 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/idna/py.typed   |     0
+ .../site-packages/pip/_vendor/idna/uts46data.py    | 16896 [31m-------------------[m
+ venv/Lib/site-packages/pip/_vendor/msgpack/COPYING |    14 [31m-[m
+ .../site-packages/pip/_vendor/msgpack/__init__.py  |    55 [31m-[m
+ .../msgpack/__pycache__/__init__.cpython-311.pyc   |   Bin [31m1962[m -> [32m0[m bytes
+ .../msgpack/__pycache__/exceptions.cpython-311.pyc |   Bin [31m2359[m -> [32m0[m bytes
+ .../msgpack/__pycache__/ext.cpython-311.pyc        |   Bin [31m8711[m -> [32m0[m bytes
+ .../msgpack/__pycache__/fallback.cpython-311.pyc   |   Bin [31m44751[m -> [32m0[m bytes
+ .../pip/_vendor/msgpack/exceptions.py              |    48 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/msgpack/ext.py  |   170 [31m-[m
+ .../site-packages/pip/_vendor/msgpack/fallback.py  |   929 [31m-[m
+ .../site-packages/pip/_vendor/packaging/LICENSE    |     3 [31m-[m
+ .../pip/_vendor/packaging/LICENSE.APACHE           |   177 [31m-[m
+ .../pip/_vendor/packaging/LICENSE.BSD              |    23 [31m-[m
+ .../pip/_vendor/packaging/__init__.py              |    15 [31m-[m
+ .../packaging/__pycache__/__init__.cpython-311.pyc |   Bin [31m542[m -> [32m0[m bytes
+ .../packaging/__pycache__/_elffile.cpython-311.pyc |   Bin [31m5407[m -> [32m0[m bytes
+ .../__pycache__/_manylinux.cpython-311.pyc         |   Bin [31m11126[m -> [32m0[m bytes
+ .../__pycache__/_musllinux.cpython-311.pyc         |   Bin [31m5305[m -> [32m0[m bytes
+ .../packaging/__pycache__/_parser.cpython-311.pyc  |   Bin [31m18076[m -> [32m0[m bytes
+ .../__pycache__/_structures.cpython-311.pyc        |   Bin [31m1802[m -> [32m0[m bytes
+ .../__pycache__/_tokenizer.cpython-311.pyc         |   Bin [31m8878[m -> [32m0[m bytes
+ .../__pycache__/dependency_groups.cpython-311.pyc  |   Bin [31m12577[m -> [32m0[m bytes
+ .../__pycache__/direct_url.cpython-311.pyc         |   Bin [31m16460[m -> [32m0[m bytes
+ .../packaging/__pycache__/errors.cpython-311.pyc   |   Bin [31m4765[m -> [32m0[m bytes
+ .../packaging/__pycache__/markers.cpython-311.pyc  |   Bin [31m19928[m -> [32m0[m bytes
+ .../packaging/__pycache__/metadata.cpython-311.pyc |   Bin [31m35843[m -> [32m0[m bytes
+ .../packaging/__pycache__/pylock.cpython-311.pyc   |   Bin [31m41829[m -> [32m0[m bytes
+ .../__pycache__/requirements.cpython-311.pyc       |   Bin [31m6524[m -> [32m0[m bytes
+ .../__pycache__/specifiers.cpython-311.pyc         |   Bin [31m80995[m -> [32m0[m bytes
+ .../packaging/__pycache__/tags.cpython-311.pyc     |   Bin [31m41163[m -> [32m0[m bytes
+ .../packaging/__pycache__/utils.cpython-311.pyc    |   Bin [31m12030[m -> [32m0[m bytes
+ .../packaging/__pycache__/version.cpython-311.pyc  |   Bin [31m43885[m -> [32m0[m bytes
+ .../pip/_vendor/packaging/_elffile.py              |   108 [31m-[m
+ .../pip/_vendor/packaging/_manylinux.py            |   262 [31m-[m
+ .../pip/_vendor/packaging/_musllinux.py            |    85 [31m-[m
+ .../site-packages/pip/_vendor/packaging/_parser.py |   393 [31m-[m
+ .../pip/_vendor/packaging/_structures.py           |    33 [31m-[m
+ .../pip/_vendor/packaging/_tokenizer.py            |   193 [31m-[m
+ .../pip/_vendor/packaging/dependency_groups.py     |   302 [31m-[m
+ .../pip/_vendor/packaging/direct_url.py            |   325 [31m-[m
+ .../site-packages/pip/_vendor/packaging/errors.py  |    94 [31m-[m
+ .../pip/_vendor/packaging/licenses/__init__.py     |   186 [31m-[m
+ .../licenses/__pycache__/__init__.cpython-311.pyc  |   Bin [31m6381[m -> [32m0[m bytes
+ .../licenses/__pycache__/_spdx.cpython-311.pyc     |   Bin [31m52890[m -> [32m0[m bytes
+ .../pip/_vendor/packaging/licenses/_spdx.py        |   799 [31m-[m
+ .../site-packages/pip/_vendor/packaging/markers.py |   492 [31m-[m
+ .../pip/_vendor/packaging/metadata.py              |   964 [31m--[m
+ .../site-packages/pip/_vendor/packaging/py.typed   |     0
+ .../site-packages/pip/_vendor/packaging/pylock.py  |   905 [31m-[m
+ .../pip/_vendor/packaging/requirements.py          |   129 [31m-[m
+ .../pip/_vendor/packaging/specifiers.py            |  1943 [31m---[m
+ .../site-packages/pip/_vendor/packaging/tags.py    |   932 [31m-[m
+ .../site-packages/pip/_vendor/packaging/utils.py   |   296 [31m-[m
+ .../site-packages/pip/_vendor/packaging/version.py |  1231 [31m--[m
+ .../pip/_vendor/pkg_resources/LICENSE              |    17 [31m-[m
+ .../pip/_vendor/pkg_resources/__init__.py          |  3676 [31m----[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m176812[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/platformdirs/LICENSE |    21 [31m-[m
+ .../pip/_vendor/platformdirs/__init__.py           |   917 [31m-[m
+ .../pip/_vendor/platformdirs/__main__.py           |    66 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m29090[m -> [32m0[m bytes
+ .../__pycache__/__main__.cpython-311.pyc           |   Bin [31m2481[m -> [32m0[m bytes
+ .../platformdirs/__pycache__/_xdg.cpython-311.pyc  |   Bin [31m15375[m -> [32m0[m bytes
+ .../__pycache__/android.cpython-311.pyc            |   Bin [31m15376[m -> [32m0[m bytes
+ .../platformdirs/__pycache__/api.cpython-311.pyc   |   Bin [31m22706[m -> [32m0[m bytes
+ .../platformdirs/__pycache__/macos.cpython-311.pyc |   Bin [31m15451[m -> [32m0[m bytes
+ .../platformdirs/__pycache__/unix.cpython-311.pyc  |   Bin [31m21727[m -> [32m0[m bytes
+ .../__pycache__/version.cpython-311.pyc            |   Bin [31m695[m -> [32m0[m bytes
+ .../__pycache__/windows.cpython-311.pyc            |   Bin [31m23285[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/platformdirs/_xdg.py |   171 [31m-[m
+ .../pip/_vendor/platformdirs/android.py            |   300 [31m-[m
+ .../site-packages/pip/_vendor/platformdirs/api.py  |   463 [31m-[m
+ .../pip/_vendor/platformdirs/macos.py              |   223 [31m-[m
+ .../pip/_vendor/platformdirs/py.typed              |     0
+ .../site-packages/pip/_vendor/platformdirs/unix.py |   321 [31m-[m
+ .../pip/_vendor/platformdirs/version.py            |    24 [31m-[m
+ .../pip/_vendor/platformdirs/windows.py            |   395 [31m-[m
+ .../Lib/site-packages/pip/_vendor/pygments/LICENSE |    25 [31m-[m
+ .../site-packages/pip/_vendor/pygments/__init__.py |    82 [31m-[m
+ .../site-packages/pip/_vendor/pygments/__main__.py |    17 [31m-[m
+ .../pygments/__pycache__/__init__.cpython-311.pyc  |   Bin [31m3816[m -> [32m0[m bytes
+ .../pygments/__pycache__/__main__.cpython-311.pyc  |   Bin [31m765[m -> [32m0[m bytes
+ .../pygments/__pycache__/console.cpython-311.pyc   |   Bin [31m3035[m -> [32m0[m bytes
+ .../pygments/__pycache__/filter.cpython-311.pyc    |   Bin [31m3482[m -> [32m0[m bytes
+ .../pygments/__pycache__/formatter.cpython-311.pyc |   Bin [31m4965[m -> [32m0[m bytes
+ .../pygments/__pycache__/lexer.cpython-311.pyc     |   Bin [31m42443[m -> [32m0[m bytes
+ .../pygments/__pycache__/modeline.cpython-311.pyc  |   Bin [31m1709[m -> [32m0[m bytes
+ .../pygments/__pycache__/plugin.cpython-311.pyc    |   Bin [31m2921[m -> [32m0[m bytes
+ .../pygments/__pycache__/regexopt.cpython-311.pyc  |   Bin [31m5449[m -> [32m0[m bytes
+ .../pygments/__pycache__/scanner.cpython-311.pyc   |   Bin [31m4870[m -> [32m0[m bytes
+ .../pygments/__pycache__/sphinxext.cpython-311.pyc |   Bin [31m14003[m -> [32m0[m bytes
+ .../pygments/__pycache__/style.cpython-311.pyc     |   Bin [31m7452[m -> [32m0[m bytes
+ .../pygments/__pycache__/token.cpython-311.pyc     |   Bin [31m7488[m -> [32m0[m bytes
+ .../pygments/__pycache__/unistring.cpython-311.pyc |   Bin [31m33831[m -> [32m0[m bytes
+ .../pygments/__pycache__/util.cpython-311.pyc      |   Bin [31m15788[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/pygments/console.py  |    70 [31m-[m
+ .../site-packages/pip/_vendor/pygments/filter.py   |    70 [31m-[m
+ .../pip/_vendor/pygments/filters/__init__.py       |   942 [31m--[m
+ .../filters/__pycache__/__init__.cpython-311.pyc   |   Bin [31m40150[m -> [32m0[m bytes
+ .../pip/_vendor/pygments/formatter.py              |   129 [31m-[m
+ .../pip/_vendor/pygments/formatters/__init__.py    |   157 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m7764[m -> [32m0[m bytes
+ .../__pycache__/_mapping.cpython-311.pyc           |   Bin [31m4204[m -> [32m0[m bytes
+ .../pip/_vendor/pygments/formatters/_mapping.py    |    23 [31m-[m
+ .../site-packages/pip/_vendor/pygments/lexer.py    |   965 [31m--[m
+ .../pip/_vendor/pygments/lexers/__init__.py        |   362 [31m-[m
+ .../lexers/__pycache__/__init__.cpython-311.pyc    |   Bin [31m16418[m -> [32m0[m bytes
+ .../lexers/__pycache__/_mapping.cpython-311.pyc    |   Bin [31m70534[m -> [32m0[m bytes
+ .../lexers/__pycache__/python.cpython-311.pyc      |   Bin [31m43938[m -> [32m0[m bytes
+ .../pip/_vendor/pygments/lexers/_mapping.py        |   603 [31m-[m
+ .../pip/_vendor/pygments/lexers/python.py          |  1204 [31m--[m
+ .../site-packages/pip/_vendor/pygments/modeline.py |    43 [31m-[m
+ .../site-packages/pip/_vendor/pygments/plugin.py   |    74 [31m-[m
+ .../site-packages/pip/_vendor/pygments/regexopt.py |   102 [31m-[m
+ .../site-packages/pip/_vendor/pygments/scanner.py  |   104 [31m-[m
+ .../pip/_vendor/pygments/sphinxext.py              |   247 [31m-[m
+ .../site-packages/pip/_vendor/pygments/style.py    |   203 [31m-[m
+ .../pip/_vendor/pygments/styles/__init__.py        |    61 [31m-[m
+ .../styles/__pycache__/__init__.cpython-311.pyc    |   Bin [31m3093[m -> [32m0[m bytes
+ .../styles/__pycache__/_mapping.cpython-311.pyc    |   Bin [31m3652[m -> [32m0[m bytes
+ .../pip/_vendor/pygments/styles/_mapping.py        |    54 [31m-[m
+ .../site-packages/pip/_vendor/pygments/token.py    |   214 [31m-[m
+ .../pip/_vendor/pygments/unistring.py              |   153 [31m-[m
+ .../Lib/site-packages/pip/_vendor/pygments/util.py |   324 [31m-[m
+ .../pip/_vendor/pyproject_hooks/LICENSE            |    21 [31m-[m
+ .../pip/_vendor/pyproject_hooks/__init__.py        |    31 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m858[m -> [32m0[m bytes
+ .../__pycache__/_impl.cpython-311.pyc              |   Bin [31m20424[m -> [32m0[m bytes
+ .../pip/_vendor/pyproject_hooks/_impl.py           |   410 [31m-[m
+ .../pyproject_hooks/_in_process/__init__.py        |    21 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m1138[m -> [32m0[m bytes
+ .../__pycache__/_in_process.cpython-311.pyc        |   Bin [31m17452[m -> [32m0[m bytes
+ .../pyproject_hooks/_in_process/_in_process.py     |   389 [31m-[m
+ .../pip/_vendor/pyproject_hooks/py.typed           |     0
+ .../Lib/site-packages/pip/_vendor/requests/LICENSE |   175 [31m-[m
+ .../site-packages/pip/_vendor/requests/__init__.py |   214 [31m-[m
+ .../requests/__pycache__/__init__.cpython-311.pyc  |   Bin [31m6571[m -> [32m0[m bytes
+ .../__pycache__/__version__.cpython-311.pyc        |   Bin [31m568[m -> [32m0[m bytes
+ .../__pycache__/_internal_utils.cpython-311.pyc    |   Bin [31m2246[m -> [32m0[m bytes
+ .../requests/__pycache__/_types.cpython-311.pyc    |   Bin [31m8708[m -> [32m0[m bytes
+ .../requests/__pycache__/adapters.cpython-311.pyc  |   Bin [31m31797[m -> [32m0[m bytes
+ .../requests/__pycache__/api.cpython-311.pyc       |   Bin [31m8288[m -> [32m0[m bytes
+ .../requests/__pycache__/auth.cpython-311.pyc      |   Bin [31m17140[m -> [32m0[m bytes
+ .../requests/__pycache__/certs.cpython-311.pyc     |   Bin [31m714[m -> [32m0[m bytes
+ .../requests/__pycache__/compat.cpython-311.pyc    |   Bin [31m2425[m -> [32m0[m bytes
+ .../requests/__pycache__/cookies.cpython-311.pyc   |   Bin [31m30606[m -> [32m0[m bytes
+ .../__pycache__/exceptions.cpython-311.pyc         |   Bin [31m9593[m -> [32m0[m bytes
+ .../requests/__pycache__/help.cpython-311.pyc      |   Bin [31m4420[m -> [32m0[m bytes
+ .../requests/__pycache__/hooks.cpython-311.pyc     |   Bin [31m1867[m -> [32m0[m bytes
+ .../requests/__pycache__/models.cpython-311.pyc    |   Bin [31m45850[m -> [32m0[m bytes
+ .../requests/__pycache__/packages.cpython-311.pyc  |   Bin [31m1328[m -> [32m0[m bytes
+ .../requests/__pycache__/sessions.cpython-311.pyc  |   Bin [31m33920[m -> [32m0[m bytes
+ .../__pycache__/status_codes.cpython-311.pyc       |   Bin [31m6434[m -> [32m0[m bytes
+ .../__pycache__/structures.cpython-311.pyc         |   Bin [31m8187[m -> [32m0[m bytes
+ .../requests/__pycache__/utils.cpython-311.pyc     |   Bin [31m44877[m -> [32m0[m bytes
+ .../pip/_vendor/requests/__version__.py            |    14 [31m-[m
+ .../pip/_vendor/requests/_internal_utils.py        |    51 [31m-[m
+ .../site-packages/pip/_vendor/requests/_types.py   |   183 [31m-[m
+ .../site-packages/pip/_vendor/requests/adapters.py |   748 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/requests/api.py |   180 [31m-[m
+ .../Lib/site-packages/pip/_vendor/requests/auth.py |   354 [31m-[m
+ .../site-packages/pip/_vendor/requests/certs.py    |    18 [31m-[m
+ .../site-packages/pip/_vendor/requests/compat.py   |    96 [31m-[m
+ .../site-packages/pip/_vendor/requests/cookies.py  |   625 [31m-[m
+ .../pip/_vendor/requests/exceptions.py             |   162 [31m-[m
+ .../Lib/site-packages/pip/_vendor/requests/help.py |   127 [31m-[m
+ .../site-packages/pip/_vendor/requests/hooks.py    |    48 [31m-[m
+ .../site-packages/pip/_vendor/requests/models.py   |  1180 [31m--[m
+ .../site-packages/pip/_vendor/requests/packages.py |    25 [31m-[m
+ .../site-packages/pip/_vendor/requests/py.typed    |     0
+ .../site-packages/pip/_vendor/requests/sessions.py |   920 [31m-[m
+ .../pip/_vendor/requests/status_codes.py           |   128 [31m-[m
+ .../pip/_vendor/requests/structures.py             |   130 [31m-[m
+ .../site-packages/pip/_vendor/requests/utils.py    |  1155 [31m--[m
+ .../site-packages/pip/_vendor/resolvelib/LICENSE   |    13 [31m-[m
+ .../pip/_vendor/resolvelib/__init__.py             |    27 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m739[m -> [32m0[m bytes
+ .../__pycache__/providers.cpython-311.pyc          |   Bin [31m10428[m -> [32m0[m bytes
+ .../__pycache__/reporters.cpython-311.pyc          |   Bin [31m3651[m -> [32m0[m bytes
+ .../resolvelib/__pycache__/structs.cpython-311.pyc |   Bin [31m14137[m -> [32m0[m bytes
+ .../pip/_vendor/resolvelib/providers.py            |   196 [31m-[m
+ .../site-packages/pip/_vendor/resolvelib/py.typed  |     0
+ .../pip/_vendor/resolvelib/reporters.py            |    55 [31m-[m
+ .../pip/_vendor/resolvelib/resolvers/__init__.py   |    27 [31m-[m
+ .../resolvers/__pycache__/__init__.cpython-311.pyc |   Bin [31m875[m -> [32m0[m bytes
+ .../resolvers/__pycache__/abstract.cpython-311.pyc |   Bin [31m2779[m -> [32m0[m bytes
+ .../__pycache__/criterion.cpython-311.pyc          |   Bin [31m3516[m -> [32m0[m bytes
+ .../__pycache__/exceptions.cpython-311.pyc         |   Bin [31m5039[m -> [32m0[m bytes
+ .../__pycache__/resolution.cpython-311.pyc         |   Bin [31m28058[m -> [32m0[m bytes
+ .../pip/_vendor/resolvelib/resolvers/abstract.py   |    47 [31m-[m
+ .../pip/_vendor/resolvelib/resolvers/criterion.py  |    48 [31m-[m
+ .../pip/_vendor/resolvelib/resolvers/exceptions.py |    57 [31m-[m
+ .../pip/_vendor/resolvelib/resolvers/resolution.py |   627 [31m-[m
+ .../pip/_vendor/resolvelib/structs.py              |   209 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/LICENSE    |    19 [31m-[m
+ .../Lib/site-packages/pip/_vendor/rich/__init__.py |   177 [31m-[m
+ .../Lib/site-packages/pip/_vendor/rich/__main__.py |   245 [31m-[m
+ .../rich/__pycache__/__init__.cpython-311.pyc      |   Bin [31m7478[m -> [32m0[m bytes
+ .../rich/__pycache__/__main__.cpython-311.pyc      |   Bin [31m10718[m -> [32m0[m bytes
+ .../rich/__pycache__/_cell_widths.cpython-311.pyc  |   Bin [31m7868[m -> [32m0[m bytes
+ .../rich/__pycache__/_emoji_codes.cpython-311.pyc  |   Bin [31m208504[m -> [32m0[m bytes
+ .../__pycache__/_emoji_replace.cpython-311.pyc     |   Bin [31m1916[m -> [32m0[m bytes
+ .../__pycache__/_export_format.cpython-311.pyc     |   Bin [31m2335[m -> [32m0[m bytes
+ .../rich/__pycache__/_extension.cpython-311.pyc    |   Bin [31m617[m -> [32m0[m bytes
+ .../rich/__pycache__/_fileno.cpython-311.pyc       |   Bin [31m959[m -> [32m0[m bytes
+ .../rich/__pycache__/_inspect.cpython-311.pyc      |   Bin [31m14104[m -> [32m0[m bytes
+ .../rich/__pycache__/_log_render.cpython-311.pyc   |   Bin [31m4751[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/_loop.cpython-311.pyc |   Bin [31m2097[m -> [32m0[m bytes
+ .../rich/__pycache__/_null_file.cpython-311.pyc    |   Bin [31m4163[m -> [32m0[m bytes
+ .../rich/__pycache__/_palettes.cpython-311.pyc     |   Bin [31m5233[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/_pick.cpython-311.pyc |   Bin [31m777[m -> [32m0[m bytes
+ .../rich/__pycache__/_ratio.cpython-311.pyc        |   Bin [31m7742[m -> [32m0[m bytes
+ .../rich/__pycache__/_spinners.cpython-311.pyc     |   Bin [31m13666[m -> [32m0[m bytes
+ .../rich/__pycache__/_stack.cpython-311.pyc        |   Bin [31m1112[m -> [32m0[m bytes
+ .../rich/__pycache__/_timer.cpython-311.pyc        |   Bin [31m965[m -> [32m0[m bytes
+ .../__pycache__/_win32_console.cpython-311.pyc     |   Bin [31m29932[m -> [32m0[m bytes
+ .../rich/__pycache__/_windows.cpython-311.pyc      |   Bin [31m2812[m -> [32m0[m bytes
+ .../__pycache__/_windows_renderer.cpython-311.pyc  |   Bin [31m4003[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/_wrap.cpython-311.pyc |   Bin [31m3839[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/abc.cpython-311.pyc   |   Bin [31m1909[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/align.cpython-311.pyc |   Bin [31m13383[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/ansi.cpython-311.pyc  |   Bin [31m10497[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/bar.cpython-311.pyc   |   Bin [31m4531[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/box.cpython-311.pyc   |   Bin [31m12802[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/cells.cpython-311.pyc |   Bin [31m6527[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/color.cpython-311.pyc |   Bin [31m27761[m -> [32m0[m bytes
+ .../rich/__pycache__/color_triplet.cpython-311.pyc |   Bin [31m1857[m -> [32m0[m bytes
+ .../rich/__pycache__/columns.cpython-311.pyc       |   Bin [31m10628[m -> [32m0[m bytes
+ .../rich/__pycache__/console.cpython-311.pyc       |   Bin [31m125322[m -> [32m0[m bytes
+ .../rich/__pycache__/constrain.cpython-311.pyc     |   Bin [31m2449[m -> [32m0[m bytes
+ .../rich/__pycache__/containers.cpython-311.pyc    |   Bin [31m10795[m -> [32m0[m bytes
+ .../rich/__pycache__/control.cpython-311.pyc       |   Bin [31m11709[m -> [32m0[m bytes
+ .../__pycache__/default_styles.cpython-311.pyc     |   Bin [31m12781[m -> [32m0[m bytes
+ .../rich/__pycache__/diagnose.cpython-311.pyc      |   Bin [31m1837[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/emoji.cpython-311.pyc |   Bin [31m4632[m -> [32m0[m bytes
+ .../rich/__pycache__/errors.cpython-311.pyc        |   Bin [31m2313[m -> [32m0[m bytes
+ .../rich/__pycache__/file_proxy.cpython-311.pyc    |   Bin [31m4017[m -> [32m0[m bytes
+ .../rich/__pycache__/filesize.cpython-311.pyc      |   Bin [31m3252[m -> [32m0[m bytes
+ .../rich/__pycache__/highlighter.cpython-311.pyc   |   Bin [31m10973[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/json.cpython-311.pyc  |   Bin [31m6528[m -> [32m0[m bytes
+ .../rich/__pycache__/jupyter.cpython-311.pyc       |   Bin [31m6388[m -> [32m0[m bytes
+ .../rich/__pycache__/layout.cpython-311.pyc        |   Bin [31m23295[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/live.cpython-311.pyc  |   Bin [31m22390[m -> [32m0[m bytes
+ .../rich/__pycache__/live_render.cpython-311.pyc   |   Bin [31m4957[m -> [32m0[m bytes
+ .../rich/__pycache__/logging.cpython-311.pyc       |   Bin [31m15002[m -> [32m0[m bytes
+ .../rich/__pycache__/markup.cpython-311.pyc        |   Bin [31m10746[m -> [32m0[m bytes
+ .../rich/__pycache__/measure.cpython-311.pyc       |   Bin [31m7255[m -> [32m0[m bytes
+ .../rich/__pycache__/padding.cpython-311.pyc       |   Bin [31m7224[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/pager.cpython-311.pyc |   Bin [31m2229[m -> [32m0[m bytes
+ .../rich/__pycache__/palette.cpython-311.pyc       |   Bin [31m5962[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/panel.cpython-311.pyc |   Bin [31m13372[m -> [32m0[m bytes
+ .../rich/__pycache__/pretty.cpython-311.pyc        |   Bin [31m44948[m -> [32m0[m bytes
+ .../rich/__pycache__/progress.cpython-311.pyc      |   Bin [31m80105[m -> [32m0[m bytes
+ .../rich/__pycache__/progress_bar.cpython-311.pyc  |   Bin [31m10996[m -> [32m0[m bytes
+ .../rich/__pycache__/prompt.cpython-311.pyc        |   Bin [31m17919[m -> [32m0[m bytes
+ .../rich/__pycache__/protocol.cpython-311.pyc      |   Bin [31m2080[m -> [32m0[m bytes
+ .../rich/__pycache__/region.cpython-311.pyc        |   Bin [31m643[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/repr.cpython-311.pyc  |   Bin [31m7606[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/rule.cpython-311.pyc  |   Bin [31m7149[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/scope.cpython-311.pyc |   Bin [31m4335[m -> [32m0[m bytes
+ .../rich/__pycache__/screen.cpython-311.pyc        |   Bin [31m2758[m -> [32m0[m bytes
+ .../rich/__pycache__/segment.cpython-311.pyc       |   Bin [31m32019[m -> [32m0[m bytes
+ .../rich/__pycache__/spinner.cpython-311.pyc       |   Bin [31m6677[m -> [32m0[m bytes
+ .../rich/__pycache__/status.cpython-311.pyc        |   Bin [31m6742[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/style.cpython-311.pyc |   Bin [31m35222[m -> [32m0[m bytes
+ .../rich/__pycache__/styled.cpython-311.pyc        |   Bin [31m2423[m -> [32m0[m bytes
+ .../rich/__pycache__/syntax.cpython-311.pyc        |   Bin [31m43629[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/table.cpython-311.pyc |   Bin [31m49044[m -> [32m0[m bytes
+ .../__pycache__/terminal_theme.cpython-311.pyc     |   Bin [31m3689[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/text.cpython-311.pyc  |   Bin [31m67549[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/theme.cpython-311.pyc |   Bin [31m7280[m -> [32m0[m bytes
+ .../rich/__pycache__/themes.cpython-311.pyc        |   Bin [31m339[m -> [32m0[m bytes
+ .../rich/__pycache__/traceback.cpython-311.pyc     |   Bin [31m39743[m -> [32m0[m bytes
+ .../_vendor/rich/__pycache__/tree.cpython-311.pyc  |   Bin [31m12846[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/rich/_cell_widths.py |   454 [31m-[m
+ .../site-packages/pip/_vendor/rich/_emoji_codes.py |  3610 [31m----[m
+ .../pip/_vendor/rich/_emoji_replace.py             |    32 [31m-[m
+ .../pip/_vendor/rich/_export_format.py             |    76 [31m-[m
+ .../site-packages/pip/_vendor/rich/_extension.py   |    10 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/_fileno.py |    24 [31m-[m
+ .../Lib/site-packages/pip/_vendor/rich/_inspect.py |   268 [31m-[m
+ .../site-packages/pip/_vendor/rich/_log_render.py  |    94 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/_loop.py   |    43 [31m-[m
+ .../site-packages/pip/_vendor/rich/_null_file.py   |    69 [31m-[m
+ .../site-packages/pip/_vendor/rich/_palettes.py    |   309 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/_pick.py   |    17 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/_ratio.py  |   153 [31m-[m
+ .../site-packages/pip/_vendor/rich/_spinners.py    |   482 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/_stack.py  |    16 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/_timer.py  |    19 [31m-[m
+ .../pip/_vendor/rich/_win32_console.py             |   661 [31m-[m
+ .../Lib/site-packages/pip/_vendor/rich/_windows.py |    71 [31m-[m
+ .../pip/_vendor/rich/_windows_renderer.py          |    56 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/_wrap.py   |    93 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/abc.py     |    33 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/align.py   |   306 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/ansi.py    |   241 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/bar.py     |    93 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/box.py     |   474 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/cells.py   |   174 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/color.py   |   621 [31m-[m
+ .../pip/_vendor/rich/color_triplet.py              |    38 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/columns.py |   187 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/console.py |  2680 [31m---[m
+ .../site-packages/pip/_vendor/rich/constrain.py    |    37 [31m-[m
+ .../site-packages/pip/_vendor/rich/containers.py   |   167 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/control.py |   219 [31m-[m
+ .../pip/_vendor/rich/default_styles.py             |   193 [31m-[m
+ .../Lib/site-packages/pip/_vendor/rich/diagnose.py |    39 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/emoji.py   |    91 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/errors.py  |    34 [31m-[m
+ .../site-packages/pip/_vendor/rich/file_proxy.py   |    57 [31m-[m
+ .../Lib/site-packages/pip/_vendor/rich/filesize.py |    88 [31m-[m
+ .../site-packages/pip/_vendor/rich/highlighter.py  |   232 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/json.py    |   139 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/jupyter.py |   101 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/layout.py  |   442 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/live.py    |   400 [31m-[m
+ .../site-packages/pip/_vendor/rich/live_render.py  |   106 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/logging.py |   297 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/markup.py  |   251 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/measure.py |   151 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/padding.py |   141 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/pager.py   |    34 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/palette.py |   100 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/panel.py   |   317 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/pretty.py  |  1016 [31m--[m
+ .../Lib/site-packages/pip/_vendor/rich/progress.py |  1715 [31m--[m
+ .../site-packages/pip/_vendor/rich/progress_bar.py |   223 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/prompt.py  |   400 [31m-[m
+ .../Lib/site-packages/pip/_vendor/rich/protocol.py |    42 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/py.typed   |     0
+ venv/Lib/site-packages/pip/_vendor/rich/region.py  |    10 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/repr.py    |   149 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/rule.py    |   130 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/scope.py   |    86 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/screen.py  |    54 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/segment.py |   752 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/spinner.py |   132 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/status.py  |   131 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/style.py   |   792 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/styled.py  |    42 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/syntax.py  |   985 [31m--[m
+ venv/Lib/site-packages/pip/_vendor/rich/table.py   |  1006 [31m--[m
+ .../pip/_vendor/rich/terminal_theme.py             |   153 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/text.py    |  1361 [31m--[m
+ venv/Lib/site-packages/pip/_vendor/rich/theme.py   |   115 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/themes.py  |     5 [31m-[m
+ .../site-packages/pip/_vendor/rich/traceback.py    |   899 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/rich/tree.py    |   257 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/tomli/LICENSE   |    21 [31m-[m
+ .../site-packages/pip/_vendor/tomli/__init__.py    |     8 [31m-[m
+ .../tomli/__pycache__/__init__.cpython-311.pyc     |   Bin [31m348[m -> [32m0[m bytes
+ .../tomli/__pycache__/_parser.cpython-311.pyc      |   Bin [31m34028[m -> [32m0[m bytes
+ .../_vendor/tomli/__pycache__/_re.cpython-311.pyc  |   Bin [31m4897[m -> [32m0[m bytes
+ .../tomli/__pycache__/_types.cpython-311.pyc       |   Bin [31m386[m -> [32m0[m bytes
+ .../Lib/site-packages/pip/_vendor/tomli/_parser.py |   793 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/tomli/_re.py    |   119 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/tomli/_types.py |    10 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/tomli/py.typed  |     1 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/tomli_w/LICENSE |    21 [31m-[m
+ .../site-packages/pip/_vendor/tomli_w/__init__.py  |     4 [31m-[m
+ .../tomli_w/__pycache__/__init__.cpython-311.pyc   |   Bin [31m331[m -> [32m0[m bytes
+ .../tomli_w/__pycache__/_writer.cpython-311.pyc    |   Bin [31m12011[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/tomli_w/_writer.py   |   229 [31m-[m
+ .../Lib/site-packages/pip/_vendor/tomli_w/py.typed |     1 [31m-[m
+ .../site-packages/pip/_vendor/truststore/LICENSE   |    21 [31m-[m
+ .../pip/_vendor/truststore/__init__.py             |    36 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m1541[m -> [32m0[m bytes
+ .../truststore/__pycache__/_api.cpython-311.pyc    |   Bin [31m18881[m -> [32m0[m bytes
+ .../truststore/__pycache__/_macos.cpython-311.pyc  |   Bin [31m19805[m -> [32m0[m bytes
+ .../__pycache__/_openssl.cpython-311.pyc           |   Bin [31m2379[m -> [32m0[m bytes
+ .../__pycache__/_ssl_constants.cpython-311.pyc     |   Bin [31m1103[m -> [32m0[m bytes
+ .../__pycache__/_windows.cpython-311.pyc           |   Bin [31m17526[m -> [32m0[m bytes
+ .../site-packages/pip/_vendor/truststore/_api.py   |   341 [31m-[m
+ .../site-packages/pip/_vendor/truststore/_macos.py |   571 [31m-[m
+ .../pip/_vendor/truststore/_openssl.py             |    68 [31m-[m
+ .../pip/_vendor/truststore/_ssl_constants.py       |    31 [31m-[m
+ .../pip/_vendor/truststore/_windows.py             |   567 [31m-[m
+ .../site-packages/pip/_vendor/truststore/py.typed  |     0
+ .../site-packages/pip/_vendor/urllib3/LICENSE.txt  |    21 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/__init__.py  |   211 [31m-[m
+ .../urllib3/__pycache__/__init__.cpython-311.pyc   |   Bin [31m7663[m -> [32m0[m bytes
+ .../__pycache__/_base_connection.cpython-311.pyc   |   Bin [31m7109[m -> [32m0[m bytes
+ .../__pycache__/_collections.cpython-311.pyc       |   Bin [31m26337[m -> [32m0[m bytes
+ .../__pycache__/_request_methods.cpython-311.pyc   |   Bin [31m10710[m -> [32m0[m bytes
+ .../urllib3/__pycache__/_version.cpython-311.pyc   |   Bin [31m690[m -> [32m0[m bytes
+ .../urllib3/__pycache__/connection.cpython-311.pyc |   Bin [31m41014[m -> [32m0[m bytes
+ .../__pycache__/connectionpool.cpython-311.pyc     |   Bin [31m41659[m -> [32m0[m bytes
+ .../urllib3/__pycache__/exceptions.cpython-311.pyc |   Bin [31m20082[m -> [32m0[m bytes
+ .../urllib3/__pycache__/fields.cpython-311.pyc     |   Bin [31m12696[m -> [32m0[m bytes
+ .../urllib3/__pycache__/filepost.cpython-311.pyc   |   Bin [31m3866[m -> [32m0[m bytes
+ .../__pycache__/poolmanager.cpython-311.pyc        |   Bin [31m25926[m -> [32m0[m bytes
+ .../urllib3/__pycache__/response.cpython-311.pyc   |   Bin [31m61669[m -> [32m0[m bytes
+ .../pip/_vendor/urllib3/_base_connection.py        |   167 [31m-[m
+ .../pip/_vendor/urllib3/_collections.py            |   486 [31m-[m
+ .../pip/_vendor/urllib3/_request_methods.py        |   278 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/_version.py  |    24 [31m-[m
+ .../pip/_vendor/urllib3/connection.py              |  1099 [31m--[m
+ .../pip/_vendor/urllib3/connectionpool.py          |  1191 [31m--[m
+ .../pip/_vendor/urllib3/contrib/__init__.py        |     0
+ .../contrib/__pycache__/__init__.cpython-311.pyc   |   Bin [31m188[m -> [32m0[m bytes
+ .../contrib/__pycache__/pyopenssl.cpython-311.pyc  |   Bin [31m29519[m -> [32m0[m bytes
+ .../contrib/__pycache__/socks.cpython-311.pyc      |   Bin [31m8725[m -> [32m0[m bytes
+ .../_vendor/urllib3/contrib/emscripten/__init__.py |    17 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m1110[m -> [32m0[m bytes
+ .../__pycache__/connection.cpython-311.pyc         |   Bin [31m10747[m -> [32m0[m bytes
+ .../emscripten/__pycache__/fetch.cpython-311.pyc   |   Bin [31m31286[m -> [32m0[m bytes
+ .../emscripten/__pycache__/request.cpython-311.pyc |   Bin [31m1646[m -> [32m0[m bytes
+ .../__pycache__/response.cpython-311.pyc           |   Bin [31m13093[m -> [32m0[m bytes
+ .../urllib3/contrib/emscripten/connection.py       |   260 [31m-[m
+ .../contrib/emscripten/emscripten_fetch_worker.js  |   110 [31m-[m
+ .../_vendor/urllib3/contrib/emscripten/fetch.py    |   726 [31m-[m
+ .../_vendor/urllib3/contrib/emscripten/request.py  |    22 [31m-[m
+ .../_vendor/urllib3/contrib/emscripten/response.py |   281 [31m-[m
+ .../pip/_vendor/urllib3/contrib/pyopenssl.py       |   563 [31m-[m
+ .../pip/_vendor/urllib3/contrib/socks.py           |   228 [31m-[m
+ .../pip/_vendor/urllib3/exceptions.py              |   335 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/fields.py    |   341 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/filepost.py  |    89 [31m-[m
+ .../pip/_vendor/urllib3/http2/__init__.py          |    53 [31m-[m
+ .../http2/__pycache__/__init__.cpython-311.pyc     |   Bin [31m2013[m -> [32m0[m bytes
+ .../http2/__pycache__/connection.cpython-311.pyc   |   Bin [31m19034[m -> [32m0[m bytes
+ .../http2/__pycache__/probe.cpython-311.pyc        |   Bin [31m4333[m -> [32m0[m bytes
+ .../pip/_vendor/urllib3/http2/connection.py        |   356 [31m-[m
+ .../pip/_vendor/urllib3/http2/probe.py             |    87 [31m-[m
+ .../pip/_vendor/urllib3/poolmanager.py             |   653 [31m-[m
+ .../Lib/site-packages/pip/_vendor/urllib3/py.typed |     2 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/response.py  |  1487 [31m--[m
+ .../pip/_vendor/urllib3/util/__init__.py           |    42 [31m-[m
+ .../util/__pycache__/__init__.cpython-311.pyc      |   Bin [31m1221[m -> [32m0[m bytes
+ .../util/__pycache__/connection.cpython-311.pyc    |   Bin [31m5044[m -> [32m0[m bytes
+ .../urllib3/util/__pycache__/proxy.cpython-311.pyc |   Bin [31m1279[m -> [32m0[m bytes
+ .../util/__pycache__/request.cpython-311.pyc       |   Bin [31m8943[m -> [32m0[m bytes
+ .../util/__pycache__/response.cpython-311.pyc      |   Bin [31m3353[m -> [32m0[m bytes
+ .../urllib3/util/__pycache__/retry.cpython-311.pyc |   Bin [31m22014[m -> [32m0[m bytes
+ .../urllib3/util/__pycache__/ssl_.cpython-311.pyc  |   Bin [31m16643[m -> [32m0[m bytes
+ .../__pycache__/ssl_match_hostname.cpython-311.pyc |   Bin [31m6077[m -> [32m0[m bytes
+ .../util/__pycache__/ssltransport.cpython-311.pyc  |   Bin [31m14312[m -> [32m0[m bytes
+ .../util/__pycache__/timeout.cpython-311.pyc       |   Bin [31m12083[m -> [32m0[m bytes
+ .../urllib3/util/__pycache__/url.cpython-311.pyc   |   Bin [31m17833[m -> [32m0[m bytes
+ .../urllib3/util/__pycache__/util.cpython-311.pyc  |   Bin [31m2169[m -> [32m0[m bytes
+ .../urllib3/util/__pycache__/wait.cpython-311.pyc  |   Bin [31m3740[m -> [32m0[m bytes
+ .../pip/_vendor/urllib3/util/connection.py         |   137 [31m-[m
+ .../pip/_vendor/urllib3/util/proxy.py              |    43 [31m-[m
+ .../pip/_vendor/urllib3/util/request.py            |   254 [31m-[m
+ .../pip/_vendor/urllib3/util/response.py           |   101 [31m-[m
+ .../pip/_vendor/urllib3/util/retry.py              |   557 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/util/ssl_.py |   477 [31m-[m
+ .../pip/_vendor/urllib3/util/ssl_match_hostname.py |   153 [31m-[m
+ .../pip/_vendor/urllib3/util/ssltransport.py       |   271 [31m-[m
+ .../pip/_vendor/urllib3/util/timeout.py            |   275 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/util/url.py  |   469 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/util/util.py |    42 [31m-[m
+ .../site-packages/pip/_vendor/urllib3/util/wait.py |   124 [31m-[m
+ venv/Lib/site-packages/pip/_vendor/vendor.txt      |    18 [31m-[m
+ venv/Lib/site-packages/pip/py.typed                |     4 [31m-[m
+ venv/Lib/site-packages/pkg_resources/__init__.py   |  3296 [31m----[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m159554[m -> [32m0[m bytes
+ .../pkg_resources/_vendor/__init__.py              |     0
+ .../_vendor/__pycache__/__init__.cpython-311.pyc   |   Bin [31m182[m -> [32m0[m bytes
+ .../_vendor/__pycache__/appdirs.cpython-311.pyc    |   Bin [31m29430[m -> [32m0[m bytes
+ .../_vendor/__pycache__/zipp.cpython-311.pyc       |   Bin [31m15975[m -> [32m0[m bytes
+ .../site-packages/pkg_resources/_vendor/appdirs.py |   608 [31m-[m
+ .../_vendor/importlib_resources/__init__.py        |    36 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m816[m -> [32m0[m bytes
+ .../__pycache__/_adapters.cpython-311.pyc          |   Bin [31m10733[m -> [32m0[m bytes
+ .../__pycache__/_common.cpython-311.pyc            |   Bin [31m4260[m -> [32m0[m bytes
+ .../__pycache__/_compat.cpython-311.pyc            |   Bin [31m5545[m -> [32m0[m bytes
+ .../__pycache__/_itertools.cpython-311.pyc         |   Bin [31m1378[m -> [32m0[m bytes
+ .../__pycache__/_legacy.cpython-311.pyc            |   Bin [31m6476[m -> [32m0[m bytes
+ .../__pycache__/abc.cpython-311.pyc                |   Bin [31m7477[m -> [32m0[m bytes
+ .../__pycache__/readers.cpython-311.pyc            |   Bin [31m8351[m -> [32m0[m bytes
+ .../__pycache__/simple.cpython-311.pyc             |   Bin [31m6373[m -> [32m0[m bytes
+ .../_vendor/importlib_resources/_adapters.py       |   170 [31m-[m
+ .../_vendor/importlib_resources/_common.py         |   104 [31m-[m
+ .../_vendor/importlib_resources/_compat.py         |    98 [31m-[m
+ .../_vendor/importlib_resources/_itertools.py      |    35 [31m-[m
+ .../_vendor/importlib_resources/_legacy.py         |   121 [31m-[m
+ .../_vendor/importlib_resources/abc.py             |   137 [31m-[m
+ .../_vendor/importlib_resources/readers.py         |   122 [31m-[m
+ .../_vendor/importlib_resources/simple.py          |   116 [31m-[m
+ .../pkg_resources/_vendor/jaraco/__init__.py       |     0
+ .../jaraco/__pycache__/__init__.cpython-311.pyc    |   Bin [31m189[m -> [32m0[m bytes
+ .../jaraco/__pycache__/context.cpython-311.pyc     |   Bin [31m9412[m -> [32m0[m bytes
+ .../jaraco/__pycache__/functools.cpython-311.pyc   |   Bin [31m20275[m -> [32m0[m bytes
+ .../pkg_resources/_vendor/jaraco/context.py        |   213 [31m-[m
+ .../pkg_resources/_vendor/jaraco/functools.py      |   525 [31m-[m
+ .../pkg_resources/_vendor/jaraco/text/__init__.py  |   599 [31m-[m
+ .../text/__pycache__/__init__.cpython-311.pyc      |   Bin [31m26592[m -> [32m0[m bytes
+ .../_vendor/more_itertools/__init__.py             |     4 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m283[m -> [32m0[m bytes
+ .../__pycache__/more.cpython-311.pyc               |   Bin [31m167944[m -> [32m0[m bytes
+ .../__pycache__/recipes.cpython-311.pyc            |   Bin [31m26935[m -> [32m0[m bytes
+ .../pkg_resources/_vendor/more_itertools/more.py   |  4316 [31m-----[m
+ .../_vendor/more_itertools/recipes.py              |   698 [31m-[m
+ .../pkg_resources/_vendor/packaging/__about__.py   |    26 [31m-[m
+ .../pkg_resources/_vendor/packaging/__init__.py    |    25 [31m-[m
+ .../__pycache__/__about__.cpython-311.pyc          |   Bin [31m633[m -> [32m0[m bytes
+ .../packaging/__pycache__/__init__.cpython-311.pyc |   Bin [31m554[m -> [32m0[m bytes
+ .../__pycache__/_manylinux.cpython-311.pyc         |   Bin [31m13220[m -> [32m0[m bytes
+ .../__pycache__/_musllinux.cpython-311.pyc         |   Bin [31m7988[m -> [32m0[m bytes
+ .../__pycache__/_structures.cpython-311.pyc        |   Bin [31m3676[m -> [32m0[m bytes
+ .../packaging/__pycache__/markers.cpython-311.pyc  |   Bin [31m16525[m -> [32m0[m bytes
+ .../__pycache__/requirements.cpython-311.pyc       |   Bin [31m7640[m -> [32m0[m bytes
+ .../__pycache__/specifiers.cpython-311.pyc         |   Bin [31m34354[m -> [32m0[m bytes
+ .../packaging/__pycache__/tags.cpython-311.pyc     |   Bin [31m21339[m -> [32m0[m bytes
+ .../packaging/__pycache__/utils.cpython-311.pyc    |   Bin [31m6674[m -> [32m0[m bytes
+ .../packaging/__pycache__/version.cpython-311.pyc  |   Bin [31m21866[m -> [32m0[m bytes
+ .../pkg_resources/_vendor/packaging/_manylinux.py  |   301 [31m-[m
+ .../pkg_resources/_vendor/packaging/_musllinux.py  |   136 [31m-[m
+ .../pkg_resources/_vendor/packaging/_structures.py |    61 [31m-[m
+ .../pkg_resources/_vendor/packaging/markers.py     |   304 [31m-[m
+ .../_vendor/packaging/requirements.py              |   146 [31m-[m
+ .../pkg_resources/_vendor/packaging/specifiers.py  |   802 [31m-[m
+ .../pkg_resources/_vendor/packaging/tags.py        |   487 [31m-[m
+ .../pkg_resources/_vendor/packaging/utils.py       |   136 [31m-[m
+ .../pkg_resources/_vendor/packaging/version.py     |   504 [31m-[m
+ .../pkg_resources/_vendor/pyparsing/__init__.py    |   331 [31m-[m
+ .../pyparsing/__pycache__/__init__.cpython-311.pyc |   Bin [31m8327[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/actions.cpython-311.pyc  |   Bin [31m8453[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/common.cpython-311.pyc   |   Bin [31m14775[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/core.cpython-311.pyc     |   Bin [31m277627[m -> [32m0[m bytes
+ .../__pycache__/exceptions.cpython-311.pyc         |   Bin [31m12917[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/helpers.cpython-311.pyc  |   Bin [31m53618[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/results.cpython-311.pyc  |   Bin [31m36301[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/testing.cpython-311.pyc  |   Bin [31m19497[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/unicode.cpython-311.pyc  |   Bin [31m15355[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/util.cpython-311.pyc     |   Bin [31m14254[m -> [32m0[m bytes
+ .../pkg_resources/_vendor/pyparsing/actions.py     |   207 [31m-[m
+ .../pkg_resources/_vendor/pyparsing/common.py      |   424 [31m-[m
+ .../pkg_resources/_vendor/pyparsing/core.py        |  5814 [31m-------[m
+ .../_vendor/pyparsing/diagram/__init__.py          |   642 [31m-[m
+ .../diagram/__pycache__/__init__.cpython-311.pyc   |   Bin [31m27990[m -> [32m0[m bytes
+ .../pkg_resources/_vendor/pyparsing/exceptions.py  |   267 [31m-[m
+ .../pkg_resources/_vendor/pyparsing/helpers.py     |  1088 [31m--[m
+ .../pkg_resources/_vendor/pyparsing/results.py     |   760 [31m-[m
+ .../pkg_resources/_vendor/pyparsing/testing.py     |   331 [31m-[m
+ .../pkg_resources/_vendor/pyparsing/unicode.py     |   352 [31m-[m
+ .../pkg_resources/_vendor/pyparsing/util.py        |   235 [31m-[m
+ .../site-packages/pkg_resources/_vendor/zipp.py    |   329 [31m-[m
+ .../site-packages/pkg_resources/extern/__init__.py |    76 [31m-[m
+ .../extern/__pycache__/__init__.cpython-311.pyc    |   Bin [31m4301[m -> [32m0[m bytes
+ venv/Lib/site-packages/psycopg2/__init__.py        |   139 [31m-[m
+ .../psycopg2/__pycache__/__init__.cpython-311.pyc  |   Bin [31m4763[m -> [32m0[m bytes
+ .../__pycache__/_ipaddress.cpython-311.pyc         |   Bin [31m2895[m -> [32m0[m bytes
+ .../psycopg2/__pycache__/_json.cpython-311.pyc     |   Bin [31m7961[m -> [32m0[m bytes
+ .../psycopg2/__pycache__/_range.cpython-311.pyc    |   Bin [31m22663[m -> [32m0[m bytes
+ .../__pycache__/errorcodes.cpython-311.pyc         |   Bin [31m14657[m -> [32m0[m bytes
+ .../psycopg2/__pycache__/errors.cpython-311.pyc    |   Bin [31m557[m -> [32m0[m bytes
+ .../__pycache__/extensions.cpython-311.pyc         |   Bin [31m9191[m -> [32m0[m bytes
+ .../psycopg2/__pycache__/extras.cpython-311.pyc    |   Bin [31m68252[m -> [32m0[m bytes
+ .../psycopg2/__pycache__/pool.cpython-311.pyc      |   Bin [31m8274[m -> [32m0[m bytes
+ .../psycopg2/__pycache__/sql.cpython-311.pyc       |   Bin [31m20511[m -> [32m0[m bytes
+ .../psycopg2/__pycache__/tz.cpython-311.pyc        |   Bin [31m6416[m -> [32m0[m bytes
+ venv/Lib/site-packages/psycopg2/_ipaddress.py      |    90 [31m-[m
+ venv/Lib/site-packages/psycopg2/_json.py           |   199 [31m-[m
+ .../psycopg2/_psycopg.cp311-win_amd64.pyd          |   Bin [31m229888[m -> [32m0[m bytes
+ venv/Lib/site-packages/psycopg2/_range.py          |   554 [31m-[m
+ venv/Lib/site-packages/psycopg2/errorcodes.py      |   455 [31m-[m
+ venv/Lib/site-packages/psycopg2/errors.py          |    38 [31m-[m
+ venv/Lib/site-packages/psycopg2/extensions.py      |   213 [31m-[m
+ venv/Lib/site-packages/psycopg2/extras.py          |  1340 [31m--[m
+ venv/Lib/site-packages/psycopg2/pool.py            |   187 [31m-[m
+ venv/Lib/site-packages/psycopg2/sql.py             |   455 [31m-[m
+ venv/Lib/site-packages/psycopg2/tz.py              |   158 [31m-[m
+ .../psycopg2_binary-2.9.13.dist-info/DELVEWHEEL    |     2 [31m-[m
+ .../psycopg2_binary-2.9.13.dist-info/INSTALLER     |     1 [31m-[m
+ .../psycopg2_binary-2.9.13.dist-info/METADATA      |   131 [31m-[m
+ .../psycopg2_binary-2.9.13.dist-info/RECORD        |    34 [31m-[m
+ .../psycopg2_binary-2.9.13.dist-info/REQUESTED     |     0
+ .../psycopg2_binary-2.9.13.dist-info/WHEEL         |     5 [31m-[m
+ .../licenses/LICENSE                               |    49 [31m-[m
+ .../psycopg2_binary-2.9.13.dist-info/top_level.txt |     1 [31m-[m
+ ...ypto-3-x64-06217ffaed09e173cea5c90d7d073a13.dll |   Bin [31m5364736[m -> [32m0[m bytes
+ .../libpq-f81e1880e53c9b2acc2a45e78d57cbab.dll     |   Bin [31m334848[m -> [32m0[m bytes
+ ...bssl-3-x64-a3fcd97e4d1c291d2720f475f43d1459.dll |   Bin [31m877056[m -> [32m0[m bytes
+ .../python_dotenv-1.2.3.dist-info/INSTALLER        |     1 [31m-[m
+ .../python_dotenv-1.2.3.dist-info/METADATA         |   820 [31m-[m
+ .../python_dotenv-1.2.3.dist-info/RECORD           |    26 [31m-[m
+ .../python_dotenv-1.2.3.dist-info/REQUESTED        |     0
+ .../python_dotenv-1.2.3.dist-info/WHEEL            |     5 [31m-[m
+ .../python_dotenv-1.2.3.dist-info/entry_points.txt |     2 [31m-[m
+ .../python_dotenv-1.2.3.dist-info/licenses/LICENSE |    27 [31m-[m
+ .../python_dotenv-1.2.3.dist-info/top_level.txt    |     1 [31m-[m
+ .../setuptools-65.5.0.dist-info/INSTALLER          |     1 [31m-[m
+ .../setuptools-65.5.0.dist-info/LICENSE            |    19 [31m-[m
+ .../setuptools-65.5.0.dist-info/METADATA           |   144 [31m-[m
+ .../setuptools-65.5.0.dist-info/RECORD             |   466 [31m-[m
+ .../setuptools-65.5.0.dist-info/REQUESTED          |     0
+ .../setuptools-65.5.0.dist-info/WHEEL              |     5 [31m-[m
+ .../setuptools-65.5.0.dist-info/entry_points.txt   |    57 [31m-[m
+ .../setuptools-65.5.0.dist-info/top_level.txt      |     3 [31m-[m
+ venv/Lib/site-packages/setuptools/__init__.py      |   247 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m12891[m -> [32m0[m bytes
+ .../_deprecation_warning.cpython-311.pyc           |   Bin [31m626[m -> [32m0[m bytes
+ .../__pycache__/_entry_points.cpython-311.pyc      |   Bin [31m4775[m -> [32m0[m bytes
+ .../setuptools/__pycache__/_imp.cpython-311.pyc    |   Bin [31m3639[m -> [32m0[m bytes
+ .../__pycache__/_importlib.cpython-311.pyc         |   Bin [31m1939[m -> [32m0[m bytes
+ .../__pycache__/_itertools.cpython-311.pyc         |   Bin [31m1138[m -> [32m0[m bytes
+ .../setuptools/__pycache__/_path.cpython-311.pyc   |   Bin [31m1459[m -> [32m0[m bytes
+ .../setuptools/__pycache__/_reqs.cpython-311.pyc   |   Bin [31m1120[m -> [32m0[m bytes
+ .../__pycache__/archive_util.cpython-311.pyc       |   Bin [31m10148[m -> [32m0[m bytes
+ .../__pycache__/build_meta.cpython-311.pyc         |   Bin [31m28081[m -> [32m0[m bytes
+ .../__pycache__/dep_util.cpython-311.pyc           |   Bin [31m1274[m -> [32m0[m bytes
+ .../setuptools/__pycache__/depends.cpython-311.pyc |   Bin [31m7959[m -> [32m0[m bytes
+ .../__pycache__/discovery.cpython-311.pyc          |   Bin [31m31103[m -> [32m0[m bytes
+ .../setuptools/__pycache__/dist.cpython-311.pyc    |   Bin [31m64040[m -> [32m0[m bytes
+ .../setuptools/__pycache__/errors.cpython-311.pyc  |   Bin [31m2935[m -> [32m0[m bytes
+ .../__pycache__/extension.cpython-311.pyc          |   Bin [31m6791[m -> [32m0[m bytes
+ .../setuptools/__pycache__/glob.cpython-311.pyc    |   Bin [31m6548[m -> [32m0[m bytes
+ .../__pycache__/installer.cpython-311.pyc          |   Bin [31m5598[m -> [32m0[m bytes
+ .../setuptools/__pycache__/launch.cpython-311.pyc  |   Bin [31m1514[m -> [32m0[m bytes
+ .../setuptools/__pycache__/logging.cpython-311.pyc |   Bin [31m2032[m -> [32m0[m bytes
+ .../setuptools/__pycache__/monkey.cpython-311.pyc  |   Bin [31m6991[m -> [32m0[m bytes
+ .../setuptools/__pycache__/msvc.cpython-311.pyc    |   Bin [31m64164[m -> [32m0[m bytes
+ .../__pycache__/namespaces.cpython-311.pyc         |   Bin [31m5646[m -> [32m0[m bytes
+ .../__pycache__/package_index.cpython-311.pyc      |   Bin [31m60741[m -> [32m0[m bytes
+ .../__pycache__/py34compat.cpython-311.pyc         |   Bin [31m701[m -> [32m0[m bytes
+ .../setuptools/__pycache__/sandbox.cpython-311.pyc |   Bin [31m27317[m -> [32m0[m bytes
+ .../__pycache__/unicode_utils.cpython-311.pyc      |   Bin [31m1803[m -> [32m0[m bytes
+ .../setuptools/__pycache__/version.cpython-311.pyc |   Bin [31m421[m -> [32m0[m bytes
+ .../setuptools/__pycache__/wheel.cpython-311.pyc   |   Bin [31m15476[m -> [32m0[m bytes
+ .../__pycache__/windows_support.cpython-311.pyc    |   Bin [31m1418[m -> [32m0[m bytes
+ .../setuptools/_deprecation_warning.py             |     7 [31m-[m
+ .../setuptools/_distutils/__init__.py              |    24 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m756[m -> [32m0[m bytes
+ .../__pycache__/_collections.cpython-311.pyc       |   Bin [31m2906[m -> [32m0[m bytes
+ .../__pycache__/_functools.cpython-311.pyc         |   Bin [31m847[m -> [32m0[m bytes
+ .../__pycache__/_macos_compat.cpython-311.pyc      |   Bin [31m556[m -> [32m0[m bytes
+ .../__pycache__/_msvccompiler.cpython-311.pyc      |   Bin [31m25091[m -> [32m0[m bytes
+ .../__pycache__/archive_util.cpython-311.pyc       |   Bin [31m10643[m -> [32m0[m bytes
+ .../__pycache__/bcppcompiler.cpython-311.pyc       |   Bin [31m13469[m -> [32m0[m bytes
+ .../__pycache__/ccompiler.cpython-311.pyc          |   Bin [31m46368[m -> [32m0[m bytes
+ .../_distutils/__pycache__/cmd.cpython-311.pyc     |   Bin [31m18882[m -> [32m0[m bytes
+ .../_distutils/__pycache__/config.cpython-311.pyc  |   Bin [31m6031[m -> [32m0[m bytes
+ .../_distutils/__pycache__/core.cpython-311.pyc    |   Bin [31m9975[m -> [32m0[m bytes
+ .../__pycache__/cygwinccompiler.cpython-311.pyc    |   Bin [31m13599[m -> [32m0[m bytes
+ .../_distutils/__pycache__/debug.cpython-311.pyc   |   Bin [31m308[m -> [32m0[m bytes
+ .../__pycache__/dep_util.cpython-311.pyc           |   Bin [31m3975[m -> [32m0[m bytes
+ .../__pycache__/dir_util.cpython-311.pyc           |   Bin [31m10350[m -> [32m0[m bytes
+ .../_distutils/__pycache__/dist.cpython-311.pyc    |   Bin [31m55397[m -> [32m0[m bytes
+ .../_distutils/__pycache__/errors.cpython-311.pyc  |   Bin [31m6781[m -> [32m0[m bytes
+ .../__pycache__/extension.cpython-311.pyc          |   Bin [31m10162[m -> [32m0[m bytes
+ .../__pycache__/fancy_getopt.cpython-311.pyc       |   Bin [31m17227[m -> [32m0[m bytes
+ .../__pycache__/file_util.cpython-311.pyc          |   Bin [31m10670[m -> [32m0[m bytes
+ .../__pycache__/filelist.cpython-311.pyc           |   Bin [31m17616[m -> [32m0[m bytes
+ .../_distutils/__pycache__/log.cpython-311.pyc     |   Bin [31m3916[m -> [32m0[m bytes
+ .../__pycache__/msvc9compiler.cpython-311.pyc      |   Bin [31m33574[m -> [32m0[m bytes
+ .../__pycache__/msvccompiler.cpython-311.pyc       |   Bin [31m26976[m -> [32m0[m bytes
+ .../__pycache__/py38compat.cpython-311.pyc         |   Bin [31m608[m -> [32m0[m bytes
+ .../__pycache__/py39compat.cpython-311.pyc         |   Bin [31m976[m -> [32m0[m bytes
+ .../_distutils/__pycache__/spawn.cpython-311.pyc   |   Bin [31m4445[m -> [32m0[m bytes
+ .../__pycache__/sysconfig.cpython-311.pyc          |   Bin [31m21972[m -> [32m0[m bytes
+ .../__pycache__/text_file.cpython-311.pyc          |   Bin [31m11257[m -> [32m0[m bytes
+ .../__pycache__/unixccompiler.cpython-311.pyc      |   Bin [31m16513[m -> [32m0[m bytes
+ .../_distutils/__pycache__/util.cpython-311.pyc    |   Bin [31m20867[m -> [32m0[m bytes
+ .../_distutils/__pycache__/version.cpython-311.pyc |   Bin [31m11332[m -> [32m0[m bytes
+ .../__pycache__/versionpredicate.cpython-311.pyc   |   Bin [31m7733[m -> [32m0[m bytes
+ .../setuptools/_distutils/_collections.py          |    56 [31m-[m
+ .../setuptools/_distutils/_functools.py            |    20 [31m-[m
+ .../setuptools/_distutils/_macos_compat.py         |    12 [31m-[m
+ .../setuptools/_distutils/_msvccompiler.py         |   572 [31m-[m
+ .../setuptools/_distutils/archive_util.py          |   280 [31m-[m
+ .../setuptools/_distutils/bcppcompiler.py          |   408 [31m-[m
+ .../setuptools/_distutils/ccompiler.py             |  1220 [31m--[m
+ .../Lib/site-packages/setuptools/_distutils/cmd.py |   436 [31m-[m
+ .../setuptools/_distutils/command/__init__.py      |    25 [31m-[m
+ .../command/__pycache__/__init__.cpython-311.pyc   |   Bin [31m528[m -> [32m0[m bytes
+ .../__pycache__/_framework_compat.cpython-311.pyc  |   Bin [31m2769[m -> [32m0[m bytes
+ .../command/__pycache__/bdist.cpython-311.pyc      |   Bin [31m6022[m -> [32m0[m bytes
+ .../command/__pycache__/bdist_dumb.cpython-311.pyc |   Bin [31m5747[m -> [32m0[m bytes
+ .../command/__pycache__/bdist_rpm.cpython-311.pyc  |   Bin [31m23281[m -> [32m0[m bytes
+ .../command/__pycache__/build.cpython-311.pyc      |   Bin [31m6077[m -> [32m0[m bytes
+ .../command/__pycache__/build_clib.cpython-311.pyc |   Bin [31m7780[m -> [32m0[m bytes
+ .../command/__pycache__/build_ext.cpython-311.pyc  |   Bin [31m30322[m -> [32m0[m bytes
+ .../command/__pycache__/build_py.cpython-311.pyc   |   Bin [31m17598[m -> [32m0[m bytes
+ .../__pycache__/build_scripts.cpython-311.pyc      |   Bin [31m7849[m -> [32m0[m bytes
+ .../command/__pycache__/check.cpython-311.pyc      |   Bin [31m7511[m -> [32m0[m bytes
+ .../command/__pycache__/clean.cpython-311.pyc      |   Bin [31m3179[m -> [32m0[m bytes
+ .../command/__pycache__/config.cpython-311.pyc     |   Bin [31m16242[m -> [32m0[m bytes
+ .../command/__pycache__/install.cpython-311.pyc    |   Bin [31m29430[m -> [32m0[m bytes
+ .../__pycache__/install_data.cpython-311.pyc       |   Bin [31m3764[m -> [32m0[m bytes
+ .../__pycache__/install_egg_info.cpython-311.pyc   |   Bin [31m5190[m -> [32m0[m bytes
+ .../__pycache__/install_headers.cpython-311.pyc    |   Bin [31m2347[m -> [32m0[m bytes
+ .../__pycache__/install_lib.cpython-311.pyc        |   Bin [31m8679[m -> [32m0[m bytes
+ .../__pycache__/install_scripts.cpython-311.pyc    |   Bin [31m3144[m -> [32m0[m bytes
+ .../command/__pycache__/py37compat.cpython-311.pyc |   Bin [31m1525[m -> [32m0[m bytes
+ .../command/__pycache__/register.cpython-311.pyc   |   Bin [31m15511[m -> [32m0[m bytes
+ .../command/__pycache__/sdist.cpython-311.pyc      |   Bin [31m23819[m -> [32m0[m bytes
+ .../command/__pycache__/upload.cpython-311.pyc     |   Bin [31m10460[m -> [32m0[m bytes
+ .../_distutils/command/_framework_compat.py        |    55 [31m-[m
+ .../setuptools/_distutils/command/bdist.py         |   157 [31m-[m
+ .../setuptools/_distutils/command/bdist_dumb.py    |   144 [31m-[m
+ .../setuptools/_distutils/command/bdist_rpm.py     |   615 [31m-[m
+ .../setuptools/_distutils/command/build.py         |   153 [31m-[m
+ .../setuptools/_distutils/command/build_clib.py    |   208 [31m-[m
+ .../setuptools/_distutils/command/build_ext.py     |   787 [31m-[m
+ .../setuptools/_distutils/command/build_py.py      |   407 [31m-[m
+ .../setuptools/_distutils/command/build_scripts.py |   173 [31m-[m
+ .../setuptools/_distutils/command/check.py         |   151 [31m-[m
+ .../setuptools/_distutils/command/clean.py         |    76 [31m-[m
+ .../setuptools/_distutils/command/config.py        |   377 [31m-[m
+ .../setuptools/_distutils/command/install.py       |   814 [31m-[m
+ .../setuptools/_distutils/command/install_data.py  |    84 [31m-[m
+ .../_distutils/command/install_egg_info.py         |    91 [31m-[m
+ .../_distutils/command/install_headers.py          |    45 [31m-[m
+ .../setuptools/_distutils/command/install_lib.py   |   238 [31m-[m
+ .../_distutils/command/install_scripts.py          |    61 [31m-[m
+ .../setuptools/_distutils/command/py37compat.py    |    31 [31m-[m
+ .../setuptools/_distutils/command/register.py      |   319 [31m-[m
+ .../setuptools/_distutils/command/sdist.py         |   531 [31m-[m
+ .../setuptools/_distutils/command/upload.py        |   205 [31m-[m
+ .../site-packages/setuptools/_distutils/config.py  |   139 [31m-[m
+ .../site-packages/setuptools/_distutils/core.py    |   291 [31m-[m
+ .../setuptools/_distutils/cygwinccompiler.py       |   364 [31m-[m
+ .../site-packages/setuptools/_distutils/debug.py   |     5 [31m-[m
+ .../setuptools/_distutils/dep_util.py              |    96 [31m-[m
+ .../setuptools/_distutils/dir_util.py              |   243 [31m-[m
+ .../site-packages/setuptools/_distutils/dist.py    |  1286 [31m--[m
+ .../site-packages/setuptools/_distutils/errors.py  |   127 [31m-[m
+ .../setuptools/_distutils/extension.py             |   248 [31m-[m
+ .../setuptools/_distutils/fancy_getopt.py          |   470 [31m-[m
+ .../setuptools/_distutils/file_util.py             |   249 [31m-[m
+ .../setuptools/_distutils/filelist.py              |   371 [31m-[m
+ .../Lib/site-packages/setuptools/_distutils/log.py |    80 [31m-[m
+ .../setuptools/_distutils/msvc9compiler.py         |   832 [31m-[m
+ .../setuptools/_distutils/msvccompiler.py          |   695 [31m-[m
+ .../setuptools/_distutils/py38compat.py            |     8 [31m-[m
+ .../setuptools/_distutils/py39compat.py            |    22 [31m-[m
+ .../site-packages/setuptools/_distutils/spawn.py   |   109 [31m-[m
+ .../setuptools/_distutils/sysconfig.py             |   558 [31m-[m
+ .../setuptools/_distutils/text_file.py             |   287 [31m-[m
+ .../setuptools/_distutils/unixccompiler.py         |   401 [31m-[m
+ .../site-packages/setuptools/_distutils/util.py    |   513 [31m-[m
+ .../site-packages/setuptools/_distutils/version.py |   358 [31m-[m
+ .../setuptools/_distutils/versionpredicate.py      |   175 [31m-[m
+ venv/Lib/site-packages/setuptools/_entry_points.py |    86 [31m-[m
+ venv/Lib/site-packages/setuptools/_imp.py          |    82 [31m-[m
+ venv/Lib/site-packages/setuptools/_importlib.py    |    47 [31m-[m
+ venv/Lib/site-packages/setuptools/_itertools.py    |    23 [31m-[m
+ venv/Lib/site-packages/setuptools/_path.py         |    29 [31m-[m
+ venv/Lib/site-packages/setuptools/_reqs.py         |    19 [31m-[m
+ .../site-packages/setuptools/_vendor/__init__.py   |     0
+ .../_vendor/__pycache__/__init__.cpython-311.pyc   |   Bin [31m179[m -> [32m0[m bytes
+ .../__pycache__/ordered_set.cpython-311.pyc        |   Bin [31m21765[m -> [32m0[m bytes
+ .../__pycache__/typing_extensions.cpython-311.pyc  |   Bin [31m107596[m -> [32m0[m bytes
+ .../_vendor/__pycache__/zipp.cpython-311.pyc       |   Bin [31m15972[m -> [32m0[m bytes
+ .../_vendor/importlib_metadata/__init__.py         |  1047 [31m--[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m58218[m -> [32m0[m bytes
+ .../__pycache__/_adapters.cpython-311.pyc          |   Bin [31m3831[m -> [32m0[m bytes
+ .../__pycache__/_collections.cpython-311.pyc       |   Bin [31m2178[m -> [32m0[m bytes
+ .../__pycache__/_compat.cpython-311.pyc            |   Bin [31m2700[m -> [32m0[m bytes
+ .../__pycache__/_functools.cpython-311.pyc         |   Bin [31m3618[m -> [32m0[m bytes
+ .../__pycache__/_itertools.cpython-311.pyc         |   Bin [31m2581[m -> [32m0[m bytes
+ .../__pycache__/_meta.cpython-311.pyc              |   Bin [31m2985[m -> [32m0[m bytes
+ .../__pycache__/_text.cpython-311.pyc              |   Bin [31m4376[m -> [32m0[m bytes
+ .../_vendor/importlib_metadata/_adapters.py        |    68 [31m-[m
+ .../_vendor/importlib_metadata/_collections.py     |    30 [31m-[m
+ .../_vendor/importlib_metadata/_compat.py          |    71 [31m-[m
+ .../_vendor/importlib_metadata/_functools.py       |   104 [31m-[m
+ .../_vendor/importlib_metadata/_itertools.py       |    73 [31m-[m
+ .../setuptools/_vendor/importlib_metadata/_meta.py |    48 [31m-[m
+ .../setuptools/_vendor/importlib_metadata/_text.py |    99 [31m-[m
+ .../_vendor/importlib_resources/__init__.py        |    36 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m813[m -> [32m0[m bytes
+ .../__pycache__/_adapters.cpython-311.pyc          |   Bin [31m10730[m -> [32m0[m bytes
+ .../__pycache__/_common.cpython-311.pyc            |   Bin [31m4257[m -> [32m0[m bytes
+ .../__pycache__/_compat.cpython-311.pyc            |   Bin [31m5542[m -> [32m0[m bytes
+ .../__pycache__/_itertools.cpython-311.pyc         |   Bin [31m1375[m -> [32m0[m bytes
+ .../__pycache__/_legacy.cpython-311.pyc            |   Bin [31m6473[m -> [32m0[m bytes
+ .../__pycache__/abc.cpython-311.pyc                |   Bin [31m7474[m -> [32m0[m bytes
+ .../__pycache__/readers.cpython-311.pyc            |   Bin [31m8348[m -> [32m0[m bytes
+ .../__pycache__/simple.cpython-311.pyc             |   Bin [31m6370[m -> [32m0[m bytes
+ .../_vendor/importlib_resources/_adapters.py       |   170 [31m-[m
+ .../_vendor/importlib_resources/_common.py         |   104 [31m-[m
+ .../_vendor/importlib_resources/_compat.py         |    98 [31m-[m
+ .../_vendor/importlib_resources/_itertools.py      |    35 [31m-[m
+ .../_vendor/importlib_resources/_legacy.py         |   121 [31m-[m
+ .../setuptools/_vendor/importlib_resources/abc.py  |   137 [31m-[m
+ .../_vendor/importlib_resources/readers.py         |   122 [31m-[m
+ .../_vendor/importlib_resources/simple.py          |   116 [31m-[m
+ .../setuptools/_vendor/jaraco/__init__.py          |     0
+ .../jaraco/__pycache__/__init__.cpython-311.pyc    |   Bin [31m186[m -> [32m0[m bytes
+ .../jaraco/__pycache__/context.cpython-311.pyc     |   Bin [31m9409[m -> [32m0[m bytes
+ .../jaraco/__pycache__/functools.cpython-311.pyc   |   Bin [31m20266[m -> [32m0[m bytes
+ .../setuptools/_vendor/jaraco/context.py           |   213 [31m-[m
+ .../setuptools/_vendor/jaraco/functools.py         |   525 [31m-[m
+ .../setuptools/_vendor/jaraco/text/__init__.py     |   599 [31m-[m
+ .../text/__pycache__/__init__.cpython-311.pyc      |   Bin [31m26580[m -> [32m0[m bytes
+ .../setuptools/_vendor/more_itertools/__init__.py  |     4 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m279[m -> [32m0[m bytes
+ .../__pycache__/more.cpython-311.pyc               |   Bin [31m149166[m -> [32m0[m bytes
+ .../__pycache__/recipes.cpython-311.pyc            |   Bin [31m23748[m -> [32m0[m bytes
+ .../setuptools/_vendor/more_itertools/more.py      |  3824 [31m-----[m
+ .../setuptools/_vendor/more_itertools/recipes.py   |   620 [31m-[m
+ .../setuptools/_vendor/ordered_set.py              |   488 [31m-[m
+ .../setuptools/_vendor/packaging/__about__.py      |    26 [31m-[m
+ .../setuptools/_vendor/packaging/__init__.py       |    25 [31m-[m
+ .../__pycache__/__about__.cpython-311.pyc          |   Bin [31m630[m -> [32m0[m bytes
+ .../packaging/__pycache__/__init__.cpython-311.pyc |   Bin [31m551[m -> [32m0[m bytes
+ .../__pycache__/_manylinux.cpython-311.pyc         |   Bin [31m13217[m -> [32m0[m bytes
+ .../__pycache__/_musllinux.cpython-311.pyc         |   Bin [31m7985[m -> [32m0[m bytes
+ .../__pycache__/_structures.cpython-311.pyc        |   Bin [31m3673[m -> [32m0[m bytes
+ .../packaging/__pycache__/markers.cpython-311.pyc  |   Bin [31m16519[m -> [32m0[m bytes
+ .../__pycache__/requirements.cpython-311.pyc       |   Bin [31m7634[m -> [32m0[m bytes
+ .../__pycache__/specifiers.cpython-311.pyc         |   Bin [31m34351[m -> [32m0[m bytes
+ .../packaging/__pycache__/tags.cpython-311.pyc     |   Bin [31m21336[m -> [32m0[m bytes
+ .../packaging/__pycache__/utils.cpython-311.pyc    |   Bin [31m6671[m -> [32m0[m bytes
+ .../packaging/__pycache__/version.cpython-311.pyc  |   Bin [31m21863[m -> [32m0[m bytes
+ .../setuptools/_vendor/packaging/_manylinux.py     |   301 [31m-[m
+ .../setuptools/_vendor/packaging/_musllinux.py     |   136 [31m-[m
+ .../setuptools/_vendor/packaging/_structures.py    |    61 [31m-[m
+ .../setuptools/_vendor/packaging/markers.py        |   304 [31m-[m
+ .../setuptools/_vendor/packaging/requirements.py   |   146 [31m-[m
+ .../setuptools/_vendor/packaging/specifiers.py     |   802 [31m-[m
+ .../setuptools/_vendor/packaging/tags.py           |   487 [31m-[m
+ .../setuptools/_vendor/packaging/utils.py          |   136 [31m-[m
+ .../setuptools/_vendor/packaging/version.py        |   504 [31m-[m
+ .../setuptools/_vendor/pyparsing/__init__.py       |   331 [31m-[m
+ .../pyparsing/__pycache__/__init__.cpython-311.pyc |   Bin [31m8324[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/actions.cpython-311.pyc  |   Bin [31m8450[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/common.cpython-311.pyc   |   Bin [31m14772[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/core.cpython-311.pyc     |   Bin [31m277624[m -> [32m0[m bytes
+ .../__pycache__/exceptions.cpython-311.pyc         |   Bin [31m12914[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/helpers.cpython-311.pyc  |   Bin [31m53615[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/results.cpython-311.pyc  |   Bin [31m36298[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/testing.cpython-311.pyc  |   Bin [31m19494[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/unicode.cpython-311.pyc  |   Bin [31m15352[m -> [32m0[m bytes
+ .../pyparsing/__pycache__/util.cpython-311.pyc     |   Bin [31m14251[m -> [32m0[m bytes
+ .../setuptools/_vendor/pyparsing/actions.py        |   207 [31m-[m
+ .../setuptools/_vendor/pyparsing/common.py         |   424 [31m-[m
+ .../setuptools/_vendor/pyparsing/core.py           |  5814 [31m-------[m
+ .../_vendor/pyparsing/diagram/__init__.py          |   642 [31m-[m
+ .../diagram/__pycache__/__init__.cpython-311.pyc   |   Bin [31m27987[m -> [32m0[m bytes
+ .../setuptools/_vendor/pyparsing/exceptions.py     |   267 [31m-[m
+ .../setuptools/_vendor/pyparsing/helpers.py        |  1088 [31m--[m
+ .../setuptools/_vendor/pyparsing/results.py        |   760 [31m-[m
+ .../setuptools/_vendor/pyparsing/testing.py        |   331 [31m-[m
+ .../setuptools/_vendor/pyparsing/unicode.py        |   352 [31m-[m
+ .../setuptools/_vendor/pyparsing/util.py           |   235 [31m-[m
+ .../setuptools/_vendor/tomli/__init__.py           |    11 [31m-[m
+ .../tomli/__pycache__/__init__.cpython-311.pyc     |   Bin [31m401[m -> [32m0[m bytes
+ .../tomli/__pycache__/_parser.cpython-311.pyc      |   Bin [31m30840[m -> [32m0[m bytes
+ .../_vendor/tomli/__pycache__/_re.cpython-311.pyc  |   Bin [31m4480[m -> [32m0[m bytes
+ .../tomli/__pycache__/_types.cpython-311.pyc       |   Bin [31m393[m -> [32m0[m bytes
+ .../setuptools/_vendor/tomli/_parser.py            |   691 [31m-[m
+ .../site-packages/setuptools/_vendor/tomli/_re.py  |   107 [31m-[m
+ .../setuptools/_vendor/tomli/_types.py             |    10 [31m-[m
+ .../setuptools/_vendor/typing_extensions.py        |  2296 [31m---[m
+ venv/Lib/site-packages/setuptools/_vendor/zipp.py  |   329 [31m-[m
+ venv/Lib/site-packages/setuptools/archive_util.py  |   213 [31m-[m
+ venv/Lib/site-packages/setuptools/build_meta.py    |   511 [31m-[m
+ venv/Lib/site-packages/setuptools/cli-32.exe       |   Bin [31m65536[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/cli-64.exe       |   Bin [31m74752[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/cli-arm64.exe    |   Bin [31m137216[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/cli.exe          |   Bin [31m65536[m -> [32m0[m bytes
+ .../site-packages/setuptools/command/__init__.py   |    12 [31m-[m
+ .../command/__pycache__/__init__.cpython-311.pyc   |   Bin [31m620[m -> [32m0[m bytes
+ .../command/__pycache__/alias.cpython-311.pyc      |   Bin [31m3887[m -> [32m0[m bytes
+ .../command/__pycache__/bdist_egg.cpython-311.pyc  |   Bin [31m25569[m -> [32m0[m bytes
+ .../command/__pycache__/bdist_rpm.cpython-311.pyc  |   Bin [31m2175[m -> [32m0[m bytes
+ .../command/__pycache__/build.cpython-311.pyc      |   Bin [31m6981[m -> [32m0[m bytes
+ .../command/__pycache__/build_clib.cpython-311.pyc |   Bin [31m4108[m -> [32m0[m bytes
+ .../command/__pycache__/build_ext.cpython-311.pyc  |   Bin [31m21995[m -> [32m0[m bytes
+ .../command/__pycache__/build_py.cpython-311.pyc   |   Bin [31m23161[m -> [32m0[m bytes
+ .../command/__pycache__/develop.cpython-311.pyc    |   Bin [31m10903[m -> [32m0[m bytes
+ .../command/__pycache__/dist_info.cpython-311.pyc  |   Bin [31m7965[m -> [32m0[m bytes
+ .../__pycache__/easy_install.cpython-311.pyc       |   Bin [31m119320[m -> [32m0[m bytes
+ .../__pycache__/editable_wheel.cpython-311.pyc     |   Bin [31m51398[m -> [32m0[m bytes
+ .../command/__pycache__/egg_info.cpython-311.pyc   |   Bin [31m39818[m -> [32m0[m bytes
+ .../command/__pycache__/install.cpython-311.pyc    |   Bin [31m6800[m -> [32m0[m bytes
+ .../__pycache__/install_egg_info.cpython-311.pyc   |   Bin [31m4113[m -> [32m0[m bytes
+ .../__pycache__/install_lib.cpython-311.pyc        |   Bin [31m6395[m -> [32m0[m bytes
+ .../__pycache__/install_scripts.cpython-311.pyc    |   Bin [31m4264[m -> [32m0[m bytes
+ .../command/__pycache__/py36compat.cpython-311.pyc |   Bin [31m8021[m -> [32m0[m bytes
+ .../command/__pycache__/register.cpython-311.pyc   |   Bin [31m1111[m -> [32m0[m bytes
+ .../command/__pycache__/rotate.cpython-311.pyc     |   Bin [31m4171[m -> [32m0[m bytes
+ .../command/__pycache__/saveopts.cpython-311.pyc   |   Bin [31m1351[m -> [32m0[m bytes
+ .../command/__pycache__/sdist.cpython-311.pyc      |   Bin [31m13423[m -> [32m0[m bytes
+ .../command/__pycache__/setopt.cpython-311.pyc     |   Bin [31m7663[m -> [32m0[m bytes
+ .../command/__pycache__/test.cpython-311.pyc       |   Bin [31m14604[m -> [32m0[m bytes
+ .../command/__pycache__/upload.cpython-311.pyc     |   Bin [31m1075[m -> [32m0[m bytes
+ .../__pycache__/upload_docs.cpython-311.pyc        |   Bin [31m11926[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/command/alias.py |    78 [31m-[m
+ .../site-packages/setuptools/command/bdist_egg.py  |   457 [31m-[m
+ .../site-packages/setuptools/command/bdist_rpm.py  |    40 [31m-[m
+ venv/Lib/site-packages/setuptools/command/build.py |   146 [31m-[m
+ .../site-packages/setuptools/command/build_clib.py |   101 [31m-[m
+ .../site-packages/setuptools/command/build_ext.py  |   383 [31m-[m
+ .../site-packages/setuptools/command/build_py.py   |   368 [31m-[m
+ .../site-packages/setuptools/command/develop.py    |   193 [31m-[m
+ .../site-packages/setuptools/command/dist_info.py  |   142 [31m-[m
+ .../setuptools/command/easy_install.py             |  2312 [31m---[m
+ .../setuptools/command/editable_wheel.py           |   844 [31m-[m
+ .../site-packages/setuptools/command/egg_info.py   |   763 [31m-[m
+ .../site-packages/setuptools/command/install.py    |   139 [31m-[m
+ .../setuptools/command/install_egg_info.py         |    63 [31m-[m
+ .../setuptools/command/install_lib.py              |   122 [31m-[m
+ .../setuptools/command/install_scripts.py          |    70 [31m-[m
+ .../setuptools/command/launcher manifest.xml       |    15 [31m-[m
+ .../site-packages/setuptools/command/py36compat.py |   134 [31m-[m
+ .../site-packages/setuptools/command/register.py   |    18 [31m-[m
+ .../Lib/site-packages/setuptools/command/rotate.py |    64 [31m-[m
+ .../site-packages/setuptools/command/saveopts.py   |    22 [31m-[m
+ venv/Lib/site-packages/setuptools/command/sdist.py |   210 [31m-[m
+ .../Lib/site-packages/setuptools/command/setopt.py |   149 [31m-[m
+ venv/Lib/site-packages/setuptools/command/test.py  |   251 [31m-[m
+ .../Lib/site-packages/setuptools/command/upload.py |    17 [31m-[m
+ .../setuptools/command/upload_docs.py              |   213 [31m-[m
+ .../site-packages/setuptools/config/__init__.py    |    35 [31m-[m
+ .../config/__pycache__/__init__.cpython-311.pyc    |   Bin [31m2015[m -> [32m0[m bytes
+ .../_apply_pyprojecttoml.cpython-311.pyc           |   Bin [31m22518[m -> [32m0[m bytes
+ .../config/__pycache__/expand.cpython-311.pyc      |   Bin [31m28229[m -> [32m0[m bytes
+ .../__pycache__/pyprojecttoml.cpython-311.pyc      |   Bin [31m27427[m -> [32m0[m bytes
+ .../config/__pycache__/setupcfg.cpython-311.pyc    |   Bin [31m33011[m -> [32m0[m bytes
+ .../setuptools/config/_apply_pyprojecttoml.py      |   377 [31m-[m
+ .../config/_validate_pyproject/__init__.py         |    34 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m2303[m -> [32m0[m bytes
+ .../__pycache__/error_reporting.cpython-311.pyc    |   Bin [31m20194[m -> [32m0[m bytes
+ .../__pycache__/extra_validations.cpython-311.pyc  |   Bin [31m1852[m -> [32m0[m bytes
+ .../fastjsonschema_exceptions.cpython-311.pyc      |   Bin [31m3227[m -> [32m0[m bytes
+ .../fastjsonschema_validations.cpython-311.pyc     |   Bin [31m192625[m -> [32m0[m bytes
+ .../__pycache__/formats.cpython-311.pyc            |   Bin [31m14342[m -> [32m0[m bytes
+ .../config/_validate_pyproject/error_reporting.py  |   318 [31m-[m
+ .../_validate_pyproject/extra_validations.py       |    36 [31m-[m
+ .../fastjsonschema_exceptions.py                   |    51 [31m-[m
+ .../fastjsonschema_validations.py                  |  1035 [31m--[m
+ .../config/_validate_pyproject/formats.py          |   259 [31m-[m
+ venv/Lib/site-packages/setuptools/config/expand.py |   462 [31m-[m
+ .../setuptools/config/pyprojecttoml.py             |   493 [31m-[m
+ .../site-packages/setuptools/config/setupcfg.py    |   762 [31m-[m
+ venv/Lib/site-packages/setuptools/dep_util.py      |    25 [31m-[m
+ venv/Lib/site-packages/setuptools/depends.py       |   176 [31m-[m
+ venv/Lib/site-packages/setuptools/discovery.py     |   600 [31m-[m
+ venv/Lib/site-packages/setuptools/dist.py          |  1222 [31m--[m
+ venv/Lib/site-packages/setuptools/errors.py        |    58 [31m-[m
+ venv/Lib/site-packages/setuptools/extension.py     |   148 [31m-[m
+ .../site-packages/setuptools/extern/__init__.py    |    76 [31m-[m
+ .../extern/__pycache__/__init__.cpython-311.pyc    |   Bin [31m4379[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/glob.py          |   167 [31m-[m
+ venv/Lib/site-packages/setuptools/gui-32.exe       |   Bin [31m65536[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/gui-64.exe       |   Bin [31m75264[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/gui-arm64.exe    |   Bin [31m137728[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/gui.exe          |   Bin [31m65536[m -> [32m0[m bytes
+ venv/Lib/site-packages/setuptools/installer.py     |   104 [31m-[m
+ venv/Lib/site-packages/setuptools/launch.py        |    36 [31m-[m
+ venv/Lib/site-packages/setuptools/logging.py       |    36 [31m-[m
+ venv/Lib/site-packages/setuptools/monkey.py        |   165 [31m-[m
+ venv/Lib/site-packages/setuptools/msvc.py          |  1703 [31m--[m
+ venv/Lib/site-packages/setuptools/namespaces.py    |   107 [31m-[m
+ venv/Lib/site-packages/setuptools/package_index.py |  1126 [31m--[m
+ venv/Lib/site-packages/setuptools/py34compat.py    |    13 [31m-[m
+ venv/Lib/site-packages/setuptools/sandbox.py       |   530 [31m-[m
+ .../Lib/site-packages/setuptools/script (dev).tmpl |     6 [31m-[m
+ venv/Lib/site-packages/setuptools/script.tmpl      |     3 [31m-[m
+ venv/Lib/site-packages/setuptools/unicode_utils.py |    42 [31m-[m
+ venv/Lib/site-packages/setuptools/version.py       |     6 [31m-[m
+ venv/Lib/site-packages/setuptools/wheel.py         |   222 [31m-[m
+ .../site-packages/setuptools/windows_support.py    |    29 [31m-[m
+ .../werkzeug-3.1.8.dist-info/INSTALLER             |     1 [31m-[m
+ .../werkzeug-3.1.8.dist-info/METADATA              |   109 [31m-[m
+ .../site-packages/werkzeug-3.1.8.dist-info/RECORD  |   116 [31m-[m
+ .../site-packages/werkzeug-3.1.8.dist-info/WHEEL   |     4 [31m-[m
+ .../werkzeug-3.1.8.dist-info/licenses/LICENSE.txt  |    28 [31m-[m
+ venv/Lib/site-packages/werkzeug/__init__.py        |     4 [31m-[m
+ .../werkzeug/__pycache__/__init__.cpython-311.pyc  |   Bin [31m379[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/_internal.cpython-311.pyc |   Bin [31m10658[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/_reloader.cpython-311.pyc |   Bin [31m23335[m -> [32m0[m bytes
+ .../__pycache__/exceptions.cpython-311.pyc         |   Bin [31m37594[m -> [32m0[m bytes
+ .../__pycache__/formparser.cpython-311.pyc         |   Bin [31m17979[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/http.cpython-311.pyc      |   Bin [31m55559[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/local.cpython-311.pyc     |   Bin [31m31315[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/security.cpython-311.pyc  |   Bin [31m9451[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/serving.cpython-311.pyc   |   Bin [31m50379[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/test.cpython-311.pyc      |   Bin [31m64231[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/testapp.cpython-311.pyc   |   Bin [31m9523[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/urls.cpython-311.pyc      |   Bin [31m9012[m -> [32m0[m bytes
+ .../__pycache__/user_agent.cpython-311.pyc         |   Bin [31m2303[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/utils.cpython-311.pyc     |   Bin [31m29723[m -> [32m0[m bytes
+ .../werkzeug/__pycache__/wsgi.cpython-311.pyc      |   Bin [31m27619[m -> [32m0[m bytes
+ venv/Lib/site-packages/werkzeug/_internal.py       |   211 [31m-[m
+ venv/Lib/site-packages/werkzeug/_reloader.py       |   465 [31m-[m
+ .../werkzeug/datastructures/__init__.py            |    64 [31m-[m
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m3036[m -> [32m0[m bytes
+ .../__pycache__/accept.cpython-311.pyc             |   Bin [31m18281[m -> [32m0[m bytes
+ .../__pycache__/auth.cpython-311.pyc               |   Bin [31m15683[m -> [32m0[m bytes
+ .../__pycache__/cache_control.cpython-311.pyc      |   Bin [31m13391[m -> [32m0[m bytes
+ .../datastructures/__pycache__/csp.cpython-311.pyc |   Bin [31m7192[m -> [32m0[m bytes
+ .../__pycache__/etag.cpython-311.pyc               |   Bin [31m6082[m -> [32m0[m bytes
+ .../__pycache__/file_storage.cpython-311.pyc       |   Bin [31m9695[m -> [32m0[m bytes
+ .../__pycache__/headers.cpython-311.pyc            |   Bin [31m33763[m -> [32m0[m bytes
+ .../__pycache__/mixins.cpython-311.pyc             |   Bin [31m19181[m -> [32m0[m bytes
+ .../__pycache__/range.cpython-311.pyc              |   Bin [31m10834[m -> [32m0[m bytes
+ .../__pycache__/structures.cpython-311.pyc         |   Bin [31m66499[m -> [32m0[m bytes
+ .../werkzeug/datastructures/accept.py              |   350 [31m-[m
+ .../site-packages/werkzeug/datastructures/auth.py  |   320 [31m-[m
+ .../werkzeug/datastructures/cache_control.py       |   273 [31m-[m
+ .../site-packages/werkzeug/datastructures/csp.py   |   100 [31m-[m
+ .../site-packages/werkzeug/datastructures/etag.py  |   106 [31m-[m
+ .../werkzeug/datastructures/file_storage.py        |   209 [31m-[m
+ .../werkzeug/datastructures/headers.py             |   662 [31m-[m
+ .../werkzeug/datastructures/mixins.py              |   317 [31m-[m
+ .../site-packages/werkzeug/datastructures/range.py |   214 [31m-[m
+ .../werkzeug/datastructures/structures.py          |  1239 [31m--[m
+ venv/Lib/site-packages/werkzeug/debug/__init__.py  |   574 [31m-[m
+ .../debug/__pycache__/__init__.cpython-311.pyc     |   Bin [31m26169[m -> [32m0[m bytes
+ .../debug/__pycache__/console.cpython-311.pyc      |   Bin [31m13439[m -> [32m0[m bytes
+ .../debug/__pycache__/repr.cpython-311.pyc         |   Bin [31m16117[m -> [32m0[m bytes
+ .../debug/__pycache__/tbtools.cpython-311.pyc      |   Bin [31m18224[m -> [32m0[m bytes
+ venv/Lib/site-packages/werkzeug/debug/console.py   |   219 [31m-[m
+ venv/Lib/site-packages/werkzeug/debug/repr.py      |   282 [31m-[m
+ .../werkzeug/debug/shared/ICON_LICENSE.md          |     6 [31m-[m
+ .../werkzeug/debug/shared/console.png              |   Bin [31m507[m -> [32m0[m bytes
+ .../werkzeug/debug/shared/debugger.js              |   344 [31m-[m
+ .../site-packages/werkzeug/debug/shared/less.png   |   Bin [31m191[m -> [32m0[m bytes
+ .../site-packages/werkzeug/debug/shared/more.png   |   Bin [31m200[m -> [32m0[m bytes
+ .../site-packages/werkzeug/debug/shared/style.css  |   150 [31m-[m
+ venv/Lib/site-packages/werkzeug/debug/tbtools.py   |   449 [31m-[m
+ venv/Lib/site-packages/werkzeug/exceptions.py      |   905 [31m-[m
+ venv/Lib/site-packages/werkzeug/formparser.py      |   430 [31m-[m
+ venv/Lib/site-packages/werkzeug/http.py            |  1443 [31m--[m
+ venv/Lib/site-packages/werkzeug/local.py           |   653 [31m-[m
+ .../site-packages/werkzeug/middleware/__init__.py  |     0
+ .../__pycache__/__init__.cpython-311.pyc           |   Bin [31m180[m -> [32m0[m bytes
+ .../__pycache__/dispatcher.cpython-311.pyc         |   Bin [31m3464[m -> [32m0[m bytes
+ .../__pycache__/http_proxy.cpython-311.pyc         |   Bin [31m10949[m -> [32m0[m bytes
+ .../middleware/__pycache__/lint.cpython-311.pyc    |   Bin [31m20910[m -> [32m0[m bytes
+ .../__pycache__/profiler.cpython-311.pyc           |   Bin [31m7586[m -> [32m0[m bytes
+ .../__pycache__/proxy_fix.cpython-311.pyc          |   Bin [31m7653[m -> [32m0[m bytes
+ .../__pycache__/shared_data.cpython-311.pyc        |   Bin [31m13889[m -> [32m0[m bytes
+ .../werkzeug/middleware/dispatcher.py              |    81 [31m-[m
+ .../werkzeug/middleware/http_proxy.py              |   236 [31m-[m
+ venv/Lib/site-packages/werkzeug/middleware/lint.py |   439 [31m-[m
+ .../site-packages/werkzeug/middleware/profiler.py  |   155 [31m-[m
+ .../site-packages/werkzeug/middleware/proxy_fix.py |   183 [31m-[m
+ .../werkzeug/middleware/shared_data.py             |   283 [31m-[m
+ venv/Lib/site-packages/werkzeug/py.typed           |     0
+ .../Lib/site-packages/werkzeug/routing/__init__.py |   134 [31m-[m
+ .../routing/__pycache__/__init__.cpython-311.pyc   |   Bin [31m5045[m -> [32m0[m bytes
+ .../routing/__pycache__/converters.cpython-311.pyc |   Bin [31m12424[m -> [32m0[m bytes
+ .../routing/__pycache__/exceptions.cpython-311.pyc |   Bin [31m8928[m -> [32m0[m bytes
+ .../routing/__pycache__/map.cpython-311.pyc        |   Bin [31m41072[m -> [32m0[m bytes
+ .../routing/__pycache__/matcher.cpython-311.pyc    |   Bin [31m9073[m -> [32m0[m bytes
+ .../routing/__pycache__/rules.cpython-311.pyc      |   Bin [31m42153[m -> [32m0[m bytes
+ .../site-packages/werkzeug/routing/converters.py   |   261 [31m-[m
+ .../site-packages/werkzeug/routing/exceptions.py   |   152 [31m-[m
+ venv/Lib/site-packages/werkzeug/routing/map.py     |   928 [31m-[m
+ venv/Lib/site-packages/werkzeug/routing/matcher.py |   202 [31m-[m
+ venv/Lib/site-packages/werkzeug/routing/rules.py   |   927 [31m-[m
+ venv/Lib/site-packages/werkzeug/sansio/__init__.py |     0
+ .../sansio/__pycache__/__init__.cpython-311.pyc    |   Bin [31m176[m -> [32m0[m bytes
+ .../sansio/__pycache__/http.cpython-311.pyc        |   Bin [31m6092[m -> [32m0[m bytes
+ .../sansio/__pycache__/multipart.cpython-311.pyc   |   Bin [31m15580[m -> [32m0[m bytes
+ .../sansio/__pycache__/request.cpython-311.pyc     |   Bin [31m23484[m -> [32m0[m bytes
+ .../sansio/__pycache__/response.cpython-311.pyc    |   Bin [31m34109[m -> [32m0[m bytes
+ .../sansio/__pycache__/utils.cpython-311.pyc       |   Bin [31m8842[m -> [32m0[m bytes
+ venv/Lib/site-packages/werkzeug/sansio/http.py     |   170 [31m-[m
+ .../Lib/site-packages/werkzeug/sansio/multipart.py |   331 [31m-[m
+ venv/Lib/site-packages/werkzeug/sansio/request.py  |   536 [31m-[m
+ venv/Lib/site-packages/werkzeug/sansio/response.py |   763 [31m-[m
+ venv/Lib/site-packages/werkzeug/sansio/utils.py    |   224 [31m-[m
+ venv/Lib/site-packages/werkzeug/security.py        |   201 [31m-[m
+ venv/Lib/site-packages/werkzeug/serving.py         |  1126 [31m--[m
+ venv/Lib/site-packages/werkzeug/test.py            |  1464 [31m--[m
+ venv/Lib/site-packages/werkzeug/testapp.py         |   194 [31m-[m
+ venv/Lib/site-packages/werkzeug/urls.py            |   203 [31m-[m
+ venv/Lib/site-packages/werkzeug/user_agent.py      |    47 [31m-[m
+ venv/Lib/site-packages/werkzeug/utils.py           |   684 [31m-[m
+ .../site-packages/werkzeug/wrappers/__init__.py    |     3 [31m-[m
+ .../wrappers/__pycache__/__init__.cpython-311.pyc  |   Bin [31m341[m -> [32m0[m bytes
+ .../wrappers/__pycache__/request.cpython-311.pyc   |   Bin [31m27564[m -> [32m0[m bytes
+ .../wrappers/__pycache__/response.cpython-311.pyc  |   Bin [31m37240[m -> [32m0[m bytes
+ .../Lib/site-packages/werkzeug/wrappers/request.py |   650 [31m-[m
+ .../site-packages/werkzeug/wrappers/response.py    |   838 [31m-[m
+ venv/Lib/site-packages/werkzeug/wsgi.py            |   609 [31m-[m
+ venv/Scripts/Activate.ps1                          |   502 [31m-[m
+ venv/Scripts/activate                              |    63 [31m-[m
+ venv/Scripts/activate.bat                          |    34 [31m-[m
+ venv/Scripts/deactivate.bat                        |    22 [31m-[m
+ venv/Scripts/dotenv.exe                            |   Bin [31m108390[m -> [32m0[m bytes
+ venv/Scripts/flask.exe                             |   Bin [31m108386[m -> [32m0[m bytes
+ venv/Scripts/gunicorn.exe                          |   Bin [31m108395[m -> [32m0[m bytes
+ venv/Scripts/gunicornc.exe                         |   Bin [31m108393[m -> [32m0[m bytes
+ venv/Scripts/pip.exe                               |   Bin [31m108399[m -> [32m0[m bytes
+ venv/Scripts/pip3.11.exe                           |   Bin [31m108399[m -> [32m0[m bytes
+ venv/Scripts/pip3.exe                              |   Bin [31m108399[m -> [32m0[m bytes
+ venv/Scripts/python.exe                            |   Bin [31m274712[m -> [32m0[m bytes
+ venv/Scripts/pythonw.exe                           |   Bin [31m263448[m -> [32m0[m bytes
+ venv/pyvenv.cfg                                    |     5 [31m-[m
+ 1886 files changed, 5 insertions(+), 323348 deletions(-)

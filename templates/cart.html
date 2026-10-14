@@ -12,12 +12,20 @@
     {% if cart_items %}
 
         <div class="menu">
+
         {% for item in cart_items %}
+
             <div class="food-card">
+
                 <h2>{{ item[1] }}</h2>
-                <p>{{ item[2] }} ₸ × {{ item[3] }} = {{ item[2] * item[3] }} ₸</p>
+
+                <p>
+                    ${{ item[2] }} × {{ item[3] }}
+                    = ${{ item[2] * item[3] }}
+                </p>
 
                 <div>
+
                     <a href="{{ url_for('decrease', food_id=item[0]) }}">
                         <button>-</button>
                     </a>
@@ -27,12 +35,17 @@
                     <a href="{{ url_for('increase', food_id=item[0]) }}">
                         <button>+</button>
                     </a>
+
                 </div>
+
             </div>
+
         {% endfor %}
+
         </div>
 
-        <h2>Total: {{ total }} ₸</h2>
+        <h2>Total: ${{ total }}</h2>
+
         <a href="{{ url_for('checkout') }}">
             <button>Checkout</button>
         </a>

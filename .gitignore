@@ -1,5 +1,6 @@
-.env
-restaurant_backup.sql
 venv/
 __pycache__/
-*.py[cod]
+*.pyc
+.env
+.idea/
+.vscode/
