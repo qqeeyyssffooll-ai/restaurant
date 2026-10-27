@@ -1,14 +1,21 @@
+import io
 import logging
 import os
+import secrets
 from datetime import datetime
 
-from flask import Flask, render_template, session, redirect, url_for, request
+import qrcode
+import qrcode.image.svg
+from flask import Flask, render_template, session, redirect, url_for, request, abort
 from werkzeug.exceptions import HTTPException
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from database import get_connection
 
 
 app = Flask(__name__)
+# На Render сайт стоит за прокси: без этого ссылки в QR получились бы с http://
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 logging.basicConfig(level=logging.INFO)
@@ -20,6 +27,19 @@ CATEGORIES = [
     "Salads & Desserts",
     "Drinks",
 ]
+
+
+def make_qr_svg(data):
+    """Возвращает QR-код как строку SVG (без Pillow, ничего не пишется на диск)."""
+    img = qrcode.make(
+        data,
+        image_factory=qrcode.image.svg.SvgPathImage,
+        box_size=10,
+        border=2,
+    )
+    buffer = io.BytesIO()
+    img.save(buffer)
+    return buffer.getvalue().decode("utf-8")
 
 
 def get_cart_items(cursor, cart):
@@ -174,11 +194,14 @@ def checkout():
                 )
                 customer_id = cursor.fetchone()[0]
 
+                pickup_token = secrets.token_urlsafe(16)
+
                 cursor.execute(
                     """
                     INSERT INTO orders
-                        (customer_id, staff_id, time, status, total_amount)
-                    VALUES (%s, %s, %s, %s, %s)
+                        (customer_id, staff_id, time, status, total_amount,
+                         pickup_token)
+                    VALUES (%s, %s, %s, %s, %s, %s)
                     RETURNING order_id
                     """,
                     (
@@ -187,6 +210,7 @@ def checkout():
                         datetime.now(),
                         "Pending",
                         total,
+                        pickup_token,
                     ),
                 )
                 order_id = cursor.fetchone()[0]
@@ -216,12 +240,54 @@ def checkout():
 
     session["cart"] = []
 
+    pickup_url = url_for("order_status", token=pickup_token, _external=True)
+
     return render_template(
         "order_success.html",
         order_id=order_id,
         items=items,
         total=total,
+        qr_svg=make_qr_svg(pickup_url),
     )
+
+
+@app.route("/order/<token>")
+def order_status(token):
+    """Страница, которую открывает QR-код: показывает заказ для выдачи."""
+    connection = get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT o.order_id, o.status, o.total_amount, o.time,
+                       c.name
+                FROM orders AS o
+                JOIN customers AS c ON o.customer_id = c.customer_id
+                WHERE o.pickup_token = %s
+                """,
+                (token,),
+            )
+            order = cursor.fetchone()
+
+            if order is None:
+                abort(404)
+
+            cursor.execute(
+                """
+                SELECT m.food_name, oi.quantity, oi.price
+                FROM order_items AS oi
+                JOIN menu AS m ON oi.food_id = m.food_id
+                WHERE oi.order_id = %s
+                ORDER BY oi.order_item_id
+                """,
+                (order[0],),
+            )
+            items = cursor.fetchall()
+    finally:
+        connection.close()
+
+    return render_template("order_status.html", order=order, items=items)
 
 
 @app.errorhandler(Exception)

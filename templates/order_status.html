@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order #{{ order[0] }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="success">
+
+        <h1>Order #{{ order[0] }}</h1>
+
+        <p>Customer: {{ order[4] }}</p>
+        <p>Placed: {{ order[3].strftime('%d.%m.%Y %H:%M') }}</p>
+
+        <p class="status-badge status-{{ order[1]|lower }}">{{ order[1] }}</p>
+
+        {% for item in items %}
+            <div class="order-item">
+                <span>{{ item[0] }} × {{ item[1] }}</span>
+                <span>{{ item[2] }} $</span>
+            </div>
+        {% endfor %}
+
+        <hr>
+
+        <h2>Total: {{ order[2] }} $</h2>
+
+    </div>
+
+</body>
+</html>

@@ -31,6 +31,13 @@
 
         <h2>Total: {{ total }} $</h2>
 
+        <div class="qr-box">
+            <h3>Your pickup QR code</h3>
+            <div class="qr-code">{{ qr_svg|safe }}</div>
+            <p>Show this code when you pick up your order.</p>
+            <p class="qr-hint">Take a screenshot so you don't lose it.</p>
+        </div>
+
         <a href="/">
             <button>Back to Menu</button>
         </a>
