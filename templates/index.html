@@ -1,38 +1,27 @@
 <!DOCTYPE html>
 <html>
 <head>
-
-    <title>Restaurant Menu</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
+    <title>Restaurant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
 <div class="top-bar">
-
     <div></div>
-
-    <a href="{{ url_for('cart') }}" class="cart-button">
-        🛒 CART
-    </a>
-
+    <a href="{{ url_for('cart') }}" class="cart-button">🛒 CART</a>
 </div>
 
-
 <div class="main-menu">
-
+    <span class="eyebrow">Fresh · Fast · Delicious</span>
     <h1>MENU</h1>
-
-    <p>Welcome to our restaurant</p>
-
-    <a href="{{ url_for('menu_page', page=1) }}"
-       class="open-button">
-        OPEN
-    </a>
-
+    <p>Burgers, pasta, pizza and more. Order online and pick it up with a QR code.</p>
+    <a href="{{ url_for('menu_page', page=1) }}" class="open-button">Order now</a>
+    <div class="perks">
+        <span>🍔 20 dishes</span>
+        <span>⚡ Quick pickup</span>
+        <span>📱 QR code order</span>
+    </div>
 </div>
 
 </body>

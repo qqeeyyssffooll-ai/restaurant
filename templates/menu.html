@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>{{ category }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -16,7 +17,7 @@
     </a>
 
     <a href="{{ url_for('cart') }}">
-        🛒 CART
+        🛒 CART <span class="badge" id="cart-count">{{ cart|length }}</span>
     </a>
 
 </div>
@@ -110,6 +111,9 @@ function addToCart(event, button) {
 
     fetch(url)
         .then(() => {
+
+            const badge = document.getElementById("cart-count");
+            badge.textContent = Number(badge.textContent) + 1;
 
             button.textContent = "✓ ADDED";
             button.classList.add("added-button");
