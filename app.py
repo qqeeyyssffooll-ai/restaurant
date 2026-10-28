@@ -42,6 +42,17 @@ def make_qr_svg(data):
     return buffer.getvalue().decode("utf-8")
 
 
+def kaspi_qr_data(order_id):
+    """Данные для «Kaspi QR»: номер владельца из KASPI_PHONE (tel:+7...)."""
+    phone = os.environ.get("KASPI_PHONE", "")
+    digits = "".join(ch for ch in phone if ch.isdigit())
+
+    if not digits:
+        return f"kaspi-demo-order-{order_id}"
+
+    return f"tel:+{digits}"
+
+
 def get_cart_items(cursor, cart):
     # Нормализуем ID, сохранённые в сессии.
     cart_ids = []
@@ -285,7 +296,7 @@ def payment():
         payment_method=method,
         payment_label=PAYMENT_METHODS[method],
         kaspi_qr_svg=(
-            make_qr_svg(f"kaspi-demo-order-{order_id}")
+            make_qr_svg(kaspi_qr_data(order_id))
             if method == "kaspi"
             else ""
         ),

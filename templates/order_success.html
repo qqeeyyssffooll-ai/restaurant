@@ -46,6 +46,7 @@
             <div class="kaspi-box">
                 <div class="kaspi-title">Kaspi<span>.kz</span> QR</div>
                 <div class="qr-code kaspi-qr">{{ kaspi_qr_svg|safe }}</div>
+                {% if kaspi_phone %}<p class="kaspi-phone">{{ kaspi_phone }}</p>{% endif %}
                 <p class="qr-hint">Amount: {{ total }} $ · Demo code, not a real payment</p>
             </div>
         {% endif %}
