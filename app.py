@@ -284,6 +284,11 @@ def payment():
         qr_svg=make_qr_svg(pickup_url),
         payment_method=method,
         payment_label=PAYMENT_METHODS[method],
+        kaspi_qr_svg=(
+            make_qr_svg(f"kaspi-demo-order-{order_id}")
+            if method == "kaspi"
+            else ""
+        ),
         kaspi_phone=os.environ.get("KASPI_PHONE", ""),
     )
 

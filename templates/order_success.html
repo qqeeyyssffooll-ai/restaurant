@@ -42,6 +42,14 @@
             {% endif %}
         </p>
 
+        {% if payment_method == 'kaspi' %}
+            <div class="kaspi-box">
+                <div class="kaspi-title">Kaspi<span>.kz</span> QR</div>
+                <div class="qr-code kaspi-qr">{{ kaspi_qr_svg|safe }}</div>
+                <p class="qr-hint">Amount: {{ total }} $ · Demo code, not a real payment</p>
+            </div>
+        {% endif %}
+
         <div class="qr-box">
             <h3>Your pickup QR code</h3>
             <div class="qr-code">{{ qr_svg|safe }}</div>
