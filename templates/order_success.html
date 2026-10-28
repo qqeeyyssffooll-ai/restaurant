@@ -31,6 +31,17 @@
 
         <h2>Total: {{ total }} $</h2>
 
+        <p class="pay-info">
+            Payment: <b>{{ payment_label }}</b><br>
+            {% if payment_method == 'cash' %}
+                Pay with cash when you pick up your order.
+            {% elif payment_method == 'kaspi' %}
+                Pay via Kaspi QR{% if kaspi_phone %} (Kaspi: {{ kaspi_phone }}){% endif %} when you pick up your order.
+            {% else %}
+                Pay by card at the counter when you pick up your order.
+            {% endif %}
+        </p>
+
         <div class="qr-box">
             <h3>Your pickup QR code</h3>
             <div class="qr-code">{{ qr_svg|safe }}</div>

@@ -171,10 +171,42 @@ def checkout():
 
     name = (request.form.get("name") or "").strip()
     phone = (request.form.get("phone") or "").strip()
-    email = (request.form.get("email") or "").strip()
 
-    if not name or not phone or not email:
-        return "Please fill in your name, phone, and email.", 400
+    if not name or not phone:
+        return "Please fill in your name and phone.", 400
+
+    session["customer"] = {"name": name, "phone": phone}
+    return redirect(url_for("payment"))
+
+
+PAYMENT_METHODS = {
+    "cash": "Cash",
+    "kaspi": "Kaspi QR",
+    "card": "Card",
+}
+
+
+@app.route("/payment", methods=["GET", "POST"])
+def payment():
+    cart_ids = session.get("cart", [])
+    customer = session.get("customer")
+
+    if not cart_ids:
+        return redirect(url_for("cart"))
+
+    if not customer:
+        return redirect(url_for("checkout"))
+
+    if request.method == "GET":
+        return render_template("payment.html", methods=PAYMENT_METHODS)
+
+    method = request.form.get("method")
+
+    if method not in PAYMENT_METHODS:
+        return "Please choose a payment method.", 400
+
+    name = customer["name"]
+    phone = customer["phone"]
 
     connection = get_connection()
 
@@ -186,11 +218,11 @@ def checkout():
 
                 cursor.execute(
                     """
-                    INSERT INTO customers (name, phone, email)
-                    VALUES (%s, %s, %s)
+                    INSERT INTO customers (name, phone)
+                    VALUES (%s, %s)
                     RETURNING customer_id
                     """,
-                    (name, phone, email),
+                    (name, phone),
                 )
                 customer_id = cursor.fetchone()[0]
 
@@ -200,8 +232,8 @@ def checkout():
                     """
                     INSERT INTO orders
                         (customer_id, staff_id, time, status, total_amount,
-                         pickup_token)
-                    VALUES (%s, %s, %s, %s, %s, %s)
+                         pickup_token, payment_method)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
                     RETURNING order_id
                     """,
                     (
@@ -211,6 +243,7 @@ def checkout():
                         "Pending",
                         total,
                         pickup_token,
+                        method,
                     ),
                 )
                 order_id = cursor.fetchone()[0]
@@ -239,6 +272,7 @@ def checkout():
         connection.close()
 
     session["cart"] = []
+    session.pop("customer", None)
 
     pickup_url = url_for("order_status", token=pickup_token, _external=True)
 
@@ -248,6 +282,9 @@ def checkout():
         items=items,
         total=total,
         qr_svg=make_qr_svg(pickup_url),
+        payment_method=method,
+        payment_label=PAYMENT_METHODS[method],
+        kaspi_phone=os.environ.get("KASPI_PHONE", ""),
     )
 
 
@@ -261,7 +298,7 @@ def order_status(token):
             cursor.execute(
                 """
                 SELECT o.order_id, o.status, o.total_amount, o.time,
-                       c.name
+                       c.name, o.payment_method
                 FROM orders AS o
                 JOIN customers AS c ON o.customer_id = c.customer_id
                 WHERE o.pickup_token = %s

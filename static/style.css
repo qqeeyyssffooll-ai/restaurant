@@ -129,3 +129,14 @@ a { color: inherit; text-decoration: none; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (max-width: 600px) { .top-bar { padding: 12px 5vw; } .food-list, .menu { grid-template-columns: 1fr; } }
+
+/* payment options */
+.pay-options { gap: 12px !important; }
+.pay-option { display: block; margin: 0 !important; cursor: pointer; }
+.pay-option input { position: absolute; opacity: 0; pointer-events: none; }
+.pay-option span {
+    display: block; padding: 16px 18px; border-radius: 14px; font-size: 18px; color: var(--text);
+    background: rgba(0, 0, 0, .3); border: 1px solid var(--line); transition: .2s;
+}
+.pay-option input:checked + span { border-color: var(--gold); background: rgba(242, 169, 59, .15); }
+.pay-info { color: var(--muted); }
