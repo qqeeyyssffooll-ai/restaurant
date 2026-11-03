@@ -1,5 +1,3 @@
--- Выполнить один раз в pgAdmin (Query Tool) на базе Render (и на локальной).
--- Можно запускать повторно: ничего не сломается.
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS pickup_token varchar(64) UNIQUE;
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_method varchar(20);
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS branch_id int;
