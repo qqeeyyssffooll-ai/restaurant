@@ -31,6 +31,10 @@
 
         <h2>Total: {{ total }} $</h2>
 
+        <p class="pay-info">📍 {{ branch.name }}, {{ branch.address }}</p>
+
+        {% include "_timer.html" %}
+
         <p class="pay-info">
             Payment: <b>{{ payment_label }}</b><br>
             {% if payment_method == 'cash' %}

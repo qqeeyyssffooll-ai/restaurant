@@ -2,7 +2,7 @@ import io
 import logging
 import os
 import secrets
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import qrcode
 import qrcode.image.svg
@@ -27,6 +27,27 @@ CATEGORIES = [
     "Salads & Desserts",
     "Drinks",
 ]
+
+
+# Филиалы (адреса-заглушки: замените на свои)
+BRANCHES = [
+    {"id": 1, "name": "Downtown",   "address": "Abay Ave 10, Almaty",       "hours": "09:00 – 23:00"},
+    {"id": 2, "name": "Mega Mall",  "address": "Rozybakiev St 247, Almaty", "hours": "10:00 – 22:00"},
+    {"id": 3, "name": "University", "address": "Satpayev St 22, Almaty",    "hours": "08:00 – 21:00"},
+]
+
+# 1.0 = реальное время готовки; для показа поставьте 0.1 (10 мин -> 1 мин)
+COOK_TIME_SCALE = float(os.environ.get("COOK_TIME_SCALE", "1"))
+
+
+def get_branch():
+    bid = session.get("branch_id", 1)
+    return next((b for b in BRANCHES if b["id"] == bid), BRANCHES[0])
+
+
+@app.context_processor
+def inject_branch():
+    return {"branch": get_branch(), "branches": BRANCHES}
 
 
 def make_qr_svg(data):
@@ -100,7 +121,7 @@ def menu_page(page):
         with connection.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT food_id, food_name, price, description
+                SELECT food_id, food_name, price, description, cook_minutes
                 FROM menu
                 WHERE category = %s
                 ORDER BY food_id
@@ -117,6 +138,7 @@ def menu_page(page):
         category=category,
         page=page,
         total_pages=len(CATEGORIES),
+        categories=CATEGORIES,
         cart=session.get("cart", []),
     )
 
@@ -240,11 +262,19 @@ def payment():
                 pickup_token = secrets.token_urlsafe(16)
 
                 cursor.execute(
+                    "SELECT COALESCE(MAX(cook_minutes), 10) FROM menu "
+                    "WHERE food_id = ANY(%s)",
+                    ([item[0] for item in cart_items],),
+                )
+                cook_seconds = int(cursor.fetchone()[0] * 60 * COOK_TIME_SCALE)
+                ready_at = datetime.now() + timedelta(seconds=cook_seconds)
+
+                cursor.execute(
                     """
                     INSERT INTO orders
                         (customer_id, staff_id, time, status, total_amount,
-                         pickup_token, payment_method)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                         pickup_token, payment_method, branch_id, ready_at)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                     RETURNING order_id
                     """,
                     (
@@ -255,6 +285,8 @@ def payment():
                         total,
                         pickup_token,
                         method,
+                        get_branch()["id"],
+                        ready_at,
                     ),
                 )
                 order_id = cursor.fetchone()[0]
@@ -294,6 +326,7 @@ def payment():
         total=total,
         qr_svg=make_qr_svg(pickup_url),
         payment_method=method,
+        remaining=cook_seconds,
         payment_label=PAYMENT_METHODS[method],
         kaspi_qr_svg=(
             make_qr_svg(kaspi_qr_data(order_id))
@@ -314,7 +347,7 @@ def order_status(token):
             cursor.execute(
                 """
                 SELECT o.order_id, o.status, o.total_amount, o.time,
-                       c.name, o.payment_method
+                       c.name, o.payment_method, o.ready_at, o.branch_id
                 FROM orders AS o
                 JOIN customers AS c ON o.customer_id = c.customer_id
                 WHERE o.pickup_token = %s
@@ -340,7 +373,84 @@ def order_status(token):
     finally:
         connection.close()
 
-    return render_template("order_status.html", order=order, items=items)
+    remaining = 0
+    if order[6]:
+        remaining = max(0, int((order[6] - datetime.now()).total_seconds()))
+
+    branch = next((b for b in BRANCHES if b["id"] == order[7]), None)
+
+    return render_template(
+        "order_status.html",
+        order=order,
+        items=items,
+        remaining=remaining,
+        order_branch=branch,
+    )
+
+
+@app.route("/branches")
+def branches_page():
+    return render_template("branches.html")
+
+
+@app.route("/branch/<int:bid>")
+def choose_branch(bid):
+    if any(b["id"] == bid for b in BRANCHES):
+        session["branch_id"] = bid
+    return redirect(url_for("menu_page", page=1))
+
+
+@app.route("/reviews", methods=["GET", "POST"])
+@app.route("/reviews/<int:bid>", methods=["GET", "POST"])
+def reviews(bid=None):
+    current = next((b for b in BRANCHES if b["id"] == bid), get_branch())
+
+    connection = get_connection()
+
+    try:
+        with connection:
+            with connection.cursor() as cursor:
+                if request.method == "POST":
+                    author = (request.form.get("author") or "").strip()[:50]
+                    comment = (request.form.get("comment") or "").strip()[:500]
+                    try:
+                        rating = int(request.form.get("rating", 0))
+                    except ValueError:
+                        rating = 0
+
+                    if not author or not 1 <= rating <= 5:
+                        return "Enter your name and a rating from 1 to 5.", 400
+
+                    cursor.execute(
+                        "INSERT INTO reviews (branch_id, author, rating, comment) "
+                        "VALUES (%s, %s, %s, %s)",
+                        (current["id"], author, rating, comment),
+                    )
+                    return redirect(url_for("reviews", bid=current["id"]))
+
+                cursor.execute(
+                    "SELECT author, rating, comment, created_at FROM reviews "
+                    "WHERE branch_id = %s ORDER BY created_at DESC LIMIT 50",
+                    (current["id"],),
+                )
+                rows = cursor.fetchall()
+
+                cursor.execute(
+                    "SELECT COALESCE(AVG(rating), 0), COUNT(*) FROM reviews "
+                    "WHERE branch_id = %s",
+                    (current["id"],),
+                )
+                avg, count = cursor.fetchone()
+    finally:
+        connection.close()
+
+    return render_template(
+        "reviews.html",
+        current=current,
+        rows=rows,
+        avg=round(float(avg), 1),
+        count=count,
+    )
 
 
 @app.errorhandler(Exception)

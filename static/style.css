@@ -147,3 +147,35 @@ a { color: inherit; text-decoration: none; }
 .kaspi-title span { color: var(--text); font-weight: 500; }
 .kaspi-qr svg path { fill: #f14635; }
 .kaspi-phone { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
+
+/* sidebar layout */
+.shell { display: grid; grid-template-columns: 230px 1fr; gap: 10px; max-width: 1350px; margin: 0 auto; padding: 0 4vw; }
+.sidebar { position: sticky; top: 84px; align-self: start; margin-top: 40px; padding: 18px; display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; backdrop-filter: blur(10px); }
+.sidebar h3 { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin: 10px 0 4px; font-family: 'Inter', sans-serif; }
+.side-link { padding: 11px 14px; border-radius: 12px; transition: .2s; }
+.side-link:hover { background: rgba(255, 255, 255, .08); }
+.side-link.active { background: linear-gradient(120deg, var(--gold), var(--gold-2)); color: #1a1208; font-weight: 600; }
+.cook { color: var(--muted) !important; font-size: 13px !important; }
+@media (max-width: 800px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; margin-top: 18px; flex-direction: row; flex-wrap: wrap; }
+    .sidebar h3 { display: none; }
+}
+
+/* timer */
+.timer-box { margin: 20px 0; padding: 18px; border-radius: 18px; background: rgba(242, 169, 59, .1); border: 1px solid rgba(242, 169, 59, .4); }
+.timer-time { font-size: 54px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.timer-box button { margin-top: 8px; padding: 10px 22px; font-size: 14px; }
+.ready-banner { margin: 20px 0; padding: 18px; border-radius: 18px; background: var(--ok); color: #06231a; font-size: 20px; font-weight: 700; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { transform: scale(1.03); } }
+
+/* branches and reviews */
+.branch-active { border-color: var(--gold); }
+.branch-card > div { flex-wrap: wrap; }
+.rating-summary { text-align: center; font-size: 26px; color: var(--gold); margin-top: -10px; }
+.rating-summary span { color: var(--muted); font-size: 16px; }
+.review-form { margin: 24px auto; }
+.review-form select { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .35); color: var(--text); font: inherit; }
+.review-list { display: grid; gap: 14px; max-width: 700px; margin: 0 auto; }
+.review h2 { font-size: 18px; }
+.stars { color: var(--gold); margin-left: 8px; }

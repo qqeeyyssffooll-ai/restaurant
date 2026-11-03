@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reviews</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="top-bar">
+    <a href="{{ url_for('home') }}">← HOME</a>
+    <a href="{{ url_for('branches_page') }}">📍 {{ branch.name }}</a>
+</div>
+
+<div class="page">
+    <h1>Reviews · {{ current.name }}</h1>
+    <p class="rating-summary">⭐ {{ avg }} / 5 <span>({{ count }})</span></p>
+
+    <div class="checkout review-form">
+        <form method="POST">
+            <label>Your name</label>
+            <input type="text" name="author" maxlength="50" required>
+            <label>Rating</label>
+            <select name="rating">
+                <option value="5">★★★★★ 5</option>
+                <option value="4">★★★★☆ 4</option>
+                <option value="3">★★★☆☆ 3</option>
+                <option value="2">★★☆☆☆ 2</option>
+                <option value="1">★☆☆☆☆ 1</option>
+            </select>
+            <label>Comment</label>
+            <input type="text" name="comment" maxlength="500">
+            <button type="submit">Send review</button>
+        </form>
+    </div>
+
+    <div class="review-list">
+        {% for r in rows %}
+        <div class="food-card review">
+            <h2>{{ r[0] }} <span class="stars">{{ '★' * r[1] }}{{ '☆' * (5 - r[1]) }}</span></h2>
+            {% if r[2] %}<p>{{ r[2] }}</p>{% endif %}
+            <p class="qr-hint">{{ r[3].strftime('%d.%m.%Y') }}</p>
+        </div>
+        {% else %}
+        <p style="text-align:center">No reviews yet. Be the first!</p>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>

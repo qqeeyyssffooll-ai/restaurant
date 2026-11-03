@@ -1,0 +1,65 @@
+<div class="timer-box" id="timer-box" data-remaining="{{ remaining }}">
+    <div class="timer-label">🍳 Your order will be ready in</div>
+    <div class="timer-time" id="timer-time">--:--</div>
+    <button type="button" id="notify-btn">🔔 Notify me when ready</button>
+</div>
+<div class="ready-banner" id="ready-banner" hidden>✅ Your order is ready! Come pick it up.</div>
+
+<script>
+(function () {
+    const box = document.getElementById("timer-box");
+    const label = document.getElementById("timer-time");
+    const btn = document.getElementById("notify-btn");
+    const banner = document.getElementById("ready-banner");
+    const start = Number(box.dataset.remaining);
+    const end = Date.now() + start * 1000;
+    let id;
+
+    const pad = n => String(n).padStart(2, "0");
+
+    function beep() {
+        try {
+            const c = new (window.AudioContext || window.webkitAudioContext)();
+            const o = c.createOscillator();
+            o.connect(c.destination);
+            o.frequency.value = 880;
+            o.start();
+            setTimeout(() => o.stop(), 700);
+        } catch (e) {}
+    }
+
+    function done() {
+        clearInterval(id);
+        box.hidden = true;
+        banner.hidden = false;
+        if (start > 0) {
+            document.title = "✅ Order ready!";
+            beep();
+            if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+            if ("Notification" in window && Notification.permission === "granted") {
+                new Notification("Order ready", { body: "Your order is ready for pickup!" });
+            }
+        }
+    }
+
+    function tick() {
+        const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+        label.textContent = pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+        if (s <= 0) done();
+    }
+
+    if ("Notification" in window && Notification.permission === "granted") {
+        btn.textContent = "🔔 Notifications on";
+    }
+
+    btn.onclick = () => {
+        if (!("Notification" in window)) { btn.textContent = "Not supported"; return; }
+        Notification.requestPermission().then(p => {
+            btn.textContent = p === "granted" ? "🔔 Notifications on" : "🔕 Blocked in browser";
+        });
+    };
+
+    tick();
+    id = setInterval(tick, 1000);
+})();
+</script>

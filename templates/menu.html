@@ -16,12 +16,28 @@
         MENU
     </a>
 
+    <a href="{{ url_for('branches_page') }}">📍 {{ branch.name }}</a>
+
     <a href="{{ url_for('cart') }}">
         🛒 CART <span class="badge" id="cart-count">{{ cart|length }}</span>
     </a>
 
 </div>
 
+
+<div class="shell">
+
+<aside class="sidebar">
+    {% set icons = ['🍔', '🍜', '🍕', '🥗', '🥤'] %}
+    <h3>Categories</h3>
+    {% for c in categories %}
+        <a href="{{ url_for('menu_page', page=loop.index) }}"
+           class="side-link {% if loop.index == page %}active{% endif %}">{{ icons[loop.index0] }} {{ c }}</a>
+    {% endfor %}
+    <h3>More</h3>
+    <a href="{{ url_for('reviews') }}" class="side-link">⭐ Reviews</a>
+    <a href="{{ url_for('branches_page') }}" class="side-link">📍 Branches</a>
+</aside>
 
 <div class="menu-page">
 
@@ -47,6 +63,8 @@
                 <p class="price">
                     ${{ food[2] }}
                 </p>
+
+                <p class="cook">⏱ {{ food[4] }} min</p>
 
             </div>
 
@@ -97,6 +115,8 @@
         {% endif %}
 
     </div>
+
+</div>
 
 </div>
 
