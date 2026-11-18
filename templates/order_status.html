@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta http-equiv="refresh" content="30">
     <title>Order #{{ order[0] }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -28,6 +29,16 @@
                 <span>{{ item[2] }} $</span>
             </div>
         {% endfor %}
+
+        {% if is_staff %}
+        <form method="POST" action="{{ url_for('staff_set_status', order_id=order[0]) }}" class="staff-actions">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="next" value="{{ request.path }}">
+            {% for st in statuses %}{% if st != order[1] %}
+                <button type="submit" name="status" value="{{ st }}" class="small">{{ st }}</button>
+            {% endif %}{% endfor %}
+        </form>
+        {% endif %}
 
         <hr>
 

@@ -1,3 +1,4 @@
+import hmac
 import io
 import logging
 import os
@@ -40,6 +41,27 @@ BRANCHES = [
 COOK_TIME_SCALE = float(os.environ.get("COOK_TIME_SCALE", "1"))
 
 
+STAFF_STATUSES = ["Pending", "Cooking", "Ready", "Completed"]
+STAFF_PASSWORD = os.environ.get("STAFF_PASSWORD", "")
+# Вход для сотрудников работает только если заданы пароль и свой SECRET_KEY
+STAFF_ENABLED = bool(STAFF_PASSWORD) and app.config["SECRET_KEY"] != "dev-only-change-me"
+
+
+def csrf_token():
+    if "csrf" not in session:
+        session["csrf"] = secrets.token_urlsafe(16)
+    return session["csrf"]
+
+
+def csrf_ok():
+    sent = request.form.get("csrf", "")
+    return hmac.compare_digest(sent, session.get("csrf", "x"))
+
+
+def staff_required():
+    return session.get("staff") is True
+
+
 def get_branch():
     bid = session.get("branch_id", 1)
     return next((b for b in BRANCHES if b["id"] == bid), BRANCHES[0])
@@ -47,7 +69,13 @@ def get_branch():
 
 @app.context_processor
 def inject_branch():
-    return {"branch": get_branch(), "branches": BRANCHES}
+    return {
+        "branch": get_branch(),
+        "branches": BRANCHES,
+        "csrf": csrf_token(),
+        "is_staff": staff_required(),
+        "statuses": STAFF_STATUSES,
+    }
 
 
 def make_qr_svg(data):
@@ -374,7 +402,7 @@ def order_status(token):
         connection.close()
 
     remaining = 0
-    if order[6]:
+    if order[6] and order[1] not in ("Ready", "Completed"):
         remaining = max(0, int((order[6] - datetime.now()).total_seconds()))
 
     branch = next((b for b in BRANCHES if b["id"] == order[7]), None)
@@ -386,6 +414,108 @@ def order_status(token):
         remaining=remaining,
         order_branch=branch,
     )
+
+
+@app.route("/staff/login", methods=["GET", "POST"])
+def staff_login():
+    if not STAFF_ENABLED:
+        return "Staff login is disabled: set STAFF_PASSWORD and SECRET_KEY.", 503
+
+    error = ""
+
+    if request.method == "POST":
+        password = request.form.get("password", "")
+
+        if csrf_ok() and hmac.compare_digest(password, STAFF_PASSWORD):
+            session["staff"] = True
+            return redirect(url_for("staff_panel"))
+
+        error = "Wrong password"
+
+    return render_template("staff_login.html", error=error)
+
+
+@app.route("/staff/logout", methods=["POST"])
+def staff_logout():
+    if csrf_ok():
+        session.pop("staff", None)
+    return redirect(url_for("home"))
+
+
+@app.route("/staff")
+def staff_panel():
+    if not staff_required():
+        return redirect(url_for("staff_login"))
+
+    try:
+        branch_filter = int(request.args.get("branch", 0))
+    except ValueError:
+        branch_filter = 0
+
+    show_all = request.args.get("show") == "all"
+
+    sql = (
+        "SELECT o.order_id, o.time, o.status, o.total_amount, o.payment_method, "
+        "o.branch_id, c.name, c.phone, o.pickup_token "
+        "FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id "
+        "WHERE (%s = 0 OR o.branch_id = %s) "
+        "AND (%s OR o.status <> 'Completed') "
+        "ORDER BY o.order_id DESC LIMIT 50"
+    )
+
+    connection = get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(sql, (branch_filter, branch_filter, show_all))
+            orders = cursor.fetchall()
+
+            items = {}
+            if orders:
+                cursor.execute(
+                    "SELECT oi.order_id, m.food_name, oi.quantity "
+                    "FROM order_items AS oi JOIN menu AS m ON oi.food_id = m.food_id "
+                    "WHERE oi.order_id = ANY(%s) ORDER BY oi.order_item_id",
+                    ([o[0] for o in orders],),
+                )
+                for order_id, name, qty in cursor.fetchall():
+                    items.setdefault(order_id, []).append(f"{name} × {qty}")
+    finally:
+        connection.close()
+
+    return render_template(
+        "staff.html",
+        orders=orders,
+        items=items,
+        branch_filter=branch_filter,
+        show_all=show_all,
+        branch_names={b["id"]: b["name"] for b in BRANCHES},
+    )
+
+
+@app.route("/staff/order/<int:order_id>/status", methods=["POST"])
+def staff_set_status(order_id):
+    if not staff_required():
+        abort(403)
+
+    status = request.form.get("status")
+
+    if not csrf_ok() or status not in STAFF_STATUSES:
+        abort(400)
+
+    connection = get_connection()
+
+    try:
+        with connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "UPDATE orders SET status = %s WHERE order_id = %s",
+                    (status, order_id),
+                )
+    finally:
+        connection.close()
+
+    return redirect(request.form.get("next") or url_for("staff_panel"))
 
 
 @app.route("/branches")
@@ -459,6 +589,12 @@ def handle_unexpected_error(error):
         return error
 
     app.logger.exception("Unhandled application error")
+
+    # Временно для отладки: задайте DEBUG_ERRORS=1 в Environment на Render,
+    # и вместо общей надписи страница покажет тип и текст ошибки.
+    if os.environ.get("DEBUG_ERRORS") == "1":
+        return f"{type(error).__name__}: {error}", 500
+
     return "Internal Server Error. Check the service logs.", 500
 
 

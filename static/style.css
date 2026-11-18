@@ -179,3 +179,13 @@ a { color: inherit; text-decoration: none; }
 .review-list { display: grid; gap: 14px; max-width: 700px; margin: 0 auto; }
 .review h2 { font-size: 18px; }
 .stars { color: var(--gold); margin-left: 8px; }
+
+/* staff panel */
+button.small { padding: 8px 16px; font-size: 14px; margin: 4px 4px 0 0; }
+.staff-filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 26px; }
+.staff-filters .side-link { border: 1px solid var(--line); }
+.staff-order h2, .staff-order p, .staff-order form { padding: 0 20px; }
+.staff-order p { margin-bottom: 6px; }
+.staff-order .back-button { padding: 0 20px 18px; margin-top: 8px; }
+.status-cooking { background: #4aa3ff; }
+.status-ready { background: var(--ok); }
