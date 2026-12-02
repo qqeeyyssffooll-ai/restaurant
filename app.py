@@ -3,6 +3,7 @@ import io
 import logging
 import os
 import secrets
+import time
 from datetime import datetime, timedelta
 from decimal import Decimal
 
@@ -16,8 +17,10 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from database import get_connection
 
+
 app = Flask(__name__)
-app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+# На Render сайт стоит за прокси: без этого ссылки в QR получились бы с http://
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 logging.basicConfig(level=logging.INFO)
@@ -30,21 +33,26 @@ CATEGORIES = [
     "Drinks",
 ]
 
+
+# Филиалы (адреса-заглушки: замените на свои)
 BRANCHES = [
     {"id": 1, "name": "Downtown",   "address": "Abay Ave 10, Almaty",       "lat": 43.2389, "lon": 76.9455, "hours": "09:00 – 23:00"},
     {"id": 2, "name": "Mega Mall",  "address": "Rozybakiev St 247, Almaty", "lat": 43.2018, "lon": 76.8934, "hours": "10:00 – 22:00"},
     {"id": 3, "name": "University", "address": "Satpayev St 22, Almaty",    "lat": 43.2350, "lon": 76.9285, "hours": "08:00 – 21:00"},
 ]
 
+# 1.0 = реальное время готовки; для показа поставьте 0.1 (10 мин -> 1 мин)
 COOK_TIME_SCALE = float(os.environ.get("COOK_TIME_SCALE", "1"))
 
-DELIVERY_FEE = Decimal("500")
-BONUS_RATE = Decimal("0.05")
-WELCOME_BONUS = 200
+
+DELIVERY_FEE = Decimal("500")   # доставка курьером
+BONUS_RATE = Decimal("0.05")    # 5% заказа возвращается бонусами
+WELCOME_BONUS = 200             # бонусы за регистрацию
 
 STAFF_STATUSES = ["Pending", "Cooking", "Ready", "Completed"]
 STAFF_LOGIN = os.environ.get("STAFF_LOGIN", "admin")
 STAFF_PASSWORD = os.environ.get("STAFF_PASSWORD", "")
+# Вход для сотрудников работает только если заданы пароль и свой SECRET_KEY
 STAFF_ENABLED = bool(STAFF_PASSWORD) and app.config["SECRET_KEY"] != "dev-only-change-me"
 
 
@@ -53,16 +61,49 @@ def csrf_token():
         session["csrf"] = secrets.token_urlsafe(16)
     return session["csrf"]
 
+
 def csrf_ok():
     sent = request.form.get("csrf", "")
     return hmac.compare_digest(sent.encode(), session.get("csrf", "x").encode())
 
+
+STAFF_SESSION_SECONDS = 4 * 3600   # доступ сотрудника сам заканчивается через 4 часа
+LOGIN_FAILS = {}                   # ip -> времена неудачных попыток входа
+MAX_FAILS, FAIL_WINDOW = 8, 600    # 8 неудач за 10 минут -> блокировка
+
+
 def staff_required():
-    return session.get("staff") is True
+    return session.get("staff") is True and time.time() < session.get("staff_until", 0)
+
+
+def start_staff_session():
+    session.pop("user_id", None)
+    session.pop("user_name", None)
+    session["staff"] = True
+    session["staff_until"] = time.time() + STAFF_SESSION_SECONDS
+
+
+def start_client_session(user_id, name):
+    session.pop("staff", None)
+    session.pop("staff_until", None)
+    session["user_id"], session["user_name"] = user_id, name
+
+
+def login_blocked():
+    now = time.time()
+    fails = [t for t in LOGIN_FAILS.get(request.remote_addr, []) if now - t < FAIL_WINDOW]
+    LOGIN_FAILS[request.remote_addr] = fails
+    return len(fails) >= MAX_FAILS
+
+
+def login_failed():
+    LOGIN_FAILS.setdefault(request.remote_addr, []).append(time.time())
+
 
 def get_branch():
     bid = session.get("branch_id", 1)
     return next((b for b in BRANCHES if b["id"] == bid), BRANCHES[0])
+
 
 @app.context_processor
 def inject_branch():
@@ -76,7 +117,9 @@ def inject_branch():
         "statuses": STAFF_STATUSES,
     }
 
+
 def make_qr_svg(data):
+    """Возвращает QR-код как строку SVG (без Pillow, ничего не пишется на диск)."""
     img = qrcode.make(
         data,
         image_factory=qrcode.image.svg.SvgPathImage,
@@ -89,6 +132,7 @@ def make_qr_svg(data):
 
 
 def kaspi_qr_data(order_id):
+    """Данные для «Kaspi QR»: номер владельца из KASPI_PHONE (tel:+7...)."""
     phone = os.environ.get("KASPI_PHONE", "")
     digits = "".join(ch for ch in phone if ch.isdigit())
 
@@ -97,7 +141,9 @@ def kaspi_qr_data(order_id):
 
     return f"tel:+{digits}"
 
+
 def get_cart_items(cursor, cart):
+    # Нормализуем ID, сохранённые в сессии.
     cart_ids = []
 
     for food_id in cart:
@@ -126,6 +172,7 @@ def get_cart_items(cursor, cart):
         for food_id, name, price in cursor.fetchall()
     ]
 
+
 @app.route("/")
 def home():
     popular = []
@@ -146,6 +193,7 @@ def home():
         app.logger.exception("Could not load popular dishes")
 
     return render_template("index.html", categories=CATEGORIES, popular=popular)
+
 
 @app.route("/menu/<int:page>")
 def menu_page(page):
@@ -179,6 +227,7 @@ def menu_page(page):
         cart=session.get("cart", []),
     )
 
+
 @app.route("/add_to_cart/<int:food_id>")
 def add_to_cart(food_id):
     cart = session.get("cart", [])
@@ -187,6 +236,7 @@ def add_to_cart(food_id):
 
     return redirect(url_for("home"))
 
+
 @app.route("/increase/<int:food_id>")
 def increase(food_id):
     cart = session.get("cart", [])
@@ -194,6 +244,7 @@ def increase(food_id):
     session["cart"] = cart
 
     return redirect(url_for("cart"))
+
 
 @app.route("/decrease/<int:food_id>")
 def decrease(food_id):
@@ -204,6 +255,7 @@ def decrease(food_id):
 
     session["cart"] = cart
     return redirect(url_for("cart"))
+
 
 @app.route("/cart")
 def cart():
@@ -224,6 +276,7 @@ def cart():
         total=total,
     )
 
+
 @app.template_filter("money")
 def money(value):
     try:
@@ -233,6 +286,7 @@ def money(value):
     n = n.quantize(Decimal("1")) if n == n.to_integral() else n.quantize(Decimal("0.01"))
     return f"{n:,}".replace(",", "\u00a0") + " ₸"
 
+
 def parse_coord(value, low, high):
     try:
         x = float(value)
@@ -240,10 +294,13 @@ def parse_coord(value, low, high):
         return None
     return x if low <= x <= high else None
 
+
 def phone_digits(value):
     return "".join(ch for ch in (value or "") if ch.isdigit())
 
+
 def calc_totals(cursor, cart_ids, customer):
+    """Считает сумму заказа на сервере: промокод, бонусы, доставка."""
     items = get_cart_items(cursor, cart_ids)
     subtotal = sum((i[2] * i[3] for i in items), Decimal(0))
 
@@ -281,6 +338,7 @@ def calc_totals(cursor, cart_ids, customer):
         "promo_ok": promo_ok,
         "code": code,
     }
+
 
 @app.route("/checkout", methods=["GET", "POST"])
 def checkout():
@@ -335,11 +393,13 @@ def checkout():
     }
     return redirect(url_for("payment"))
 
+
 PAYMENT_METHODS = {
     "cash": "Cash",
     "kaspi": "Kaspi QR",
     "card": "Card",
 }
+
 
 @app.route("/payment", methods=["GET", "POST"])
 def payment():
@@ -466,6 +526,7 @@ def payment():
 
     return redirect(url_for("order_status", token=pickup_token))
 
+
 @app.route("/register", methods=["GET", "POST"])
 @app.route("/login", methods=["GET", "POST"])
 def auth():
@@ -480,11 +541,17 @@ def auth():
         phone = phone_digits(request.form.get("phone"))[:20]
         password = request.form.get("password", "")
 
+        if mode == "login" and login_blocked():
+            return render_template(
+                "auth.html", mode=mode, welcome=WELCOME_BONUS,
+                error="Too many attempts. Try again in 10 minutes.",
+            ), 429
+
         if mode == "login" and STAFF_ENABLED:
             login_raw = (request.form.get("phone") or "").strip()
             if hmac.compare_digest(login_raw.encode(), STAFF_LOGIN.encode()) and \
                     hmac.compare_digest(password.encode(), STAFF_PASSWORD.encode()):
-                session["staff"] = True
+                start_staff_session()
                 return redirect(url_for("staff_panel"))
 
         connection = get_connection()
@@ -517,11 +584,15 @@ def auth():
         finally:
             connection.close()
 
+        if mode == "login" and error:
+            login_failed()
+
         if not error:
-            session["user_id"], session["user_name"] = user
+            start_client_session(*user)
             return redirect(url_for("account"))
 
     return render_template("auth.html", mode=mode, error=error, welcome=WELCOME_BONUS)
+
 
 @app.route("/logout", methods=["POST"])
 def logout():
@@ -530,6 +601,7 @@ def logout():
         session.pop("user_id", None)
         session.pop("user_name", None)
     return redirect(url_for("home"))
+
 
 @app.route("/account")
 def account():
@@ -561,6 +633,7 @@ def account():
         return redirect(url_for("auth"))
 
     return render_template("account.html", user=user, orders=orders, rate=int(BONUS_RATE * 100))
+
 
 @app.route("/order/<token>")
 def order_status(token):
@@ -621,23 +694,6 @@ def order_status(token):
         kaspi_phone=os.environ.get("KASPI_PHONE", ""),
     )
 
-@app.route("/staff/login", methods=["GET", "POST"])
-def staff_login():
-    if not STAFF_ENABLED:
-        return "Staff login is disabled: set STAFF_PASSWORD and SECRET_KEY.", 503
-
-    error = ""
-
-    if request.method == "POST":
-        password = request.form.get("password", "")
-
-        if csrf_ok() and hmac.compare_digest(password.encode(), STAFF_PASSWORD.encode()):
-            session["staff"] = True
-            return redirect(url_for("staff_panel"))
-
-        error = "Wrong password"
-
-    return render_template("staff_login.html", error=error)
 
 @app.route("/staff/logout", methods=["POST"])
 def staff_logout():
@@ -645,10 +701,11 @@ def staff_logout():
         session.pop("staff", None)
     return redirect(url_for("home"))
 
+
 @app.route("/staff")
 def staff_panel():
     if not staff_required():
-        return redirect(url_for("staff_login"))
+        abort(404)
 
     try:
         branch_filter = int(request.args.get("branch", 0))
@@ -696,6 +753,7 @@ def staff_panel():
         branch_names={b["id"]: b["name"] for b in BRANCHES},
     )
 
+
 @app.route("/staff/order/<int:order_id>/status", methods=["POST"])
 def staff_set_status(order_id):
     if not staff_required():
@@ -720,15 +778,18 @@ def staff_set_status(order_id):
 
     return redirect(request.form.get("next") or url_for("staff_panel"))
 
+
 @app.route("/branches")
 def branches_page():
     return render_template("branches.html")
+
 
 @app.route("/branch/<int:bid>")
 def choose_branch(bid):
     if any(b["id"] == bid for b in BRANCHES):
         session["branch_id"] = bid
     return redirect(url_for("menu_page", page=1))
+
 
 @app.route("/reviews", methods=["GET", "POST"])
 @app.route("/reviews/<int:bid>", methods=["GET", "POST"])
@@ -782,6 +843,7 @@ def reviews(bid=None):
         count=count,
     )
 
+
 @app.errorhandler(Exception)
 def handle_unexpected_error(error):
     if isinstance(error, HTTPException):
@@ -789,10 +851,13 @@ def handle_unexpected_error(error):
 
     app.logger.exception("Unhandled application error")
 
+    # Временно для отладки: задайте DEBUG_ERRORS=1 в Environment на Render,
+    # и вместо общей надписи страница покажет тип и текст ошибки.
     if os.environ.get("DEBUG_ERRORS") == "1":
         return f"{type(error).__name__}: {error}", 500
 
     return "Internal Server Error. Check the service logs.", 500
+
 
 if __name__ == "__main__":
     app.run(

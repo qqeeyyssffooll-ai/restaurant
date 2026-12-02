@@ -9,6 +9,12 @@
         <a href="{{ url_for('branches_page') }}" class="pill">📍 {{ branch.name }}</a>
         {% if is_staff %}<a href="{{ url_for('staff_panel') }}" class="pill">🛠 Staff panel</a>{% endif %}
         <a href="{{ url_for('account') }}" class="pill">👤 {{ user_name or 'Login' }}</a>
+        {% if is_staff or user_name %}
+        <form method="POST" action="{{ url_for('logout') }}" class="inline-form">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button type="submit" class="pill">Log out</button>
+        </form>
+        {% endif %}
         <a href="{{ url_for('cart') }}" class="pill pill-cart">🛒 <span class="badge" id="cart-count">{{ cart_count }}</span></a>
     </div>
 </header>

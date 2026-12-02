@@ -1,3 +1,4 @@
+-- Аккаунты, бонусы, промокоды, доставка. Выполнить один раз (можно повторно).
 CREATE TABLE IF NOT EXISTS users (
     user_id       serial PRIMARY KEY,
     name          varchar(100) NOT NULL,

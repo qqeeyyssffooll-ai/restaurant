@@ -243,3 +243,5 @@ body > .checkout, body > .success, body > .page, body > .shell, body > .block, b
     .hero, .footer-grid { grid-template-columns: 1fr; }
     .hero-img { height: 240px; }
 }
+.inline-form { margin: 0; display: inline; }
+.inline-form .pill { background: transparent; color: var(--text); box-shadow: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; }
