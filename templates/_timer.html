@@ -1,9 +1,9 @@
-<div class="timer-box" id="timer-box" data-remaining="{{ remaining }}">
-    <div class="timer-label">🍳 Your order will be ready in</div>
+<div class="timer-box" id="timer-box" data-remaining="{{ remaining }}" data-status="{{ order[1] }}" data-id="{{ order[0] }}">
+    <div class="timer-label">🍳 Estimated time until ready</div>
     <div class="timer-time" id="timer-time">--:--</div>
     <button type="button" id="notify-btn">🔔 Notify me when ready</button>
 </div>
-<div class="ready-banner" id="ready-banner" hidden>✅ Your order is ready! Come pick it up.</div>
+<div class="ready-banner" id="ready-banner" hidden></div>
 
 <script>
 (function () {
@@ -11,8 +11,9 @@
     const label = document.getElementById("timer-time");
     const btn = document.getElementById("notify-btn");
     const banner = document.getElementById("ready-banner");
-    const start = Number(box.dataset.remaining);
-    const end = Date.now() + start * 1000;
+    const status = box.dataset.status;
+    const key = "ready-" + box.dataset.id;
+    const end = Date.now() + Number(box.dataset.remaining) * 1000;
     let id;
 
     const pad = n => String(n).padStart(2, "0");
@@ -28,17 +29,33 @@
         } catch (e) {}
     }
 
+    function notifyOnce() {
+        try {
+            if (sessionStorage.getItem(key)) return;
+            sessionStorage.setItem(key, "1");
+        } catch (e) {}
+        document.title = "✅ Order ready!";
+        beep();
+        if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+        if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("Order ready", { body: "Your order is ready!" });
+        }
+    }
+
     function done() {
         clearInterval(id);
         box.hidden = true;
         banner.hidden = false;
-        if (start > 0) {
-            document.title = "✅ Order ready!";
-            beep();
-            if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
-            if ("Notification" in window && Notification.permission === "granted") {
-                new Notification("Order ready", { body: "Your order is ready for pickup!" });
-            }
+
+        if (status === "Ready") {
+            banner.textContent = "✅ Your order is ready!";
+            notifyOnce();
+        } else if (status === "Completed") {
+            banner.textContent = "✅ Order completed. Enjoy your meal!";
+            banner.style.animation = "none";
+        } else {
+            banner.textContent = "⏳ Almost there, the kitchen is finishing your order.";
+            banner.style.animation = "none";
         }
     }
 

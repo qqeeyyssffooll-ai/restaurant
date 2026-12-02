@@ -17,7 +17,7 @@
             <label>Name</label>
             <input type="text" name="name" required>
         {% endif %}
-        <label>Phone</label>
+        <label>{{ 'Phone' if mode == 'register' else 'Phone or staff login' }}</label>
         <input type="text" name="phone" placeholder="+7 701 123 45 67" required>
         <label>Password</label>
         <input type="password" name="password" required>

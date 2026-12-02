@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta http-equiv="refresh" content="30">
+    <meta http-equiv="refresh" content="15">
     <title>Order #{{ order[0] }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -10,42 +10,60 @@
 <body>
 {% include "_header.html" %}
 
-    <div class="success">
+<div class="success">
+    <h1>Order #{{ order[0] }}</h1>
 
-        <h1>Order #{{ order[0] }}</h1>
+    {% if order_branch %}<p class="pay-info">📍 {{ order_branch.name }}, {{ order_branch.address }}</p>{% endif %}
+    <p class="pay-info">{{ order[4] }} · {{ order[3].strftime('%d.%m.%Y %H:%M') }}</p>
+    <p class="status-badge status-{{ order[1]|lower }}">{{ order[1] }}</p>
 
-        {% if order_branch %}<p>📍 {{ order_branch.name }}, {{ order_branch.address }}</p>{% endif %}
-        <p>Customer: {{ order[4] }}</p>
-        <p>Placed: {{ order[3].strftime('%d.%m.%Y %H:%M') }}</p>
+    {% include "_timer.html" %}
 
-        <p>Payment: {{ order[5] }}</p>
+    {% if is_staff %}
+    <form method="POST" action="{{ url_for('staff_set_status', order_id=order[0]) }}" class="staff-actions">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="next" value="{{ request.path }}">
+        {% for st in statuses %}{% if st != order[1] %}
+            <button type="submit" name="status" value="{{ st }}" class="small">{{ st }}</button>
+        {% endif %}{% endfor %}
+    </form>
+    {% endif %}
 
-        <p class="status-badge status-{{ order[1]|lower }}">{{ order[1] }}</p>
+    {% for item in items %}
+        <div class="order-item"><span>{{ item[0] }} × {{ item[1] }}</span><span>{{ (item[1] * item[2])|money }}</span></div>
+    {% endfor %}
+    {% if order[8] %}<div class="order-item"><span>Promo discount</span><span>−{{ order[8]|money }}</span></div>{% endif %}
+    {% if order[9] %}<div class="order-item"><span>Bonus points</span><span>−{{ order[9]|money }}</span></div>{% endif %}
+    {% if order[10] %}<div class="order-item"><span>🚚 Courier</span><span>+{{ order[10]|money }}</span></div>{% endif %}
 
-        {% include "_timer.html" %}
+    <hr>
+    <h2>Total: {{ order[2]|money }}</h2>
 
-        {% for item in items %}
-            <div class="order-item">
-                <span>{{ item[0] }} × {{ item[1] }}</span>
-                <span>{{ item[2]|money }}</span>
-            </div>
-        {% endfor %}
+    <p class="pay-info">
+        Payment: <b>{{ payment_label }}</b><br>
+        {% if order[5] == 'cash' %}Pay with cash {{ 'to the courier' if order[11] else 'when you pick up your order' }}.
+        {% elif order[5] == 'kaspi' %}Pay via Kaspi QR{% if kaspi_phone %} (Kaspi: {{ kaspi_phone }}){% endif %}.
+        {% else %}Pay by card {{ 'to the courier' if order[11] else 'at the counter' }}.{% endif %}
+    </p>
+    {% if order[11] %}<p class="pay-info">🚚 Courier to: {{ order[11] }}</p>{% endif %}
 
-        {% if is_staff %}
-        <form method="POST" action="{{ url_for('staff_set_status', order_id=order[0]) }}" class="staff-actions">
-            <input type="hidden" name="csrf" value="{{ csrf }}">
-            <input type="hidden" name="next" value="{{ request.path }}">
-            {% for st in statuses %}{% if st != order[1] %}
-                <button type="submit" name="status" value="{{ st }}" class="small">{{ st }}</button>
-            {% endif %}{% endfor %}
-        </form>
-        {% endif %}
-
-        <hr>
-
-        <h2>Total: {{ order[2]|money }}</h2>
-
+    {% if order[5] == 'kaspi' %}
+    <div class="kaspi-box">
+        <div class="kaspi-title">Kaspi<span>.kz</span> QR</div>
+        <div class="qr-code kaspi-qr">{{ kaspi_qr_svg|safe }}</div>
+        {% if kaspi_phone %}<p class="kaspi-phone">{{ kaspi_phone }}</p>{% endif %}
+        <p class="qr-hint">Demo code, not a real payment</p>
     </div>
+    {% endif %}
+
+    <div class="qr-box">
+        <h3>Your pickup QR code</h3>
+        <div class="qr-code">{{ qr_svg|safe }}</div>
+        <p class="qr-hint">Show this code when you pick up your order. The page updates by itself, you can reload it any time.</p>
+    </div>
+
+    <a class="back-button" href="{{ url_for('home') }}">← Back to site</a>
+</div>
 
 {% include "_footer.html" %}
 </body>
