@@ -17,6 +17,7 @@
     </a>
 
     <a href="{{ url_for('branches_page') }}">📍 {{ branch.name }}</a>
+    <a href="{{ url_for('account') }}">👤 {{ user_name or 'Login' }}</a>
 
     <a href="{{ url_for('cart') }}">
         🛒 CART <span class="badge" id="cart-count">{{ cart|length }}</span>

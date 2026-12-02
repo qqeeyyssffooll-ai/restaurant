@@ -4,11 +4,14 @@ import logging
 import os
 import secrets
 from datetime import datetime, timedelta
+from decimal import Decimal
 
+import psycopg2
 import qrcode
 import qrcode.image.svg
 from flask import Flask, render_template, session, redirect, url_for, request, abort
 from werkzeug.exceptions import HTTPException
+from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from database import get_connection
@@ -32,14 +35,18 @@ CATEGORIES = [
 
 # Филиалы (адреса-заглушки: замените на свои)
 BRANCHES = [
-    {"id": 1, "name": "Downtown",   "address": "Abay Ave 10, Almaty",       "hours": "09:00 – 23:00"},
-    {"id": 2, "name": "Mega Mall",  "address": "Rozybakiev St 247, Almaty", "hours": "10:00 – 22:00"},
-    {"id": 3, "name": "University", "address": "Satpayev St 22, Almaty",    "hours": "08:00 – 21:00"},
+    {"id": 1, "name": "Downtown",   "address": "Abay Ave 10, Almaty",       "lat": 43.2389, "lon": 76.9455, "hours": "09:00 – 23:00"},
+    {"id": 2, "name": "Mega Mall",  "address": "Rozybakiev St 247, Almaty", "lat": 43.2018, "lon": 76.8934, "hours": "10:00 – 22:00"},
+    {"id": 3, "name": "University", "address": "Satpayev St 22, Almaty",    "lat": 43.2350, "lon": 76.9285, "hours": "08:00 – 21:00"},
 ]
 
 # 1.0 = реальное время готовки; для показа поставьте 0.1 (10 мин -> 1 мин)
 COOK_TIME_SCALE = float(os.environ.get("COOK_TIME_SCALE", "1"))
 
+
+DELIVERY_FEE = Decimal("500")   # доставка курьером
+BONUS_RATE = Decimal("0.05")    # 5% заказа возвращается бонусами
+WELCOME_BONUS = 200             # бонусы за регистрацию
 
 STAFF_STATUSES = ["Pending", "Cooking", "Ready", "Completed"]
 STAFF_PASSWORD = os.environ.get("STAFF_PASSWORD", "")
@@ -55,7 +62,7 @@ def csrf_token():
 
 def csrf_ok():
     sent = request.form.get("csrf", "")
-    return hmac.compare_digest(sent, session.get("csrf", "x"))
+    return hmac.compare_digest(sent.encode(), session.get("csrf", "x").encode())
 
 
 def staff_required():
@@ -74,6 +81,7 @@ def inject_branch():
         "branches": BRANCHES,
         "csrf": csrf_token(),
         "is_staff": staff_required(),
+        "user_name": session.get("user_name"),
         "statuses": STAFF_STATUSES,
     }
 
@@ -220,6 +228,51 @@ def cart():
     )
 
 
+def phone_digits(value):
+    return "".join(ch for ch in (value or "") if ch.isdigit())
+
+
+def calc_totals(cursor, cart_ids, customer):
+    """Считает сумму заказа на сервере: промокод, бонусы, доставка."""
+    items = get_cart_items(cursor, cart_ids)
+    subtotal = sum((i[2] * i[3] for i in items), Decimal(0))
+
+    discount = Decimal(0)
+    code = (customer.get("promo") or "").strip().upper()
+    promo_ok = True
+
+    if code:
+        cursor.execute(
+            "SELECT percent FROM promo_codes WHERE code = %s AND active", (code,)
+        )
+        row = cursor.fetchone()
+        if row:
+            discount = (subtotal * row[0] / 100).quantize(Decimal("0.01"))
+        else:
+            promo_ok = False
+
+    bonus_used = 0
+    user_id = session.get("user_id")
+
+    if user_id and customer.get("use_bonus"):
+        cursor.execute("SELECT bonus FROM users WHERE user_id = %s", (user_id,))
+        row = cursor.fetchone()
+        bonus_used = int(min(row[0] if row else 0, subtotal - discount))
+
+    fee = DELIVERY_FEE if customer.get("delivery") == "courier" else Decimal(0)
+
+    return {
+        "items": items,
+        "subtotal": subtotal,
+        "discount": discount,
+        "bonus_used": bonus_used,
+        "fee": fee,
+        "total": subtotal - discount - bonus_used + fee,
+        "promo_ok": promo_ok,
+        "code": code,
+    }
+
+
 @app.route("/checkout", methods=["GET", "POST"])
 def checkout():
     cart_ids = session.get("cart", [])
@@ -227,16 +280,48 @@ def checkout():
     if not cart_ids:
         return redirect(url_for("cart"))
 
-    if request.method == "GET":
-        return render_template("checkout.html")
+    user_id = session.get("user_id")
 
-    name = (request.form.get("name") or "").strip()
-    phone = (request.form.get("phone") or "").strip()
+    if request.method == "GET":
+        prefill, bonus = None, 0
+
+        if user_id:
+            connection = get_connection()
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        "SELECT name, phone, bonus FROM users WHERE user_id = %s",
+                        (user_id,),
+                    )
+                    row = cursor.fetchone()
+            finally:
+                connection.close()
+            if row:
+                prefill, bonus = row[:2], row[2]
+
+        return render_template(
+            "checkout.html", prefill=prefill, bonus=bonus, fee=DELIVERY_FEE
+        )
+
+    name = (request.form.get("name") or "").strip()[:100]
+    phone = (request.form.get("phone") or "").strip()[:20]
+    delivery = "courier" if request.form.get("delivery") == "courier" else "pickup"
+    address = (request.form.get("address") or "").strip()[:200]
 
     if not name or not phone:
         return "Please fill in your name and phone.", 400
 
-    session["customer"] = {"name": name, "phone": phone}
+    if delivery == "courier" and len(address) < 5:
+        return "Please enter the delivery address.", 400
+
+    session["customer"] = {
+        "name": name,
+        "phone": phone,
+        "delivery": delivery,
+        "address": address if delivery == "courier" else "",
+        "promo": (request.form.get("promo") or "").strip().upper()[:30],
+        "use_bonus": request.form.get("use_bonus") == "1",
+    }
     return redirect(url_for("payment"))
 
 
@@ -259,23 +344,40 @@ def payment():
         return redirect(url_for("checkout"))
 
     if request.method == "GET":
-        return render_template("payment.html", methods=PAYMENT_METHODS)
+        connection = get_connection()
+        try:
+            with connection.cursor() as cursor:
+                totals = calc_totals(cursor, cart_ids, customer)
+        finally:
+            connection.close()
+
+        promo_error = not totals["promo_ok"]
+
+        if promo_error:
+            customer["promo"] = ""
+            session["customer"] = customer
+
+        return render_template(
+            "payment.html",
+            methods=PAYMENT_METHODS,
+            t=totals,
+            promo_error=promo_error,
+        )
 
     method = request.form.get("method")
 
     if method not in PAYMENT_METHODS:
         return "Please choose a payment method.", 400
 
-    name = customer["name"]
-    phone = customer["phone"]
+    user_id = session.get("user_id")
 
     connection = get_connection()
 
     try:
         with connection:
             with connection.cursor() as cursor:
-                cart_items = get_cart_items(cursor, cart_ids)
-                total = sum(item[2] * item[3] for item in cart_items)
+                t = calc_totals(cursor, cart_ids, customer)
+                cart_items, total = t["items"], t["total"]
 
                 cursor.execute(
                     """
@@ -283,7 +385,7 @@ def payment():
                     VALUES (%s, %s)
                     RETURNING customer_id
                     """,
-                    (name, phone),
+                    (customer["name"], customer["phone"]),
                 )
                 customer_id = cursor.fetchone()[0]
 
@@ -301,20 +403,18 @@ def payment():
                     """
                     INSERT INTO orders
                         (customer_id, staff_id, time, status, total_amount,
-                         pickup_token, payment_method, branch_id, ready_at)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                         pickup_token, payment_method, branch_id, ready_at,
+                         user_id, discount, bonus_used, delivery_address,
+                         delivery_fee)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s,
+                            %s, %s, %s, %s, %s)
                     RETURNING order_id
                     """,
                     (
-                        customer_id,
-                        1,
-                        datetime.now(),
-                        "Pending",
-                        total,
-                        pickup_token,
-                        method,
-                        get_branch()["id"],
-                        ready_at,
+                        customer_id, 1, datetime.now(), "Pending", total,
+                        pickup_token, method, get_branch()["id"], ready_at,
+                        user_id, t["discount"], t["bonus_used"],
+                        customer["address"] or None, t["fee"],
                     ),
                 )
                 order_id = cursor.fetchone()[0]
@@ -327,6 +427,15 @@ def payment():
                         VALUES (%s, %s, %s, %s)
                         """,
                         (order_id, food_id, quantity, price),
+                    )
+
+                earned = 0
+                if user_id:
+                    paid = t["subtotal"] - t["discount"] - t["bonus_used"]
+                    earned = int(paid * BONUS_RATE)
+                    cursor.execute(
+                        "UPDATE users SET bonus = bonus - %s + %s WHERE user_id = %s",
+                        (t["bonus_used"], earned, user_id),
                     )
 
                 cursor.execute(
@@ -352,6 +461,9 @@ def payment():
         order_id=order_id,
         items=items,
         total=total,
+        t=t,
+        earned=earned,
+        delivery_address=customer["address"],
         qr_svg=make_qr_svg(pickup_url),
         payment_method=method,
         remaining=cook_seconds,
@@ -363,6 +475,97 @@ def payment():
         ),
         kaspi_phone=os.environ.get("KASPI_PHONE", ""),
     )
+
+
+@app.route("/register", methods=["GET", "POST"])
+@app.route("/login", methods=["GET", "POST"])
+def auth():
+    mode = "register" if request.path == "/register" else "login"
+    error = ""
+
+    if request.method == "POST":
+        if not csrf_ok():
+            abort(400)
+
+        name = (request.form.get("name") or "").strip()[:100]
+        phone = phone_digits(request.form.get("phone"))[:20]
+        password = request.form.get("password", "")
+
+        connection = get_connection()
+
+        try:
+            with connection:
+                with connection.cursor() as cursor:
+                    if mode == "register":
+                        if not name or len(phone) < 10 or len(password) < 6:
+                            error = "Enter name, phone (10+ digits) and password (6+ characters)."
+                        else:
+                            cursor.execute(
+                                "INSERT INTO users (name, phone, password_hash, bonus) "
+                                "VALUES (%s, %s, %s, %s) RETURNING user_id",
+                                (name, phone, generate_password_hash(password), WELCOME_BONUS),
+                            )
+                            user = (cursor.fetchone()[0], name)
+                    else:
+                        cursor.execute(
+                            "SELECT user_id, name, password_hash FROM users WHERE phone = %s",
+                            (phone,),
+                        )
+                        row = cursor.fetchone()
+                        if row and check_password_hash(row[2], password):
+                            user = (row[0], row[1])
+                        else:
+                            error = "Wrong phone or password."
+        except psycopg2.errors.UniqueViolation:
+            error = "This phone is already registered. Please log in."
+        finally:
+            connection.close()
+
+        if not error:
+            session["user_id"], session["user_name"] = user
+            return redirect(url_for("account"))
+
+    return render_template("auth.html", mode=mode, error=error, welcome=WELCOME_BONUS)
+
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    if csrf_ok():
+        session.pop("user_id", None)
+        session.pop("user_name", None)
+    return redirect(url_for("home"))
+
+
+@app.route("/account")
+def account():
+    user_id = session.get("user_id")
+
+    if not user_id:
+        return redirect(url_for("auth"))
+
+    connection = get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT name, phone, bonus FROM users WHERE user_id = %s", (user_id,)
+            )
+            user = cursor.fetchone()
+
+            cursor.execute(
+                "SELECT order_id, time, status, total_amount, pickup_token "
+                "FROM orders WHERE user_id = %s ORDER BY order_id DESC LIMIT 50",
+                (user_id,),
+            )
+            orders = cursor.fetchall()
+    finally:
+        connection.close()
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("auth"))
+
+    return render_template("account.html", user=user, orders=orders, rate=int(BONUS_RATE * 100))
 
 
 @app.route("/order/<token>")
@@ -426,7 +629,7 @@ def staff_login():
     if request.method == "POST":
         password = request.form.get("password", "")
 
-        if csrf_ok() and hmac.compare_digest(password, STAFF_PASSWORD):
+        if csrf_ok() and hmac.compare_digest(password.encode(), STAFF_PASSWORD.encode()):
             session["staff"] = True
             return redirect(url_for("staff_panel"))
 
@@ -456,7 +659,7 @@ def staff_panel():
 
     sql = (
         "SELECT o.order_id, o.time, o.status, o.total_amount, o.payment_method, "
-        "o.branch_id, c.name, c.phone, o.pickup_token "
+        "o.branch_id, c.name, c.phone, o.pickup_token, o.delivery_address "
         "FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id "
         "WHERE (%s = 0 OR o.branch_id = %s) "
         "AND (%s OR o.status <> 'Completed') "

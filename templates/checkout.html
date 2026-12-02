@@ -2,30 +2,45 @@
 <html>
 <head>
     <title>Checkout</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-    <div class="checkout">
+<div class="checkout">
+    <h1>Checkout</h1>
+    {% if not user_name %}<p class="qr-hint"><a href="{{ url_for('auth') }}">Log in</a> or <a href="/register">register</a> to earn bonus points and see your order history.</p>{% endif %}
 
-        <h1>Checkout</h1>
+    <form method="POST">
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ prefill[0] if prefill else '' }}" required>
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ prefill[1] if prefill else '' }}" required>
 
-        <form method="POST">
+        <label class="pay-option"><input type="radio" name="delivery" value="pickup" checked onchange="toggleAddr()"><span>🏪 Pickup</span></label>
+        <label class="pay-option"><input type="radio" name="delivery" value="courier" onchange="toggleAddr()"><span>🚚 Courier (+{{ fee }} $)</span></label>
+        <input type="text" name="address" id="addr" placeholder="Delivery address" hidden>
 
-            <label>Name:</label>
-            <input type="text" name="name" required>
+        <label>Promo code (optional):</label>
+        <input type="text" name="promo" placeholder="WELCOME10">
 
-            <label>Phone:</label>
-            <input type="text" name="phone" required>
+        {% if bonus %}
+        <label class="pay-option"><input type="checkbox" name="use_bonus" value="1"><span>🎁 Use my {{ bonus }} bonus points</span></label>
+        {% endif %}
 
-            <button type="submit">Continue to payment</button>
+        <button type="submit">Continue to payment</button>
+    </form>
 
-        </form>
+    <a href="/cart" class="back-button">Back to cart</a>
+</div>
 
-        <a href="/cart" class="back-button">Back to cart</a>
-
-    </div>
-
+<script>
+function toggleAddr() {
+    const courier = document.querySelector('input[name=delivery]:checked').value === 'courier';
+    const box = document.getElementById('addr');
+    box.hidden = !courier;
+    box.required = courier;
+}
+</script>
 </body>
 </html>

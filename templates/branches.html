@@ -19,6 +19,8 @@
             <h2>📍 {{ b.name }}</h2>
             <p>{{ b.address }}</p>
             <p>🕒 {{ b.hours }}</p>
+            <iframe class="branch-map" loading="lazy"
+                src="https://www.openstreetmap.org/export/embed.html?bbox={{ b.lon - 0.01 }}%2C{{ b.lat - 0.006 }}%2C{{ b.lon + 0.01 }}%2C{{ b.lat + 0.006 }}&amp;layer=mapnik&amp;marker={{ b.lat }}%2C{{ b.lon }}"></iframe>
             <div>
                 <a href="{{ url_for('choose_branch', bid=b.id) }}"><button>{% if b.id == branch.id %}✓ Selected{% else %}Choose{% endif %}</button></a>
                 <a href="{{ url_for('reviews', bid=b.id) }}"><button>⭐ Reviews</button></a>

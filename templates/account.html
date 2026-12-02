@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My account</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="top-bar">
+    <a href="{{ url_for('home') }}">← HOME</a>
+    <a href="{{ url_for('account') }}">👤 {{ user_name or 'Login' }}</a>
+</div>
+
+<div class="success">
+    <h1>{{ user[0] }}</h1>
+    <p class="qr-hint">📞 {{ user[1] }}</p>
+    <div class="timer-box"><div class="timer-label">🎁 Bonus points</div><div class="timer-time">{{ user[2] }}</div>
+        <p class="qr-hint">You get {{ rate }}% back from every order. 1 point = 1 $.</p></div>
+
+    <h2>Order history</h2>
+    {% for o in orders %}
+        <a class="order-item" href="{{ url_for('order_status', token=o[4]) if o[4] else '#' }}">
+            <span>#{{ o[0] }} · {{ o[1].strftime('%d.%m.%Y') }} · {{ o[2] }}</span>
+            <span>{{ o[3] }} $</span>
+        </a>
+    {% else %}
+        <p class="qr-hint">No orders yet.</p>
+    {% endfor %}
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit" class="small">Log out</button>
+    </form>
+</div>
+</body>
+</html>

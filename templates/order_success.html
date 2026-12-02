@@ -29,7 +29,13 @@
 
         <hr>
 
+        {% if t.discount %}<div class="order-item"><span>Promo {{ t.code }}</span><span>−{{ t.discount }} $</span></div>{% endif %}
+        {% if t.bonus_used %}<div class="order-item"><span>Bonus points</span><span>−{{ t.bonus_used }} $</span></div>{% endif %}
+        {% if t.fee %}<div class="order-item"><span>🚚 Courier</span><span>+{{ t.fee }} $</span></div>{% endif %}
+
         <h2>Total: {{ total }} $</h2>
+        {% if earned %}<p class="qr-hint">🎁 +{{ earned }} bonus points earned</p>{% endif %}
+        {% if delivery_address %}<p class="pay-info">🚚 Courier to: {{ delivery_address }}</p>{% endif %}
 
         <p class="pay-info">📍 {{ branch.name }}, {{ branch.address }}</p>
 

@@ -34,6 +34,7 @@
             <p>📞 {{ o[7] }} · 📍 {{ branch_names.get(o[5], '—') }}</p>
             <p>{{ o[1].strftime('%H:%M') }} · {{ o[4] or '—' }} · {{ o[3] }} $</p>
             <p>{{ items.get(o[0], [])|join(', ') }}</p>
+            {% if o[9] %}<p>🚚 {{ o[9] }}</p>{% endif %}
             <p><span class="status-badge status-{{ o[2]|lower }}">{{ o[2] }}</span></p>
             <form method="POST" action="{{ url_for('staff_set_status', order_id=o[0]) }}" class="staff-actions">
                 <input type="hidden" name="csrf" value="{{ csrf }}">

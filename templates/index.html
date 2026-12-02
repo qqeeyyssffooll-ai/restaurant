@@ -9,6 +9,7 @@
 
 <div class="top-bar">
     <a href="{{ url_for('branches_page') }}">📍 {{ branch.name }}</a>
+    <a href="{{ url_for('account') }}">👤 {{ user_name or 'Login' }}</a>
     <a href="{{ url_for('cart') }}" class="cart-button">🛒 CART</a>
 </div>
 
