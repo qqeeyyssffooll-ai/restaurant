@@ -1,0 +1,19 @@
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div>
+            <div class="logo">🍽 <b>Restaurant</b></div>
+            <p>Fresh food, fast pickup and courier delivery in Almaty.</p>
+        </div>
+        <div>
+            <h4>Branches</h4>
+            {% for b in branches %}<p>📍 {{ b.name }} · {{ b.address }}<br><span>🕒 {{ b.hours }}</span></p>{% endfor %}
+        </div>
+        <div>
+            <h4>Contacts</h4>
+            <p>📞 +7 (727) 000-00-00</p>
+            <p>✉ info@restaurant.kz</p>
+            <p><a href="{{ url_for('reviews') }}">⭐ Reviews</a></p>
+        </div>
+    </div>
+    <div class="footer-bottom">© 2026 Restaurant. All rights reserved.</div>
+</footer>

@@ -6,6 +6,7 @@
 </head>
 
 <body>
+{% include "_header.html" %}
 
     <div class="success">
 
@@ -22,18 +23,18 @@
                 </span>
 
                 <span>
-                    {{ item[2] }} $
+                    {{ item[2]|money }}
                 </span>
             </div>
         {% endfor %}
 
         <hr>
 
-        {% if t.discount %}<div class="order-item"><span>Promo {{ t.code }}</span><span>−{{ t.discount }} $</span></div>{% endif %}
-        {% if t.bonus_used %}<div class="order-item"><span>Bonus points</span><span>−{{ t.bonus_used }} $</span></div>{% endif %}
-        {% if t.fee %}<div class="order-item"><span>🚚 Courier</span><span>+{{ t.fee }} $</span></div>{% endif %}
+        {% if t.discount %}<div class="order-item"><span>Promo {{ t.code }}</span><span>−{{ t.discount|money }}</span></div>{% endif %}
+        {% if t.bonus_used %}<div class="order-item"><span>Bonus points</span><span>−{{ t.bonus_used|money }}</span></div>{% endif %}
+        {% if t.fee %}<div class="order-item"><span>🚚 Courier</span><span>+{{ t.fee|money }}</span></div>{% endif %}
 
-        <h2>Total: {{ total }} $</h2>
+        <h2>Total: {{ total|money }}</h2>
         {% if earned %}<p class="qr-hint">🎁 +{{ earned }} bonus points earned</p>{% endif %}
         {% if delivery_address %}<p class="pay-info">🚚 Courier to: {{ delivery_address }}</p>{% endif %}
 
@@ -57,7 +58,7 @@
                 <div class="kaspi-title">Kaspi<span>.kz</span> QR</div>
                 <div class="qr-code kaspi-qr">{{ kaspi_qr_svg|safe }}</div>
                 {% if kaspi_phone %}<p class="kaspi-phone">{{ kaspi_phone }}</p>{% endif %}
-                <p class="qr-hint">Amount: {{ total }} $ · Demo code, not a real payment</p>
+                <p class="qr-hint">Amount: {{ total|money }} · Demo code, not a real payment</p>
             </div>
         {% endif %}
 
@@ -74,5 +75,6 @@
 
     </div>
 
+{% include "_footer.html" %}
 </body>
 </html>

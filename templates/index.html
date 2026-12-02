@@ -6,24 +6,53 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+{% include "_header.html" %}
 
-<div class="top-bar">
-    <a href="{{ url_for('branches_page') }}">📍 {{ branch.name }}</a>
-    <a href="{{ url_for('account') }}">👤 {{ user_name or 'Login' }}</a>
-    <a href="{{ url_for('cart') }}" class="cart-button">🛒 CART</a>
-</div>
-
-<div class="main-menu">
-    <span class="eyebrow">Fresh · Fast · Delicious</span>
-    <h1>MENU</h1>
-    <p>Burgers, pasta, pizza and more. Order online and pick it up with a QR code.</p>
-    <a href="{{ url_for('menu_page', page=1) }}" class="open-button">Order now</a>
-    <div class="perks">
-        <span>🍔 20 dishes</span>
-        <span>⚡ Quick pickup</span>
-        <span>📱 QR code order</span>
+<section class="hero">
+    <div class="hero-text">
+        <span class="eyebrow">Fresh · Fast · Delicious</span>
+        <h1>Tasty food, delivered or ready to pick up</h1>
+        <p>Choose a dish, pay your way, and get a QR code for pickup, or ask our courier to bring it to your door.</p>
+        <a href="{{ url_for('menu_page', page=1) }}" class="open-button">Order now</a>
+        <a href="{{ url_for('branches_page') }}" class="ghost-button">Our branches</a>
     </div>
-</div>
+    <img class="hero-img" src="{{ url_for('static', filename='images/beef_burger.jpg') }}" alt="">
+</section>
 
+<section class="block">
+    <h2>Categories</h2>
+    <div class="cat-grid">
+        {% set icons = ['🍔', '🍜', '🍕', '🥗', '🥤'] %}
+        {% for c in categories %}
+            <a class="cat-tile" href="{{ url_for('menu_page', page=loop.index) }}"><span>{{ icons[loop.index0] }}</span>{{ c }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+{% if popular %}
+<section class="block">
+    <h2>Popular dishes</h2>
+    <div class="food-list">
+        {% for f in popular %}
+        <a class="food-card" href="{{ url_for('menu_page', page=1) }}">
+            <img class="food-image" src="{{ url_for('static', filename='images/' + f[1].lower().replace(' ', '_') + '.jpg') }}" alt="">
+            <div class="food-info"><h2>{{ f[1] }}</h2><p>{{ f[3] }}</p><p class="price">{{ f[2]|money }}</p></div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="block">
+    <h2>How it works</h2>
+    <div class="steps">
+        <div><span>1</span>Choose dishes and a branch</div>
+        <div><span>2</span>Pay with cash, Kaspi or card</div>
+        <div><span>3</span>Pick up with a QR code or get courier delivery</div>
+        <div><span>4</span>Earn 5% bonus points on every order</div>
+    </div>
+</section>
+
+{% include "_footer.html" %}
 </body>
 </html>

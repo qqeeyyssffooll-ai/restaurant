@@ -6,12 +6,8 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+{% include "_header.html" %}
 
-<div class="top-bar">
-    <a href="{{ url_for('home') }}">← MENU</a>
-    <a href="{{ url_for('branches_page') }}">📍 {{ branch.name }}</a>
-    <a href="{{ url_for('account') }}">👤 {{ user_name or 'Login' }}</a>
-</div>
 
 <div class="page">
     <h1>Your Cart 🛒</h1>
@@ -21,7 +17,7 @@
         {% for item in cart_items %}
             <div class="food-card">
                 <h2>{{ item[1] }}</h2>
-                <p class="price">${{ item[2] }} × {{ item[3] }} = ${{ item[2] * item[3] }}</p>
+                <p class="price">{{ item[2]|money }} × {{ item[3] }} = {{ (item[2] * item[3])|money }}</p>
                 <div>
                     <a href="{{ url_for('decrease', food_id=item[0]) }}"><button>−</button></a>
                     <span>{{ item[3] }}</span>
@@ -31,7 +27,7 @@
         {% endfor %}
         </div>
 
-        <h2>Total: ${{ total }}</h2>
+        <h2>Total: {{ total|money }}</h2>
         <div style="text-align:right">
             <a href="{{ url_for('checkout') }}"><button>Checkout</button></a>
         </div>
@@ -43,5 +39,6 @@
     {% endif %}
 </div>
 
+{% include "_footer.html" %}
 </body>
 </html>

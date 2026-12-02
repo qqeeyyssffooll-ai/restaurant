@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+{% include "_header.html" %}
 
     <div class="checkout">
 
@@ -13,12 +14,12 @@
         <p class="qr-hint">Choose how you want to pay</p>
 
         <div class="pay-summary">
-            <div class="order-item"><span>Subtotal</span><span>{{ t.subtotal }} $</span></div>
-            {% if t.discount %}<div class="order-item"><span>Promo {{ t.code }}</span><span>−{{ t.discount }} $</span></div>{% endif %}
+            <div class="order-item"><span>Subtotal</span><span>{{ t.subtotal|money }}</span></div>
+            {% if t.discount %}<div class="order-item"><span>Promo {{ t.code }}</span><span>−{{ t.discount|money }}</span></div>{% endif %}
             {% if promo_error %}<p class="qr-hint">Promo code not found</p>{% endif %}
-            {% if t.bonus_used %}<div class="order-item"><span>Bonus points</span><span>−{{ t.bonus_used }} $</span></div>{% endif %}
-            {% if t.fee %}<div class="order-item"><span>Courier</span><span>+{{ t.fee }} $</span></div>{% endif %}
-            <h2>Total: {{ t.total }} $</h2>
+            {% if t.bonus_used %}<div class="order-item"><span>Bonus points</span><span>−{{ t.bonus_used|money }}</span></div>{% endif %}
+            {% if t.fee %}<div class="order-item"><span>Courier</span><span>+{{ t.fee|money }}</span></div>{% endif %}
+            <h2>Total: {{ t.total|money }}</h2>
         </div>
 
         <form method="POST" class="pay-options">
@@ -37,5 +38,6 @@
 
     </div>
 
+{% include "_footer.html" %}
 </body>
 </html>

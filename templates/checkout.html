@@ -3,9 +3,12 @@
 <head>
     <title>Checkout</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+{% include "_header.html" %}
 
 <div class="checkout">
     <h1>Checkout</h1>
@@ -18,8 +21,16 @@
         <input type="text" name="phone" value="{{ prefill[1] if prefill else '' }}" required>
 
         <label class="pay-option"><input type="radio" name="delivery" value="pickup" checked onchange="toggleAddr()"><span>🏪 Pickup</span></label>
-        <label class="pay-option"><input type="radio" name="delivery" value="courier" onchange="toggleAddr()"><span>🚚 Courier (+{{ fee }} $)</span></label>
-        <input type="text" name="address" id="addr" placeholder="Delivery address" hidden>
+        <label class="pay-option"><input type="radio" name="delivery" value="courier" onchange="toggleAddr()"><span>🚚 Courier (+{{ fee|money }})</span></label>
+
+        <div id="courier-box" hidden>
+            <p class="qr-hint">Click on the map or drag the pin to set the delivery point</p>
+            <div id="pick-map" class="pick-map"></div>
+            <button type="button" class="small" onclick="locate()">📍 Use my location</button>
+            <input type="text" name="address" id="addr" placeholder="Delivery address">
+            <input type="hidden" name="lat" id="lat">
+            <input type="hidden" name="lon" id="lon">
+        </div>
 
         <label>Promo code (optional):</label>
         <input type="text" name="promo" placeholder="WELCOME10">
@@ -35,12 +46,43 @@
 </div>
 
 <script>
+let map = null, marker = null;
+const center = [{{ branch.lat }}, {{ branch.lon }}];
+
+function initMap() {
+    if (map) { map.invalidateSize(); return; }
+    map = L.map('pick-map').setView(center, 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(map);
+    marker = L.marker(center, {draggable: true}).addTo(map);
+    marker.on('dragend', () => setPoint(marker.getLatLng()));
+    map.on('click', e => { marker.setLatLng(e.latlng); setPoint(e.latlng); });
+}
+
+async function setPoint(ll) {
+    document.getElementById('lat').value = ll.lat.toFixed(6);
+    document.getElementById('lon').value = ll.lng.toFixed(6);
+    try {
+        const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=ru&lat=' + ll.lat + '&lon=' + ll.lng);
+        const d = await r.json();
+        if (d.display_name) document.getElementById('addr').value = d.display_name;
+    } catch (e) {}
+}
+
+function locate() {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(p => {
+        const ll = L.latLng(p.coords.latitude, p.coords.longitude);
+        map.setView(ll, 16); marker.setLatLng(ll); setPoint(ll);
+    });
+}
+
 function toggleAddr() {
     const courier = document.querySelector('input[name=delivery]:checked').value === 'courier';
-    const box = document.getElementById('addr');
-    box.hidden = !courier;
-    box.required = courier;
+    document.getElementById('courier-box').hidden = !courier;
+    document.getElementById('addr').required = courier;
+    if (courier) setTimeout(initMap, 50);
 }
 </script>
+{% include "_footer.html" %}
 </body>
 </html>

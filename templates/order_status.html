@@ -8,6 +8,7 @@
 </head>
 
 <body>
+{% include "_header.html" %}
 
     <div class="success">
 
@@ -26,7 +27,7 @@
         {% for item in items %}
             <div class="order-item">
                 <span>{{ item[0] }} × {{ item[1] }}</span>
-                <span>{{ item[2] }} $</span>
+                <span>{{ item[2]|money }}</span>
             </div>
         {% endfor %}
 
@@ -42,9 +43,10 @@
 
         <hr>
 
-        <h2>Total: {{ order[2] }} $</h2>
+        <h2>Total: {{ order[2]|money }}</h2>
 
     </div>
 
+{% include "_footer.html" %}
 </body>
 </html>

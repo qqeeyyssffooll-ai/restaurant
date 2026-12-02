@@ -6,10 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="top-bar">
-    <a href="{{ url_for('home') }}">← HOME</a>
-    <a href="{{ url_for('account') }}">👤 {{ user_name or 'Login' }}</a>
-</div>
+{% include "_header.html" %}
 
 <div class="checkout">
     <h1>{{ 'Create account' if mode == 'register' else 'Log in' }}</h1>
@@ -33,5 +30,6 @@
         <a class="back-button" href="/register">No account? Register</a>
     {% endif %}
 </div>
+{% include "_footer.html" %}
 </body>
 </html>

@@ -82,6 +82,7 @@ def inject_branch():
         "csrf": csrf_token(),
         "is_staff": staff_required(),
         "user_name": session.get("user_name"),
+        "cart_count": len(session.get("cart", [])),
         "statuses": STAFF_STATUSES,
     }
 
@@ -143,7 +144,24 @@ def get_cart_items(cursor, cart):
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    popular = []
+
+    try:
+        connection = get_connection()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT food_id, food_name, price, description FROM menu "
+                    "ORDER BY (SELECT COALESCE(SUM(quantity), 0) FROM order_items "
+                    "WHERE order_items.food_id = menu.food_id) DESC, food_id LIMIT 4"
+                )
+                popular = cursor.fetchall()
+        finally:
+            connection.close()
+    except Exception:
+        app.logger.exception("Could not load popular dishes")
+
+    return render_template("index.html", categories=CATEGORIES, popular=popular)
 
 
 @app.route("/menu/<int:page>")
@@ -226,6 +244,24 @@ def cart():
         cart_items=cart_items,
         total=total,
     )
+
+
+@app.template_filter("money")
+def money(value):
+    try:
+        n = Decimal(value)
+    except Exception:
+        return value
+    n = n.quantize(Decimal("1")) if n == n.to_integral() else n.quantize(Decimal("0.01"))
+    return f"{n:,}".replace(",", "\u00a0") + " ₸"
+
+
+def parse_coord(value, low, high):
+    try:
+        x = float(value)
+    except (TypeError, ValueError):
+        return None
+    return x if low <= x <= high else None
 
 
 def phone_digits(value):
@@ -321,6 +357,8 @@ def checkout():
         "address": address if delivery == "courier" else "",
         "promo": (request.form.get("promo") or "").strip().upper()[:30],
         "use_bonus": request.form.get("use_bonus") == "1",
+        "lat": parse_coord(request.form.get("lat"), -90, 90) if delivery == "courier" else None,
+        "lon": parse_coord(request.form.get("lon"), -180, 180) if delivery == "courier" else None,
     }
     return redirect(url_for("payment"))
 
@@ -405,9 +443,9 @@ def payment():
                         (customer_id, staff_id, time, status, total_amount,
                          pickup_token, payment_method, branch_id, ready_at,
                          user_id, discount, bonus_used, delivery_address,
-                         delivery_fee)
+                         delivery_fee, delivery_lat, delivery_lon)
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s,
-                            %s, %s, %s, %s, %s)
+                            %s, %s, %s, %s, %s, %s, %s)
                     RETURNING order_id
                     """,
                     (
@@ -415,6 +453,7 @@ def payment():
                         pickup_token, method, get_branch()["id"], ready_at,
                         user_id, t["discount"], t["bonus_used"],
                         customer["address"] or None, t["fee"],
+                        customer.get("lat"), customer.get("lon"),
                     ),
                 )
                 order_id = cursor.fetchone()[0]
@@ -659,7 +698,8 @@ def staff_panel():
 
     sql = (
         "SELECT o.order_id, o.time, o.status, o.total_amount, o.payment_method, "
-        "o.branch_id, c.name, c.phone, o.pickup_token, o.delivery_address "
+        "o.branch_id, c.name, c.phone, o.pickup_token, o.delivery_address, "
+        "o.delivery_lat, o.delivery_lon "
         "FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id "
         "WHERE (%s = 0 OR o.branch_id = %s) "
         "AND (%s OR o.status <> 'Completed') "

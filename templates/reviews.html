@@ -6,10 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="top-bar">
-    <a href="{{ url_for('home') }}">← HOME</a>
-    <a href="{{ url_for('branches_page') }}">📍 {{ branch.name }}</a>
-</div>
+{% include "_header.html" %}
 
 <div class="page">
     <h1>Reviews · {{ current.name }}</h1>
@@ -45,5 +42,6 @@
         {% endfor %}
     </div>
 </div>
+{% include "_footer.html" %}
 </body>
 </html>

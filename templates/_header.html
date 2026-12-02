@@ -1,0 +1,13 @@
+<header class="site-header">
+    <a class="logo" href="{{ url_for('home') }}">🍽 <b>Restaurant</b></a>
+    <nav class="site-nav">
+        <a href="{{ url_for('menu_page', page=1) }}">Menu</a>
+        <a href="{{ url_for('branches_page') }}">Branches</a>
+        <a href="{{ url_for('reviews') }}">Reviews</a>
+    </nav>
+    <div class="site-actions">
+        <a href="{{ url_for('branches_page') }}" class="pill">📍 {{ branch.name }}</a>
+        <a href="{{ url_for('account') }}" class="pill">👤 {{ user_name or 'Login' }}</a>
+        <a href="{{ url_for('cart') }}" class="pill pill-cart">🛒 <span class="badge" id="cart-count">{{ cart_count }}</span></a>
+    </div>
+</header>

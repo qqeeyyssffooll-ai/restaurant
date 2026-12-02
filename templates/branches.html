@@ -3,24 +3,23 @@
 <head>
     <title>Branches</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="top-bar">
-    <a href="{{ url_for('home') }}">← HOME</a>
-    <a href="{{ url_for('branches_page') }}">📍 {{ branch.name }}</a>
-</div>
+{% include "_header.html" %}
 
 <div class="page">
     <h1>Our branches</h1>
+    <div id="map" class="big-map"></div>
+
     <div class="menu">
         {% for b in branches %}
         <div class="food-card branch-card {% if b.id == branch.id %}branch-active{% endif %}">
             <h2>📍 {{ b.name }}</h2>
             <p>{{ b.address }}</p>
             <p>🕒 {{ b.hours }}</p>
-            <iframe class="branch-map" loading="lazy"
-                src="https://www.openstreetmap.org/export/embed.html?bbox={{ b.lon - 0.01 }}%2C{{ b.lat - 0.006 }}%2C{{ b.lon + 0.01 }}%2C{{ b.lat + 0.006 }}&amp;layer=mapnik&amp;marker={{ b.lat }}%2C{{ b.lon }}"></iframe>
             <div>
                 <a href="{{ url_for('choose_branch', bid=b.id) }}"><button>{% if b.id == branch.id %}✓ Selected{% else %}Choose{% endif %}</button></a>
                 <a href="{{ url_for('reviews', bid=b.id) }}"><button>⭐ Reviews</button></a>
@@ -29,5 +28,20 @@
         {% endfor %}
     </div>
 </div>
+
+<script>
+const BRANCHES = {{ branches|tojson }};
+const map = L.map('map');
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(map);
+const pts = [];
+BRANCHES.forEach(b => {
+    pts.push([b.lat, b.lon]);
+    L.marker([b.lat, b.lon]).addTo(map).bindPopup(
+        '<b>' + b.name + '</b><br>' + b.address + '<br>🕒 ' + b.hours +
+        '<br><a href="/branch/' + b.id + '">Choose this branch</a>');
+});
+map.fitBounds(pts, {padding: [50, 50]});
+</script>
+{% include "_footer.html" %}
 </body>
 </html>
